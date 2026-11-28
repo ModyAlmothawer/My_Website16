@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08091c">
+<title>OUR UNIVERSE | عالمنا الخاص</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#08091c;--panel:#141733;--panel2:#1d2044;--line:#ffffff20;--text:#fbf8ff;--muted:#bcb7d2;--pink:#ffadd7;--violet:#b9a6ff;--blue:#8ac9ff;--gold:#f3d9a6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,Tahoma,sans-serif;min-height:100vh;overflow-x:hidden}
+button,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+#launch,#videoStage{position:fixed;inset:0;z-index:1000;background:#030510;display:grid;place-items:center}
+#launch{overflow:hidden}#launch.hidden,#videoStage.hidden{display:none}
+#spaceCanvas{position:absolute;inset:0;width:100%;height:100%}
+.space-shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 15%,#03051066 62%,#030510 100%),linear-gradient(0deg,#08091c 0%,transparent 60%)}
+.planet{position:absolute;border-radius:50%;filter:drop-shadow(0 0 35px #8d81ff66)}
+.planet-a{width:clamp(110px,20vw,250px);height:clamp(110px,20vw,250px);left:8%;top:17%;background:radial-gradient(circle at 30% 28%,#e7d2b9,#9d7c83 40%,#26284e 78%);box-shadow:inset -30px -20px 45px #030510}
+.planet-b{width:clamp(75px,12vw,145px);height:clamp(75px,12vw,145px);right:10%;top:13%;background:radial-gradient(circle at 32% 30%,#f5d4a5,#a56b54 55%,#22203e 80%);box-shadow:inset -20px -16px 32px #030510}
+.saturn{width:clamp(95px,17vw,185px);height:clamp(95px,17vw,185px);right:13%;bottom:19%;background:radial-gradient(circle at 30% 30%,#eee0c1,#a28a75 55%,#29213b 85%);box-shadow:inset -25px -20px 35px #030510}
+.saturn:after{content:"";position:absolute;inset:36% -42%;border:12px solid #d6c3a599;border-left-color:#f0dfc5aa;border-right-color:#8d84a899;border-radius:50%;transform:rotate(-23deg)}
+.launch-copy{position:absolute;z-index:3;bottom:8vh;left:18px;right:18px;text-align:center;animation:rise 1.6s both}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
+.kicker{font-size:11px;letter-spacing:4px;color:#d8caff}.launch-copy h1{font-size:clamp(32px,7vw,70px);line-height:1.25;margin:10px 0;color:white;text-shadow:0 0 30px #bd9aff88}
+.launch-copy p{max-width:670px;margin:0 auto 22px;color:#e3dff1;line-height:2;font-size:clamp(14px,2.4vw,18px)}
+.btn{border:1px solid var(--line);border-radius:14px;padding:11px 17px;background:#ffffff10;color:white;transition:.2s}
+.btn:hover{transform:translateY(-2px);background:#ffffff1c}
+.btn-main{border-radius:50px;padding:13px 32px;background:linear-gradient(110deg,#a94d9b,#5e5cc0,#3c83ad);box-shadow:0 0 35px #a56bdd66;border-color:#ffffff55}
+.btn-soft{background:#ffffff0b}
+.skip{display:block;margin:12px auto 0;background:none;border:0;color:#b9b2d1;font-size:12px}
+#videoStage{background:#000;padding:16px}
+.video-shell{position:relative;width:min(1180px,100%);max-height:100%;display:grid;gap:12px;justify-items:center}
+#journeyVideo{width:100%;max-height: min(58vh,620px);background:#000;border-radius:18px;object-fit:contain;box-shadow:0 12px 55px #0009}
+.video-love{width:min(850px,100%);padding:16px 22px;border:1px solid #e7b6e955;border-radius:18px;background:linear-gradient(135deg,#55234c66,#20295788);text-align:center;color:#f8eafa;line-height:2;box-shadow:0 8px 32px #9c4b9c22}
+.video-love h3{margin:0 0 7px;color:#ffd5ef;font-size:clamp(18px,3vw,24px)}
+.video-love p{margin:0;font-size:clamp(13px,2vw,16px)}
+.video-title{color:#eee;font-size:14px;text-align:center}
+.video-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+#site{opacity:0;visibility:hidden;transition:opacity .8s ease}
+#site.ready{opacity:1;visibility:visible}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 8% 5%,#34215b66,transparent 30%),radial-gradient(ellipse at 90% 25%,#17436a55,transparent 28%),radial-gradient(ellipse at 50% 100%,#501d4c33,transparent 42%),#08091c}
+.topbar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(12px,4vw,48px);background:#08091cdd;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;color:#f5d2ed;font-weight:900;letter-spacing:1px;white-space:nowrap}.brand-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#a85ba8,#5966b7);box-shadow:0 0 20px #a66bdf55}
+.nav{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.nav button{border:1px solid transparent;background:transparent;color:#d5d0e6;border-radius:30px;padding:7px 10px;font-size:12px}.nav button:hover,.nav button.active{border-color:var(--line);background:#ffffff12;color:#fff}
+.container{width:min(1150px,92%);margin:auto}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:355px;margin:28px auto 25px;padding:clamp(25px,5vw,55px);display:flex;align-items:center;border:1px solid var(--line);border-radius:30px;background:linear-gradient(110deg,#28234fdf,#101a39df);box-shadow:0 20px 70px #0005}
+.hero:before{content:"";position:absolute;z-index:-1;width:350px;height:350px;border-radius:50%;left:-95px;top:-120px;background:radial-gradient(circle at 30% 30%,#e3c7b2,#82799e 43%,#25274e 76%);box-shadow:inset -35px -25px 45px #040617,0 0 70px #9184e755}
+.hero:after{content:"";position:absolute;z-index:-1;width:450px;height:95px;border:15px solid #d1c2e477;border-radius:50%;left:-145px;top:54px;transform:rotate(-25deg)}
+.hero-content{max-width:690px}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--pink);font-weight:800}.hero h1{font-size:clamp(30px,5vw,55px);line-height:1.4;margin:8px 0 10px}.hero p{color:#ded9ec;line-height:2;max-width:620px;margin:0 0 20px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:30px;padding:6px 11px;color:#ddd5f3;font-size:11px;margin:4px}
+.section{margin:32px auto 45px;scroll-margin-top:92px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:15px}.section-head h2{margin:0;font-size:clamp(22px,3vw,30px)}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{grid-column:span 4;min-width:0;border:1px solid var(--line);border-radius:22px;padding:20px;background:linear-gradient(145deg,#222044c9,#101630e8);box-shadow:0 12px 35px #0003}.card.wide{grid-column:span 8}.card.full{grid-column:1/-1}
+.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.9}.card-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:#ffffff12;font-size:21px;margin-bottom:12px}
+.profile-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.profile{overflow:hidden;padding:0}.profile-photo{width:100%;aspect-ratio:1.5;object-fit:cover;display:block}.profile-info{padding:16px}.profile-info h3{margin:0 0 5px}.profile-info p{margin:0 0 12px}.file-label{display:inline-block;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:11px;color:#e9e1f5;cursor:pointer}.file-label input{display:none}
+.audio-card{display:flex;align-items:center;gap:15px}.album-art{flex:0 0 82px;height:82px;border-radius:18px;display:grid;place-items:center;font-size:30px;background:radial-gradient(circle at 30% 30%,#f6c0df,#765ba6 50%,#11183c 85%);box-shadow:0 0 28px #b877d855}
+audio{width:100%;height:42px;margin-top:8px}
+.field,.textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:#080d24;color:white;padding:12px;margin:5px 0 10px}.textarea{min-height:95px;resize:vertical}
+.small{font-size:11px!important;color:#a9a3c1!important;line-height:1.8}
+.counter{font-size:36px;font-weight:900;color:#ffd0e9;margin:5px 0}.counter small{font-size:13px;color:var(--muted);font-weight:500}
+.chat-box{height:220px;overflow:auto;border:1px solid var(--line);border-radius:15px;background:#080b20aa;padding:12px;margin:10px 0}.chat-msg{width:max-content;max-width:84%;background:#30284f;border:1px solid #ffffff12;padding:9px 13px;border-radius:15px;margin:7px 0;line-height:1.7;overflow-wrap:anywhere}.chat-msg.me{margin-right:auto;background:#4a3262}.chat-meta{display:block;font-size:10px;color:#c5badb;margin-top:4px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:10px}.gallery figure{margin:0;aspect-ratio:1;position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line)}.gallery img{width:100%;height:100%;object-fit:cover}.gallery figcaption{position:absolute;bottom:0;inset-inline:0;background:#0009;padding:6px;font-size:10px}
+.letter{background:linear-gradient(135deg,#fff1f8,#e6e1ff);color:#342746;border-radius:16px;padding:22px;white-space:pre-wrap;line-height:2;min-height:140px}
+.footer{text-align:center;color:#8c87a6;padding:28px 10px 45px;font-size:12px}
+.toast{position:fixed;z-index:2000;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#252044;border:1px solid var(--line);border-radius:30px;padding:10px 17px;color:#fff;transition:.25s;white-space:nowrap;max-width:90vw}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.card{grid-column:span 6}.card.wide{grid-column:span 12}.topbar{align-items:flex-start}.nav{max-width:68%}}
+@media(max-width:580px){.topbar{flex-wrap:wrap}.nav{max-width:100%;width:100%;justify-content:center}.hero{min-height:390px}.hero:before{width:230px;height:230px;left:-90px;top:-65px}.hero:after{width:300px;left:-120px}.card,.card.wide{grid-column:1/-1}.profile-row{grid-template-columns:1fr}.audio-card{align-items:flex-start}.album-art{flex-basis:65px;height:65px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<!-- INTRO: يبدأ الصوت بعد ضغط المستخدم، وعند انتهائه يبدأ الفيديو المرفوع -->
+<section id="launch">
+ <canvas id="spaceCanvas"></canvas><div class="space-shade"></div>
+ <div class="planet planet-a"></div><div class="planet planet-b"></div><div class="planet saturn"></div>
+ <div class="launch-copy">
+  <div class="kicker">A JOURNEY THROUGH OUR UNIVERSE</div>
+  <h1>كل الكون… ولقاؤنا أجمل حكاية ✦</h1>
+  <p>رحلة تبدأ بين النجوم، تمر بالكواكب، وتنتهي في عالم صغير جمعناه للرسائل والأغاني والذكريات.</p>
+  <button class="btn btn-main" id="startJourney">ابدأ رحلتنا ❤️</button>
+  <button class="skip" id="skipToSite">تخطي المقدمة والدخول للموقع</button>
+  <p class="small">اضغط للبدء حتى يسمح المتصفح بتشغيل الأغنية.</p>
+ </div>
+</section>
+
+<section id="videoStage" class="hidden">
+ <div class="video-shell">
+  <div class="video-title">بعد الأغنية… لحظة صغيرة من أجمل حكايتنا 🌌</div>
+  <video id="journeyVideo" controls playsinline preload="auto" poster="assets/video-poster.jpg">
+   <source src="assets/space-journey.mp4" type="video/mp4">
+   متصفحك لا يدعم تشغيل الفيديو.
+  </video>
+  <div class="video-love"><h3>إلى صاحبة المكان الجميل في قلبي 💗</h3><p>يمكن المقطع قصير، لكن الكلام اللي جوايا أكبر من أي فيديو… وجودك بيخلّي التفاصيل العادية أحلى، وضحكتك بتضيف لليوم نور مختلف. أتمنى تفضلي دايمًا مبسوطة، وتكون أيامك مليانة راحة وفرح وذكريات حلوة. وكل مرة نفتكر لحظة جميلة، نبتسم من قلبنا. ✨</p></div>
+  <div class="video-controls">
+   <button class="btn btn-main" id="continueAfterVideo">الدخول إلى عالمنا</button>
+   <span class="small">المقطع مدته 30 ثانية، وبعده هيفتح الموقع تلقائيًا.</span>
+  </div>
+ </div>
+</section>
+
+<div id="site">
+ <div class="ambient"></div>
+ <header class="topbar">
+  <div class="brand"><span class="brand-icon">✦</span> OUR UNIVERSE</div>
+  <nav class="nav">
+   <button class="active" data-target="home">الرئيسية</button>
+   <button data-target="profiles">صورنا</button>
+   <button data-target="music">الأغنية</button>
+   <button data-target="letters">الرسائل</button>
+   <button data-target="memories">الذكريات</button>
+   <button data-target="notebook">دفترنا</button>
+  </nav>
+ </header>
+ <main class="container">
+  <section class="hero section" id="home">
+   <div class="hero-content">
+    <div class="eyebrow">A LITTLE GALAXY FOR TWO</div>
+    <h1>أهلاً بك في عالمنا الخاص <span style="color:#ffadd7">♥</span></h1>
+    <p>وسط اتساع الكون، هنا مساحة هادئة تجمع صورنا ورسائلنا وأغانينا واللحظات الجميلة التي نحب الاحتفاظ بها.</p>
+    <button class="btn btn-main" data-target="letters">افتح رسالة لك ✉</button>
+    <span class="pill">✧ عالمنا • ذكرياتنا • حكايتنا</span>
+   </div>
+  </section>
+
+  <section class="section" id="profiles">
+   <div class="section-head"><div><h2>بطاقاتنا الشخصية ✨</h2><p>وضعت صورتين فنيتين مؤقتتين بطابع فضائي؛ يمكنك استبدالهما بصوركما الحقيقية.</p></div></div>
+   <div class="profile-row">
+    <article class="card profile">
+     <img class="profile-photo" id="himPhoto" src="assets/profile-him.jpg" alt="صورة رمزية له">
+     <div class="profile-info"><h3 id="himName">أنا</h3><p>جزء من هذا العالم الجميل.</p>
+      <label class="file-label">تغيير الصورة<input type="file" accept="image/*" data-photo="himPhoto"></label>
+      <input class="field name-field" data-name="himName" maxlength="30" placeholder="اكتب اسمك">
+     </div>
+    </article>
+    <article class="card profile">
+     <img class="profile-photo" id="herPhoto" src="assets/profile-her.jpg" alt="صورة رمزية لها">
+     <div class="profile-info"><h3 id="herName">هي</h3><p>نجمة مضيئة في عالمنا.</p>
+      <label class="file-label">تغيير الصورة<input type="file" accept="image/*" data-photo="herPhoto"></label>
+      <input class="field name-field" data-name="herName" maxlength="30" placeholder="اكتب اسمها">
+     </div>
+    </article>
+   </div>
+  </section>
+
+  <section class="section" id="music">
+   <div class="section-head"><div><h2>موسيقى عالمنا 🎵</h2><p>استمع للأغنية مرة أخرى وقتما تحب.</p></div><span class="pill">OUR SONG</span></div>
+   <div class="grid">
+    <article class="card wide">
+     <div class="audio-card"><div class="album-art">♫</div><div style="flex:1;min-width:0">
+      <h3>يا أنا يا مافيش</h3><p>تامر حسني</p>
+      <audio id="songReplay" controls preload="metadata"><source src="assets/our-song.m4a" type="audio/mp4"></audio>
+      <p class="small">إذا لم يظهر الصوت، ضع ملف الأغنية الذي تملكه داخل مجلد assets باسم our-song.m4a.</p>
+     </div></div>
+    </article>
+    <article class="card"><div class="card-icon">🎬</div><h3>إعادة مشاهدة الرحلة</h3><p>يمكنك مشاهدة الفيديو الفضائي مرة أخرى.</p><button class="btn" id="replayVideo">شغّل الفيديو</button></article>
+   </div>
+  </section>
+
+  <section class="section" id="letters">
+   <div class="section-head"><div><h2>رسائل من القلب 💌</h2><p>كلمات لطيفة تجعل الصفحة أقرب إليكما.</p></div></div>
+   <div class="grid">
+    <article class="card wide"><div class="card-icon">💗</div><h3>رسالة ترحيب</h3>
+     <div class="letter">إلى أجمل شخص في هذا العالم…
+
+أهلاً بك في عالمنا الصغير. وسط ملايين النجوم، اخترنا أن نصنع مساحة للكلام الجميل والذكريات والاهتمام.
+
+أتمنى أن تجد هنا دائمًا كلمة لطيفة، وذكرى جميلة، وسببًا جديدًا للابتسام. ❤️</div>
+    </article>
+    <article class="card"><div class="card-icon">🌷</div><h3>كلمات اليوم</h3><p id="dailyQuote">بعض الأشخاص يجعلون أبسط الأيام ذكرى لا تُنسى.</p><button class="btn" id="newQuote">رسالة أخرى</button></article>
+   </div>
+  </section>
+
+  <section class="section" id="memories">
+   <div class="section-head"><div><h2>صندوق الذكريات 📸</h2><p>أضف صورًا من جهازك لعرضها في ألبوم الصفحة.</p></div></div>
+   <div class="grid">
+    <article class="card full">
+     <label for="memoryFiles">اختيار صور الذكريات</label><input class="field" id="memoryFiles" type="file" accept="image/*" multiple>
+     <div class="gallery" id="gallery"></div>
+     <p class="small">الصور المختارة للعرض على هذا الجهاز فقط، ولا يتم رفعها إلى خادم.</p>
+    </article>
+    <article class="card">
+     <div class="card-icon">🗓️</div><h3>عداد الأيام</h3><p>اختر تاريخًا تحب أن يبدأ منه العد.</p>
+     <label for="startDate">تاريخ البداية</label><input class="field" type="date" id="startDate">
+     <div class="counter" id="dayCount">— <small>يوم</small></div><p id="dateHint" class="small">اختر التاريخ لبدء العد.</p>
+    </article>
+    <article class="card">
+     <div class="card-icon">🌠</div><h3>أمنية للمستقبل</h3><p>اكتب أمنية تحب أن تتذكراها.</p>
+     <textarea class="textarea" id="wishInput" placeholder="أمنيتنا هي..."></textarea><button class="btn" id="saveWish">حفظ الأمنية</button><p id="wishStatus" class="small"></p>
+    </article>
+   </div>
+  </section>
+
+  <section class="section" id="notebook">
+   <div class="section-head"><div><h2>دفتر الكلام 💬</h2><p>مكان لتسجيل الرسائل على هذا الجهاز.</p></div></div>
+   <div class="grid"><article class="card full">
+    <div class="chat-box" id="chatBox"></div>
+    <label for="senderName">اسم المرسل</label><input class="field" id="senderName" maxlength="30" placeholder="اكتب اسمك">
+    <label for="messageText">الرسالة</label><textarea class="textarea" id="messageText" maxlength="700" placeholder="اكتب رسالة لطيفة..."></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-main" id="sendMessage">إضافة الرسالة</button><button class="btn" id="clearMessages">مسح الدفتر</button></div>
+    <p class="small">ملاحظة: الدفتر محلي وتجريبي. لكي تصل الرسائل بين هاتفين مختلفين نحتاج إلى ربط الموقع بقاعدة بيانات وخادم آمن.</p>
+   </article></div>
+  </section>
+ </main>
+ <footer class="footer">OUR UNIVERSE ✦ صُنع ليكون مساحة لطيفة للذكريات والكلمات الجميلة</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- Intro space animation ---------- */
+(()=>{const c=document.getElementById('spaceCanvas'),x=c.getContext('2d');let w,h,dpr,stars=[],t=0,raf;
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';x.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(500,Math.floor(w*h/1900))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.25,a:Math.random()*.8+.2,s:Math.random()*.9+.1,p:Math.random()*6.28}))}
+function glow(px,py,r,color){let g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,color);g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}
+function draw(){t+=.006;x.fillStyle='#030510';x.fillRect(0,0,w,h);let bg=x.createRadialGradient(w*.5,h*.45,5,w*.5,h*.45,Math.max(w,h)*.8);bg.addColorStop(0,'#1d2049');bg.addColorStop(.5,'#0b102b');bg.addColorStop(1,'#02040e');x.fillStyle=bg;x.fillRect(0,0,w,h);
+for(let i=0;i<4;i++)glow(w*(.15+i*.23)+Math.sin(t+i)*30,h*(.25+(i%2)*.35),Math.max(w,h)*.18,i%2?'rgba(100,76,177,.12)':'rgba(55,115,170,.13)');
+stars.forEach(s=>{s.y+=s.s*.25;if(s.y>h){s.y=0;s.x=Math.random()*w}x.globalAlpha=s.a*(.6+.4*Math.sin(t*2+s.p));x.fillStyle='#fff';x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fill()});x.globalAlpha=1;raf=requestAnimationFrame(draw)}
+resize();addEventListener('resize',resize);draw();document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw()})})();
+
+/* ---------- Audio then uploaded video then website ---------- */
+const launch=document.getElementById('launch'),videoStage=document.getElementById('videoStage'),video=document.getElementById('journeyVideo'),site=document.getElementById('site'),toast=document.getElementById('toast');
+let toastTimer;
+function note(t){toast.textContent=t;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2600)}
+function showSite(){video.pause();if(window.currentIntroAudio)window.currentIntroAudio.pause();videoStage.classList.add('hidden');launch.style.display='none';site.classList.add('ready');window.scrollTo(0,0)}
+async function startVideo(){launch.style.display='none';videoStage.classList.remove('hidden');video.currentTime=0;try{await video.play()}catch(e){note('اضغط تشغيل الفيديو لبدء الرحلة')}}
+document.getElementById('startJourney').addEventListener('click',async()=>{
+ const audio=new Audio('assets/our-song.m4a');audio.preload='auto';
+ const btn=document.getElementById('startJourney');btn.disabled=true;btn.textContent='الأغنية تعمل الآن… 🎵';
+ audio.addEventListener('ended',startVideo,{once:true});
+ audio.addEventListener('error',()=>{note('ملف الأغنية غير موجود؛ سنبدأ الفيديو الآن');startVideo()},{once:true});
+ try{await audio.play();window.currentIntroAudio=audio}catch(e){btn.disabled=false;btn.textContent='اضغط لبدء الأغنية';note('تعذر تشغيل الأغنية؛ تحقق من ملف assets/our-song.m4a')}
+});
+document.getElementById('skipToSite').addEventListener('click',showSite);
+document.getElementById('continueAfterVideo').addEventListener('click',showSite);
+video.addEventListener('ended',showSite);
+video.addEventListener('error',()=>{note('تعذر تحميل الفيديو؛ سيتم فتح الموقع');showSite()});
+document.getElementById('replayVideo').addEventListener('click',()=>{videoStage.classList.remove('hidden');video.currentTime=0;video.play().catch(()=>note('اضغط تشغيل الفيديو'))});
+
+/* ---------- Navigation ---------- */
+document.querySelectorAll('[data-target]').forEach(b=>b.addEventListener('click',()=>document.getElementById(b.dataset.target)?.scrollIntoView({behavior:'smooth'})));
+const nav=[...document.querySelectorAll('.nav button')];
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)nav.forEach(b=>b.classList.toggle('active',b.dataset.target===e.target.id))}),{rootMargin:'-25% 0px -65% 0px'});
+['home','profiles','music','letters','memories','notebook'].forEach(id=>io.observe(document.getElementById(id)));
+
+/* ---------- Custom names and portrait replacements ---------- */
+document.querySelectorAll('.name-field').forEach(input=>{const id=input.dataset.name;const saved=localStorage.getItem('ou_'+id);if(saved){document.getElementById(id).textContent=saved;input.value=saved}input.addEventListener('change',()=>{const v=input.value.trim();if(v){document.getElementById(id).textContent=v;localStorage.setItem('ou_'+id,v)}})});
+document.querySelectorAll('[data-photo]').forEach(input=>input.addEventListener('change',()=>{const file=input.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{document.getElementById(input.dataset.photo).src=reader.result;localStorage.setItem('ou_'+input.dataset.photo,reader.result)};reader.readAsDataURL(file)}));
+['himPhoto','herPhoto'].forEach(id=>{const saved=localStorage.getItem('ou_'+id);if(saved)document.getElementById(id).src=saved});
+
+/* ---------- Music replay player ---------- */
+document.getElementById('songReplay').addEventListener('error',()=>note('أضف ملف الأغنية داخل assets باسم our-song.m4a'));
+
+/* ---------- Quotes ---------- */
+const quotes=['بعض الأشخاص يجعلون أبسط الأيام ذكرى لا تُنسى. ❤️','وسط كل هذا الكون، أجمل اللحظات هي التي نحتفظ بها. ✨','أتمنى أن تكون أيامنا مليئة بالضحك والطمأنينة والكلام الطيب. 🌷','كل مجرة لها نجومها، ولكل حكاية لحظات تضيئها. 🌌','ليكن بيننا دائمًا احترام وصدق واهتمام. 💗'];
+document.getElementById('newQuote').addEventListener('click',()=>document.getElementById('dailyQuote').textContent=quotes[Math.floor(Math.random()*quotes.length)]);
+
+/* ---------- Date counter ---------- */
+const dateInput=document.getElementById('startDate');dateInput.value=localStorage.getItem('ou_start')||'';
+function updateDays(){if(!dateInput.value){document.getElementById('dayCount').innerHTML='— <small>يوم</small>';return}const d=new Date(dateInput.value+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);const diff=Math.floor((n-d)/86400000);document.getElementById('dayCount').innerHTML=diff>=0?diff.toLocaleString('ar-EG')+' <small>يوم</small>':'— <small>يوم</small>';document.getElementById('dateHint').textContent=diff>=0?'عدد الأيام منذ التاريخ الذي اخترته ❤️':'التاريخ المختار في المستقبل.'}
+dateInput.addEventListener('change',()=>{localStorage.setItem('ou_start',dateInput.value);updateDays()});updateDays();
+
+/* ---------- Wish ---------- */
+const wish=document.getElementById('wishInput');wish.value=localStorage.getItem('ou_wish')||'';
+document.getElementById('saveWish').addEventListener('click',()=>{localStorage.setItem('ou_wish',wish.value);document.getElementById('wishStatus').textContent='تم حفظ الأمنية على هذا الجهاز.';note('تم حفظ الأمنية ✨')});
+
+/* ---------- Local notebook ---------- */
+const chatBox=document.getElementById('chatBox'),chatKey='ou_messages';
+function renderChat(){let arr=[];try{arr=JSON.parse(localStorage.getItem(chatKey)||'[]')}catch(e){}chatBox.innerHTML='';if(!arr.length){chatBox.innerHTML='<div class="chat-msg">أهلاً بكما في دفتر الكلام الجميل 🌌<span class="chat-meta">رسالة ترحيب</span></div>';return}arr.forEach(m=>{const el=document.createElement('div');el.className='chat-msg';el.append(document.createTextNode(m.text));const meta=document.createElement('span');meta.className='chat-meta';meta.textContent=m.name+' • '+m.time;el.append(meta);chatBox.append(el)});chatBox.scrollTop=chatBox.scrollHeight}
+document.getElementById('sendMessage').addEventListener('click',()=>{const text=document.getElementById('messageText').value.trim();if(!text){note('اكتب رسالة أولاً');return}let arr=[];try{arr=JSON.parse(localStorage.getItem(chatKey)||'[]')}catch(e){}arr.push({name:document.getElementById('senderName').value.trim()||'زائر',text,time:new Date().toLocaleString('ar-EG')});localStorage.setItem(chatKey,JSON.stringify(arr.slice(-100)));document.getElementById('messageText').value='';renderChat();note('تم حفظ الرسالة على هذا الجهاز')});
+document.getElementById('clearMessages').addEventListener('click',()=>{if(confirm('مسح دفتر الرسائل من هذا الجهاز؟')){localStorage.removeItem(chatKey);renderChat()}});
+renderChat();
+
+/* ---------- Memory gallery ---------- */
+const memoryFiles=document.getElementById('memoryFiles'),gallery=document.getElementById('gallery');let urls=[];
+memoryFiles.addEventListener('change',()=>{urls.forEach(URL.revokeObjectURL);urls=[];gallery.innerHTML='';[...memoryFiles.files].slice(0,40).forEach((f,i)=>{if(!f.type.startsWith('image/'))return;const url=URL.createObjectURL(f);urls.push(url);const fig=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');img.src=url;img.alt='ذكرى '+(i+1);cap.textContent=f.name;fig.append(img,cap);gallery.append(fig)});if(gallery.children.length)note('تم عرض الصور المختارة مؤقتًا')});
+</script>
+</body>
+</html>
