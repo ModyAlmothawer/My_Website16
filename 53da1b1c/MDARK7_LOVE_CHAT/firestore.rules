@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // استبدل القيمتين بمعرّفي UID للحسابين المصرح لهما.
+    function isOneOfTheTwo() {
+      return request.auth != null &&
+        request.auth.uid in ['REPLACE_WITH_UID_1', 'REPLACE_WITH_UID_2'];
+    }
+    match /messages/{messageId} {
+      allow read: if isOneOfTheTwo();
+      allow create: if isOneOfTheTwo()
+        && request.resource.data.senderId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['text', 'attachment', 'senderId', 'senderName', 'createdAt'])
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 4000;
+      allow update, delete: if false;
+    }
+  }
+}
