@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080611"><title>MDARK7 LOVE CHAT</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="intro" class="intro">
+  <div class="sky"><i></i><i></i><i></i><i></i><i></i></div><div class="moon"></div><div class="horizon"></div>
+  <div class="intro-copy">
+    <p class="overline">عالم صغير.. لينا إحنا وبس</p>
+    <h1>MDARK7 <span>LOVE</span></h1>
+    <p class="tagline">وسط كل الناس، إنتِ حكايتي ❤️</p>
+    <button id="beginBtn" class="main-btn">ابدأ الحكاية ✨</button>
+    <p id="musicStatus" class="hint">اضغط لبدء المشهد والموسيقى</p>
+    <div id="endMessage" class="end-message hidden">
+      <h2>كل حكاية حلوة ليها بداية...</h2>
+      <button id="enterBtn" class="main-btn">الدخول إلى عالمنا ❤️</button>
+    </div>
+  </div>
+  <audio id="music" src="assets/music.m4a" preload="auto" loop></audio>
+</section>
+<main id="site" class="site hidden">
+<header class="header"><div class="logo">MDARK7 <b>♥</b></div><button id="logout" class="quiet hidden">خروج</button></header>
+<section id="auth" class="auth card">
+  <div class="heart">♥</div><h2>أهلاً بيكم في عالمنا</h2><p class="muted">مساحتكم الخاصة للكلام والذكريات</p>
+  <label>البريد الإلكتروني<input id="email" type="email" autocomplete="email" placeholder="name@example.com"></label>
+  <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="6 أحرف على الأقل"></label>
+  <button id="login" class="main-btn wide">تسجيل الدخول</button>
+  <button id="signup" class="soft-btn wide">إنشاء حساب جديد</button>
+  <button id="google" class="google-btn wide">المتابعة باستخدام Google</button>
+  <p id="authMsg" class="status" aria-live="polite"></p>
+</section>
+<section id="inside" class="inside hidden">
+  <aside class="welcome card"><div class="heart big">♥</div><h2>عالمنا الخاص</h2><p class="muted">كل رسالة هنا ذكرى جديدة.</p><div class="private-label">مساحة خاصة لشخصين ✨</div></aside>
+  <section class="chat card">
+    <div class="chat-title"><div><strong>محادثتنا</strong><small>رسائل مباشرة</small></div><span>● متصل</span></div>
+    <div id="messages" class="messages"><div class="empty">أول رسالة في حكايتكم مستنياكم ❤️</div></div>
+    <form id="sendForm" class="send"><input id="message" maxlength="2000" placeholder="اكتب رسالة من قلبك..." autocomplete="off"><button aria-label="إرسال">➤</button></form>
+    <p id="chatMsg" class="status"></p>
+  </section>
+</section>
+<footer>صُنع بحب ♥ MDARK7</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
