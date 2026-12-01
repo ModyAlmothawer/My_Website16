@@ -1,0 +1,15 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isOneOfTheTwo() {
+      return request.auth != null &&
+        request.auth.uid in ['REPLACE_WITH_UID_1', 'REPLACE_WITH_UID_2'];
+    }
+    match /chat/{userId}/{fileName} {
+      allow read: if isOneOfTheTwo();
+      allow write: if isOneOfTheTwo()
+        && request.auth.uid == userId
+        && request.resource.size < 20 * 1024 * 1024;
+    }
+  }
+}
