@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09070d">
+  <title>MDARK7 LOVE CHAT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="intro" class="intro">
+    <div class="intro-stars"></div><div class="glow glow-a"></div><div class="glow glow-b"></div>
+    <div class="intro-content">
+      <div class="intro-mark">♡</div>
+      <p class="eyebrow">A PRIVATE LITTLE UNIVERSE</p>
+      <h1>حكايتنا <span>لسه بتبدأ</span></h1>
+      <p class="intro-line">وسط كل الحكايات... فيه حكاية ليها مكان مختلف.</p>
+      <p class="intro-names"><b>M_dark_7</b><i>✦</i><b>حبيبتي</b></p>
+      <button id="enterBtn" class="primary-btn intro-enter" disabled>لحظة من فضلك...</button>
+      <button id="skipIntro" class="skip-btn">تخطي المقدمة</button>
+    </div>
+    <div class="intro-foot">MADE WITH LOVE · MDARK7</div>
+  </div>
+
+  <main id="app" class="app hidden">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">♡</span><div><strong>MDARK7</strong><small>LOVE CHAT</small></div></div>
+      <div class="top-actions"><span id="connection" class="connection"><i></i> غير متصل</span><button id="themeBtn" class="icon-btn" title="تغيير المظهر">☼</button><button id="logoutBtn" class="icon-btn" title="تسجيل الخروج">↪</button></div>
+    </header>
+
+    <section id="authView" class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-heart">♡</div>
+        <p class="eyebrow">PRIVATE SPACE FOR TWO</p>
+        <h2>أهلاً بيكم في عالمكم</h2>
+        <p class="muted">سجّل الدخول بالحساب المصرّح له فقط.</p>
+        <form id="loginForm">
+          <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" required placeholder="name@example.com"></label>
+          <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••"></label>
+          <button class="primary-btn" type="submit">دخول إلى عالمنا <span>♡</span></button>
+        </form>
+        <p id="authMessage" class="message" role="status"></p>
+        <small class="security-note">الموقع خاص بحسابين يتم تحديدهما في قواعد Firebase.</small>
+      </div>
+    </section>
+
+    <section id="chatView" class="chat-layout hidden">
+      <aside class="side-panel">
+        <div class="couple-card"><div class="avatar">♡</div><div><strong>مساحتنا الخاصة</strong><small>أنتما الاثنين فقط</small></div></div>
+        <div class="side-title">قائمة المحادثة</div>
+        <button class="conversation active"><span class="mini-avatar">♡</span><span><b>حكايتنا</b><small>محادثة خاصة</small></span><i class="online-dot"></i></button>
+        <div class="side-bottom"><div class="tiny-heart">♥</div><p>كل رسالة ذكرى جديدة</p></div>
+      </aside>
+      <section class="conversation-panel">
+        <div class="chat-header">
+          <div class="avatar small">♡</div><div class="chat-person"><strong>حكايتنا</strong><small id="partnerStatus">محادثة خاصة بين شخصين</small></div>
+          <div class="chat-header-actions"><button id="memoriesBtn" class="soft-btn">♡ الذكريات</button><button id="clearDraftBtn" class="icon-btn" title="مسح الكتابة">⌫</button></div>
+        </div>
+        <div id="welcomeBanner" class="welcome-banner"><span>✦</span><div><b>أهلاً في مساحتكم الخاصة</b><small>خلي كل كلمة ذكرى حلوة.</small></div></div>
+        <div id="messages" class="messages"><div class="empty-state"><div>♡</div><b>لسه دي بداية الحكاية</b><p>ابعث أول رسالة وخلي المكان ده مليان ذكريات.</p></div></div>
+        <div class="composer-area">
+          <div id="filePreview" class="file-preview hidden"></div>
+          <form id="messageForm" class="composer">
+            <label class="attach-btn" title="إرفاق صورة أو ملف">＋<input id="attachment" type="file" hidden accept="image/*,video/*,.pdf,.txt,.doc,.docx"></label>
+            <textarea id="messageInput" rows="1" maxlength="4000" placeholder="اكتب رسالة من قلبك..."></textarea>
+            <button class="send-btn" type="submit" aria-label="إرسال">➤</button>
+          </form>
+          <div class="composer-hint">Enter للإرسال · Shift + Enter لسطر جديد</div>
+        </div>
+      </section>
+    </section>
+
+    <section id="memoriesView" class="memories-view hidden">
+      <div class="memories-head"><button id="backToChat" class="soft-btn">→ رجوع للمحادثة</button><span class="eyebrow">OUR LITTLE MEMORIES</span><h2>ركن الذكريات <span>♡</span></h2><p>مكان تحتفظوا فيه باللحظات اللي بتحبوها.</p></div>
+      <div class="memory-grid">
+        <article class="memory-card"><div class="memory-symbol">♡</div><h3>أول رسالة</h3><p>كل حكاية كبيرة بتبدأ بكلمة صغيرة.</p></article>
+        <article class="memory-card"><div class="memory-symbol">✦</div><h3>لحظاتنا</h3><p>احفظوا الصور والملفات المهمة في المحادثة.</p></article>
+        <article class="memory-card"><div class="memory-symbol">∞</div><h3>كل يوم حكاية</h3><p>خلي المساحة دي دفتر ذكرياتكم.</p></article>
+      </div>
+    </section>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
