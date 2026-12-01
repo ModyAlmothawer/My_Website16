@@ -1,0 +1,25 @@
+# Dependencies and Firebase local state
+node_modules/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+service-account*.json
+*-service-account*.json
+*.pem
+*.key
+
+# Local media: add only media you have permission to distribute
+assets/music.m4a
+assets/intro.mp4
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
