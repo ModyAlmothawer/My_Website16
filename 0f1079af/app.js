@@ -1,0 +1,14 @@
+import {auth,db} from "./firebase.js";
+import {createUserWithEmailAndPassword,signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {collection,addDoc,query,orderBy,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const $=id=>document.getElementById(id);let stop=null;
+$("beginBtn").onclick=async()=>{$("beginBtn").classList.add("hidden");$("musicStatus").textContent="استمتعوا بالمشهد ❤️";const audio=$("music");try{await audio.play()}catch(e){$("musicStatus").textContent="المتصفح منع الموسيقى؛ اضغط على الشاشة مرة أخرى."}setTimeout(()=>{$("endMessage").classList.remove("hidden");$("musicStatus").textContent="";},6500)};
+$("enterBtn").onclick=()=>{$("intro").classList.add("hidden");$("site").classList.remove("hidden")};
+function showError(id,e){const m={"auth/invalid-email":"البريد الإلكتروني غير صحيح","auth/weak-password":"كلمة المرور لازم تكون 6 أحرف على الأقل","auth/email-already-in-use":"البريد مستخدم بالفعل","auth/invalid-credential":"بيانات الدخول غير صحيحة","auth/popup-blocked":"اسمح بالنوافذ المنبثقة وجرب مرة أخرى"};$(id).textContent=m[e.code]||e.message}
+$("signup").onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){showError("authMsg",e)}};
+$("login").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){showError("authMsg",e)}};
+$("google").onclick=async()=>{try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){showError("authMsg",e)}};
+$("logout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,user=>{$("auth").classList.toggle("hidden",!!user);$("inside").classList.toggle("hidden",!user);$("logout").classList.toggle("hidden",!user);if(stop){stop();stop=null}if(user)listen(user)});
+function listen(user){const q=query(collection(db,"messages"),orderBy("createdAt","asc"));stop=onSnapshot(q,s=>{const box=$("messages");box.innerHTML="";if(s.empty){box.innerHTML='<div class="empty">أول رسالة في حكايتكم مستنياكم ❤️</div>';return}s.forEach(d=>{const m=d.data(),b=document.createElement("div");b.className="bubble"+(m.uid===user.uid?" mine":"");const t=document.createElement("div");t.textContent=m.text||"";const n=document.createElement("small");n.textContent=m.name||"عضو في عالمنا";b.append(t,n);box.append(b)});box.scrollTop=box.scrollHeight},e=>$("chatMsg").textContent="تعذر تحميل الرسائل: "+e.message)}
+$("sendForm").onsubmit=async e=>{e.preventDefault();const user=auth.currentUser,text=$("message").value.trim();if(!user||!text)return;$("message").value="";try{await addDoc(collection(db,"messages"),{text,uid:user.uid,name:user.displayName||user.email||"عضو",createdAt:serverTimestamp()})}catch(err){$("chatMsg").textContent="تعذر إرسال الرسالة: "+err.message}};
