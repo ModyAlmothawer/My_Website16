@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة PLACE التعليمية | 1 ثانوي</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#0f0f1a;color:#222;margin:0;padding:0}
+.top{background:linear-gradient(135deg,#0f0f1a,#1a1a3a,#b8860b);color:#fff;text-align:center;padding:30px 15px 25px;border-bottom:3px solid #d4af37}
+.top h1{font-size:32px;margin:0;letter-spacing:2px}
+.top h1 span{color:#ffd700;text-shadow:0 0 15px #ffd700}
+.top p{color:#ffd700;font-size:15px;margin:8px 0 0}
+.zakhrafa{font-size:20px;letter-spacing:5px;color:#ffd700;margin-top:8px}
+.container{padding:14px;padding-bottom:20px}
+.card{background:#fff;padding:18px;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,.25);margin-bottom:14px;border:1px solid #f0e6c0}
+.card.gold{border:2px solid #d4af37;background:linear-gradient(180deg,#fff,#fffbe6)}
+h2{margin:0 0 10px}
+input,textarea,select{width:100%;padding:13px;margin:7px 0;border:1.5px solid #e0d9b0;border-radius:12px;font-family:inherit;font-size:15px}
+button{width:100%;padding:13px;background:linear-gradient(135deg,#1a73e8,#0f4c9e);color:#fff;border:0;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+button:active{opacity:.85}
+.book{background:linear-gradient(135deg,#f8f9ff,#fffbe6);border:1.5px solid #e8d98a;padding:15px;border-radius:16px;margin:11px 0}
+.book b{font-size:17px}
+.links{margin-top:10px}
+.links a{display:inline-block;margin:4px 4px 0 0;padding:9px 13px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:bold}
+.a1{background:#111;color:#ffd700}
+.a2{background:#ff0000;color:#fff}
+.hidden{display:none}
+#chatBox{background:#f8f9fa;border-radius:12px;padding:12px;height:280px;overflow-y:auto;margin:10px 0;border:1px solid #eee}
+.msg{padding:10px;border-radius:10px;margin:8px 0;line-height:1.7;font-size:15px;word-break:break-word}
+.user{background:#d3e3fd}
+.ai{background:#e6f4ea;border:1px solid #c8e6c9}
+.aiBtn{background:linear-gradient(135deg,#0f9d58,#0a6e3e)}
+.dev{background:linear-gradient(135deg,#111,#222);color:#fff;text-align:center;border:2px solid #d4af37}
+.dev h2{color:#ffd700}
+.contact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.contact a{flex:1;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:15px;min-width:110px}
+.wa{background:#25D366;color:#fff}
+.ms{background:#0084FF;color:#fff}
+.call{background:#ffd700;color:#111}
+.shareBtn{background:linear-gradient(135deg,#ffd700,#b8860b);color:#111;margin-top:10px}
+.small{font-size:12px;color:#666;text-align:center}
+.footer{text-align:center;color:#aaa;font-size:13px;padding:15px}
+</style>
+</head>
+<body>
+
+<div class="top">
+<div class="zakhrafa">✦ ✧ ✦ ✧ ✦</div>
+<h1>منصة <span>PLACE</span> التعليمية</h1>
+<p>👑 المكان الصح للنجاح - 1 ثانوي 👑</p>
+<p style="color:#fff;font-size:13px">كتب الوزارة • شرح مبسط • معلم AI • مجانا 100%</p>
+<div class="zakhrafa">✦ ─── ✦ PLACE ✦ ─── ✦</div>
+</div>
+
+<div class="container">
+
+<div id="loginPage" class="card gold">
+<h2 style="text-align:center">✨ أهلا بيك في PLACE ✨</h2>
+<p style="text-align:center">ادخل اسمك وابدأ رحلتك للنجاح</p>
+<input id="userName" type="text" placeholder="✍️ اسمك">
+<input id="userPass" type="password" placeholder="🔒 كلمة السر (أي حاجة)">
+<button type="button" id="enterBtn">🚀 دخول المنصة</button>
+<p id="loginMsg" style="text-align:center;color:red;font-size:13px"></p>
+</div>
+
+<div id="homePage" class="hidden">
+
+<div class="card gold" style="border:2px solid #0f9d58">
+<h2>🤖 المعلم الذكي AI - PLACE</h2>
+<p>اسأل في أي مادة وهيشرحلك خطوة بخطوة</p>
+<select id="subjectSelect">
+<option value="اللغة العربية">اللغة العربية</option>
+<option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+<option value="الرياضيات">الرياضيات</option>
+<option value="العلوم المتكاملة">العلوم المتكاملة</option>
+<option value="التاريخ">التاريخ</option>
+<option value="الفلسفة والمنطق">الفلسفة والمنطق</option>
+<option value="البرمجة وعلوم الحاسب">البرمجة وعلوم الحاسب</option>
+</select>
+<div id="chatBox"><div class="msg ai">🤖 أهلا بيك في PLACE! أنا معلمك الذكي.<br>جرب: حل المعادلة س + 5 = 12<br>أو: اشرح درس المنطق</div></div>
+<textarea id="questionInput" rows="2" placeholder="اكتب سؤالك هنا..."></textarea>
+<button type="button" class="aiBtn" id="askBtn">اسأل الـ AI ✨</button>
+<p class="small">⚠️ راجع إجابة الـ AI مع كتاب الوزارة</p>
+</div>
+
+<div class="card">
+<h2>أهلا بيك يا <span id="showName"></span> في PLACE 👋</h2>
+<p>📚 المكتبة الرسمية: <a href="https://studentbooks.moe.gov.eg/" target="_blank">studentbooks.moe.gov.eg</a></p>
+<button type="button" onclick="sharePlatform()" class="shareBtn">🔗 شارك المنصة مع أصحابك</button>
+<button type="button" onclick="logoutUser()" style="background:#666;margin-top:10px">تسجيل خروج</button>
+</div>
+
+<div class="card book"><b>📘 اللغة العربية</b><div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a><a class="a2" href="https://www.youtube.com/results?search_query=شرح+عربي+اولى+ثانوي+مبسط" target="_blank">▶️ شرح مبسط</a></div></div>
+<div class="card book"><b>📗 اللغة الإنجليزية</b><div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a><a class="a2" href="https://www.youtube.com/results?search_query=شرح+انجليزي+اولى+ثانوي+مبسط" target="_blank">▶️ شرح مبسط</a></div></div>
+<div class="card book"><b>📙 الرياضيات</b><div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a><a class="a2" href="https://www.youtube.com/results?search_query=شرح+رياضيات+اولى+ثانوي+مبسط" target="_blank">▶️ شرح مبسط</a></div></div>
+<div class="card book"><b>🔬 العلوم المتكاملة</b><div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a><a class="a2" href="https://www.youtube.com/results?search_query=شرح+علوم+متكاملة+اولى+ثانوي+مبسط" target="_blank">▶️ شرح مبسط</a></div></div>
+<div class="card book"><b>📜 التاريخ</b><div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a><a class="a2" href="https://www.youtube.com/results?search_query=شرح+تاريخ+اولى+ثانوي+مبسط" target="_blank">▶️ شرح مبسط</a></div></div>
+<div class="card book"><b>🤔 الفلسفة والمنطق</b><div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a><a class="a2" href="https://www.youtube.com/results?search_query=شرح+فلسفة+اولى+ثانوي+مبسط" target="_blank">▶️ شرح مبسط</a></div></div>
+<div class="card book"><b>🕌 التربية الدينية</b><div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a><a class="a2" href="https://www.youtube.com/results?search_query=شرح+دين+اولى+ثانوي" target="_blank">▶️ شرح مبسط</a></div></div>
+<div class="card book"><b>💻 البرمجة وعلوم الحاسب</b><div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a><a class="a2" href="https://www.youtube.com/results?search_query=شرح+برمجة+اولى+ثانوي" target="_blank">▶️ شرح مبسط</a></div></div>
+
+<div class="card dev">
+<div class="zakhrafa">✦ ✧ ✦</div>
+<h2>👨‍💻 المطور - فريق PLACE</h2>
+<p>لو عندك مشكلة أو عايز تضيف مادة، كلمنا على طول</p>
+<p style="font-size:18px;font-weight:bold;color:#ffd700">📞 01145951274<br>📞 01225933468</p>
+<div class="contact">
+<a class="wa" href="https://wa.me/201145951274?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20PLACE" target="_blank">💬 واتساب</a>
+<a class="wa" href="https://wa.me/201225933468?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20PLACE" target="_blank">💬 واتساب 2</a>
+<a class="ms" href="https://m.me/place.education" target="_blank">💬 ماسنجر</a>
+</div>
+<div class="contact">
+<a class="call" href="tel:01145951274">📞 اتصل بينا</a>
+<a class="call" href="tel:01225933468">📞 اتصل 2</a>
+</div>
+<button type="button" onclick="sharePlatform()" class="shareBtn">🔗 مشاركة المنصة مع الأصدقاء</button>
+<div class="zakhrafa">✦ ─── ✦ PLACE ✦ ─── ✦</div>
+</div>
+
+</div>
+</div>
+
+<div class="footer">© 2026 منصة PLACE التعليمية - صنع بحب للطلاب ♥</div>
+
+<script>
+var API_KEY = "";
+
+// دخول مضمون 100%
+function loginUser(){
+  var input = document.getElementById("userName");
+  var msg = document.getElementById("loginMsg");
+  var n = input.value.trim();
+  if(!n){
+    msg.innerText = "⚠️ اكتب اسمك الأول عشان تدخل";
+    input.focus();
+    return;
+  }
+  msg.innerText = "";
+  try{ localStorage.setItem("place_user", n); }catch(e){}
+  showHome(n);
+}
+function showHome(n){
+  document.getElementById("showName").innerText = n;
+  document.getElementById("loginPage").style.display = "none";
+  document.getElementById("homePage").style.display = "block";
+  document.getElementById("homePage").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function logoutUser(){
+  try{ localStorage.removeItem("place_user"); }catch(e){}
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("loginPage").style.display = "block";
+  document.getElementById("loginPage").classList.remove("hidden");
+}
+
+// ربط الزرار بطريقتين عشان يشتغل اكيد
+document.getElementById("enterBtn").addEventListener("click", loginUser);
+document.getElementById("askBtn").addEventListener("click", askAI);
+
+// لو مسجل قبل كده ادخل على طول
+try{
+  var saved = localStorage.getItem("place_user");
+  if(saved){ showHome(saved); }
+}catch(e){}
+
+function addMsg(text, type){
+  var box = document.getElementById("chatBox");
+  var div = document.createElement("div");
+  div.className = "msg " + type;
+  div.innerHTML = text;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+  return div;
+}
+function escapeHtml(t){
+  return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+async function askAI(){
+  var qInput = document.getElementById("questionInput");
+  var q = qInput.value.trim();
+  var sub = document.getElementById("subjectSelect").value;
+  if(q === ""){ alert("اكتب سؤالك الأول"); return; }
+  addMsg("👤 " + escapeHtml(q), "user");
+  qInput.value = "";
+  var loading = addMsg("🤖 بفكر... ثواني", "ai");
+  if(API_KEY === ""){
+    loading.remove();
+    addMsg("🤖 " + smartAnswer(q, sub), "ai");
+    return;
+  }
+  var promptText = "انت معلم مصري محترف لمنهج الصف الأول الثانوي المصري 2026، مادة " + sub + ". اشرح بأسهل طريقة وبالعامية المصرية المبسطة، خطوة بخطوة، مع مثال وسؤال للتدريب. السؤال: " + q;
+  try{
+    var res = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=" + API_KEY, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+    });
+    var data = await res.json();
+    loading.remove();
+    if(data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0]){
+      var txt = data.candidates[0].content.parts[0].text;
+      addMsg("🤖 " + escapeHtml(txt).replace(/\n/g, "<br>"), "ai");
+    } else {
+      addMsg("🤖 " + smartAnswer(q, sub), "ai");
+    }
+  }catch(e){
+    loading.remove();
+    addMsg("🤖 " + smartAnswer(q, sub), "ai");
+  }
+}
+function smartAnswer(q, sub){
+  if(q.indexOf("=") !== -1 || q.indexOf("+") !== -1 || q.indexOf("س") !== -1){
+    return "<b>في مادة " + sub + ":</b><br><b>1.</b> انقل الأرقام في ناحية والمجاهيل في ناحية<br><b>2.</b> غير الإشارة لما تنقل<br><b>3.</b> اجمع واطرح<br><b>4.</b> اقسم على معامل س<br><b>مثال:</b> س + 5 = 12 ← س = 12 - 5 = 7 ✅<br><b>جرب بنفسك:</b> س + 3 = 10";
+  }
+  return "سؤال ممتاز في <b>" + sub + "</b> 👏<br><b>الفكرة:</b> " + escapeHtml(q) + "<br><b>الشرح المبسط:</b> تخيل الدرس ده زي قصة. أول حاجة التعريف، تاني حاجة مثال من حياتنا، تالت حاجة نحل عليه 3 أسئلة.<br><b>ذاكر كده:</b> تعريف + مثال + فرق بينه وبين اللي قبله.";
+}
+function sharePlatform(){
+  var url = window.location.href;
+  var text = "🎓 منصة PLACE التعليمية - 1 ثانوي\nكتب الوزارة + شرح مبسط + معلم AI مجانا\nادخل من هنا: ";
+  if(navigator.share){
+    navigator.share({ title: "منصة PLACE التعليمية", text: text, url: url }).catch(function(){});
+  } else if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text + url).then(function(){ alert("تم النسخ ي بطل شاركه مع اصحابك ووصللهم التعليم ب اسهل طريقه"); }).catch(function(){ window.prompt("انسخ وشارك منصه Black التعليميه مع صحابك يا بطل النجاح:", url); });
+  } else {
+    window.prompt("انسخ اللينك ده وابعه لأصحابك:", url);
+  }
+}
+// خلي الدوال متاحة للـ onclick
+window.loginUser = loginUser;
+window.logoutUser = logoutUser;
+window.sharePlatform = sharePlatform;
+window.askAI = askAI;
+</script>
+</body>
+</html>
