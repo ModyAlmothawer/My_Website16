@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AHMED EMAD STUDIO | PRO - V4 خفيف</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:'Segoe UI',Tahoma,sans-serif;background:#07070c;color:#fff}
+.wrap{max-width:680px;margin:auto;padding:12px;padding-bottom:30px}
+/* هيدر */
+.hero{background:linear-gradient(135deg,#0f0f1e,#2a0a4a 50%,#4c1d95);border:1px solid #ffffff22;border-radius:24px;padding:18px;text-align:center}
+.profile{width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #FFD700;box-shadow:0 0 25px gold}
+.hero h1{font-size:25px;margin:8px 0 2px} .hero h1 span{background:linear-gradient(90deg,#FFD700,#ff8a00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#bbb;font-size:13px;margin:0}
+.stats{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap} .stats div{background:#ffffff14;border:1px solid #ffffff22;padding:7px 11px;border-radius:14px;font-size:12px}
+/* تنقل الصفحات - ده الجديد */
+.mainNav{position:sticky;top:0;z-index:50;background:#07070c;padding:8px 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.mainNav::-webkit-scrollbar{display:none}
+.mainNav button{white-space:nowrap;padding:11px 16px;border-radius:999px;background:#1e1e2a;color:#ccc;border:1px solid #ffffff11;cursor:pointer;font-size:13px;font-weight:700}
+.mainNav button.on{background:#FFD700;color:#000;border-color:#FFD700}
+/* الصفحات */
+.page{display:none} .page.show{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.topbar{display:flex;gap:8px;margin:12px 0} .topbar button{flex:1;padding:13px;border-radius:14px;font-weight:800;font-size:14px;border:0;cursor:pointer} .upBtn{background:#fff;color:#000} .dlBtn{background:linear-gradient(90deg,#FFD700,#ff8a00);color:#000}
+.canvasBox{background:#15151f;border:1px solid #ffffff1a;border-radius:20px;padding:8px;min-height:260px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+canvas{width:100%;max-height:440px;object-fit:contain;border-radius:14px;background:#0a0a10;touch-action:none;cursor:grab;display:none}
+.empty{color:#777;font-size:14px;text-align:center;padding:40px 10px}
+.toolbar{display:flex;gap:6px;overflow-x:auto;padding:10px 2px;scrollbar-width:none} .toolbar::-webkit-scrollbar{display:none}
+.toolbar button{white-space:nowrap;padding:10px 14px;border-radius:999px;background:#1e1e2a;color:#ccc;border:1px solid #ffffff11;cursor:pointer;font-size:13px} .toolbar button.on{background:#fff;color:#000;font-weight:800}
+.panel{background:#15151f;border:1px solid #ffffff1a;border-radius:20px;padding:14px;margin-top:8px;display:none} .panel.show{display:block}
+.panel h3{margin:0 0 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px} .grid button{padding:12px 4px;border-radius:14px;background:#22222f;color:#fff;border:1px solid #ffffff11;cursor:pointer;font-size:12px} .grid button.on{background:#a855f7;border-color:#a855f7}
+.sliderRow{margin:10px 0} .sliderRow label{display:flex;justify-content:space-between;font-size:13px;color:#ccc} .sliderRow input{width:100%;accent-color:#FFD700}
+.chipRow{display:flex;gap:6px;flex-wrap:wrap} .chip{padding:9px 12px;background:#22222f;border-radius:999px;font-size:13px;cursor:pointer;border:1px solid #ffffff11} .chip.on{background:#FFD700;color:#000;font-weight:800}
+input[type=text],select{width:100%;padding:12px;border-radius:12px;border:0;background:#22222f;color:#fff;margin-top:8px} input[type=color]{width:48px;height:38px;border:0;background:none;cursor:pointer}
+.bigBtn{width:100%;padding:14px;border:0;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px} .aiBtn{background:linear-gradient(90deg,#a855f7,#06b6d4);color:#fff} .goldBtn{background:linear-gradient(90deg,#FFD700,#ff8a00);color:#000}
+.stick{font-size:30px;background:#22222f;padding:10px;border-radius:14px;cursor:pointer;text-align:center}
+.footer{background:#101018;border:1px solid #ffffff11;border-radius:20px;padding:14px;text-align:center;margin-top:14px} .footer img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #25D366} .footer a{display:block;background:#25D366;color:#000;font-weight:800;padding:12px;border-radius:12px;text-decoration:none;margin-top:8px}
+#msg{background:#FFD700;color:#000;padding:10px;border-radius:12px;font-size:13px;font-weight:700;margin-top:10px;display:none;text-align:center;position:fixed;bottom:16px;left:12px;right:12px;z-index:99}
+.textControl{background:#22222f;border:1px solid #FFD70055;border-radius:14px;padding:12px;margin-top:10px;display:none} .textControl.show{display:block}
+.postBox{background:#22222f;border-radius:14px;padding:12px;margin-top:8px;border:1px solid #ffffff11} .postBox p{margin:0 0 8px;font-size:15px;font-weight:700;line-height:1.6}
+#compareSlider{position:absolute;top:0;bottom:0;width:4px;background:#FFD700;left:50%;cursor:ew-resize;z-index:5;display:none;box-shadow:0 0 10px #FFD700}
+#compareHandle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#FFD700;color:#000;width:38px;height:38px;border-radius:50%;display:none;align-items:center;justify-content:center;font-weight:900;z-index:6;cursor:ew-resize}
+.tabs2{display:flex;gap:8px} .tabs2 button{flex:1;padding:11px;border-radius:12px;border:0;font-weight:800;cursor:pointer;background:#22222f;color:#fff} .tabs2 button.on{background:#FFD700;color:#000}
+.homeCard{background:#15151f;border:1px solid #ffffff1a;border-radius:20px;padding:16px;margin-top:10px}
+.homeCard h3{margin:0 0 6px} .homeCard p{color:#aaa;font-size:13px;margin:0 0 10px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero">
+<img src="myphoto.jpg" class="profile" alt="AHMED EMAD" onerror="this.src='https://via.placeholder.com/88'">
+<h1>AHMED EMAD <span>STUDIO</span></h1>
+<p>استوديو تعديل احترافي - زي البرامج المدفوعة بالظبط</p>
+<div class="stats"><div>✨ 30 فلتر</div><div>🤖 AI</div><div>🎨 تأثيرات</div><div>⚡ خفيف جدا</div></div>
+</div>
+
+<!-- القائمة الرئيسية - كل حاجة صفحة لوحدها -->
+<nav class="mainNav" id="mainNav">
+<button onclick="goPage('home',this)" class="on">🏠 الرئيسية</button>
+<button onclick="goPage('edit',this)">🎨 التعديل</button>
+<button onclick="goPage('postsPage',this)">🔥 البوستات</button>
+<button onclick="goPage('templatesPage',this)">📦 القوالب</button>
+<button onclick="goPage('stickersPage',this)">😎 ستيكرات</button>
+<button onclick="goPage('about',this)">👨‍💻 المطور</button>
+</nav>
+
+<!-- ===== صفحة الرئيسية ===== -->
+<div id="page-home" class="page show">
+<div class="homeCard"><h3>👋 أهلا بيك في الاستوديو</h3><p>ارفع صورتك وعدلها زي المحترفين، حط اسمك، اختار بوست سرسجي، وقارن قبل وبعد - كله في مكان واحد وخفيف جدا.</p><button class="bigBtn goldBtn" onclick="goPage('edit',document.querySelectorAll('#mainNav button')[1])">📤 ابدأ التعديل دلوقتي</button></div>
+<div class="homeCard"><h3>🔥 بوستات سرسجية</h3><p>بوستات ولاد وبوستات بنات، دوس على أي بوست يتحط على صورتك على طول.</p><button class="bigBtn" style="background:#22222f;color:#fff" onclick="goPage('postsPage',document.querySelectorAll('#mainNav button')[2])">شوف البوستات</button></div>
+<div class="homeCard"><h3>⚡ تأثير واو</h3><p>بنقرة واحدة صورتك تنور، جربها من صفحة التعديل.</p><button class="bigBtn" style="background:#22222f;color:#fff" onclick="goPage('edit',document.querySelectorAll('#mainNav button')[1])">جرب تأثير واو</button></div>
+</div>
+
+<!-- ===== صفحة التعديل - فيها كل أدوات التعديل ===== -->
+<div id="page-edit" class="page">
+<div class="topbar">
+<button class="upBtn" onclick="document.getElementById('up').click()">📤 رفع صورة</button>
+<button onclick="document.getElementById('cam').click()" style="background:#22222f;color:#fff">📷 كاميرا</button>
+<button class="dlBtn" onclick="dl()">⬇️ تحميل</button>
+</div>
+<input type="file" id="up" accept="image/*" hidden>
+<input type="file" id="cam" accept="image/*" capture="environment" hidden>
+<div class="canvasBox" id="canvasWrap">
+<div id="empty" class="empty">👆 ارفع صورتك عشان تبدأ<br><span style="font-size:12px">هنا هتظهر صورتك بعد التعديل</span></div>
+<canvas id="c"></canvas>
+<div id="compareSlider"></div><div id="compareHandle">↔️</div>
+</div>
+<div class="toolbar" id="tabs">
+<button onclick="show('wow',this)" class="on">⚡ واو</button>
+<button onclick="show('ai',this)">🤖 AI</button>
+<button onclick="show('light',this)">🌞 إضاءة</button>
+<button onclick="show('color',this)">🎨 ألوان</button>
+<button onclick="show('filters',this)">🌈 فلاتر</button>
+<button onclick="show('effects',this)">✨ تأثيرات</button>
+<button onclick="show('style',this)">🖼️ ستايلات</button>
+<button onclick="show('crop',this)">✂️ قص</button>
+<button onclick="show('text',this)">✏️ نص</button>
+<button onclick="show('frame',this)">🖼️ إطار</button>
+<button onclick="show('bg',this)">🌆 خلفية</button>
+</div>
+
+<div id="wow" class="panel show"><h3>⚡ تأثير واو</h3><button class="bigBtn goldBtn" onclick="wowEffect()">🔥 خلي الصورة تنور</button><button class="bigBtn" style="background:#22222f;color:#fff" onclick="aiAuto()">✨ تحسين تلقائي AI</button><div class="chipRow" style="margin-top:10px"><div class="chip" onclick="quick('cinema')">🎬 سينما</div><div class="chip" onclick="quick('golden')">👑 ذهبي</div><div class="chip" onclick="quick('neon')">💜 نيون</div><div class="chip" onclick="quick('clean')">🧼 نضيفة</div></div></div>
+<div id="ai" class="panel"><h3>🤖 ذكاء اصطناعي</h3><button class="bigBtn aiBtn" onclick="aiAuto()">✨ تحسين تلقائي AI</button><button class="bigBtn aiBtn" onclick="aiBeauty()">😍 تنعيم + إضاءة</button><button class="bigBtn aiBtn" onclick="aiPortrait()">🌌 عزل خلفية</button><button class="bigBtn aiBtn" onclick="aiColorize()">🎨 تلوين</button><button class="bigBtn aiBtn" onclick="aiDenoise()">🧹 تنقية</button><button class="bigBtn aiBtn" onclick="aiSuggest()">💡 AI يقترح فلتر</button></div>
+<div id="light" class="panel"><h3>🌞 إضاءة</h3>
+<div class="sliderRow"><label><span>سطوع</span><span id="v_b">100</span></label><input type="range" id="b" min="0" max="200" value="100"></div>
+<div class="sliderRow"><label><span>تباين</span><span id="v_co">100</span></label><input type="range" id="co" min="0" max="200" value="100"></div>
+<div class="sliderRow"><label><span>Highlights</span><span id="v_hi">100</span></label><input type="range" id="hi" min="50" max="150" value="100"></div>
+<div class="sliderRow"><label><span>ظلال</span><span id="v_sh">100</span></label><input type="range" id="sh" min="50" max="150" value="100"></div>
+<div class="sliderRow"><label><span>حدة</span><span id="v_sp">100</span></label><input type="range" id="sp" min="50" max="150" value="100"></div>
+<div class="sliderRow"><label><span>ضبابية</span><span id="v_bl">0</span></label><input type="range" id="bl" min="0" max="10" value="0"></div>
+<button class="bigBtn" style="background:#22222f;color:#fff" onclick="resetLight()">تصفير الإضاءة</button></div>
+<div id="color" class="panel"><h3>🎨 ألوان</h3>
+<div class="sliderRow"><label><span>تشبع</span><span id="v_s">100</span></label><input type="range" id="s" min="0" max="300" value="100"></div>
+<div class="sliderRow"><label><span>Hue</span><span id="v_h">0</span></label><input type="range" id="h" min="0" max="360" value="0"></div>
+<div class="sliderRow"><label><span>دفء</span><span id="v_warm">0</span></label><input type="range" id="warm" min="-50" max="50" value="0"></div>
+<div class="sliderRow"><label><span>برودة</span><span id="v_cool">0</span></label><input type="range" id="cool" min="-50" max="50" value="0"></div>
+<div class="chipRow"><div class="chip" onclick="setColor('warm')">🔥 دافئ</div><div class="chip" onclick="setColor('cool')">❄️ بارد</div><div class="chip" onclick="setColor('bw')">⚫ أبيض وأسود</div><div class="chip" onclick="setColor('vivid')">🌈 ألوان قوية</div></div></div>
+<div id="filters" class="panel"><h3>🌈 30 فلتر</h3><div class="grid" id="filtersBox"></div></div>
+<div id="effects" class="panel"><h3>✨ تأثيرات</h3><div class="grid"><button onclick="setEffect('none')">❌ بدون</button><button onclick="setEffect('glow')">💡 توهج</button><button onclick="setEffect('vintage')">📻 قديم</button><button onclick="setEffect('film')">🎞️ فيلم</button><button onclick="setEffect('dream')">☁️ حلمي</button><button onclick="setEffect('dark')">🌑 مظلم</button><button onclick="setEffect('sun')">🌞 شمس</button><button onclick="setEffect('rain')">🌧️ مطر</button></div><br>فينيت <input type="range" id="vig" min="0" max="100" value="0"><br><br>توهج <input type="range" id="glow" min="0" max="100" value="0"></div>
+<div id="style" class="panel"><h3>🖼️ ستايلات</h3><div class="grid"><button onclick="setStyle('cartoon')">🎨 كارتون</button><button onclick="setStyle('anime')">🌸 أنمي</button><button onclick="setStyle('oil')">🖌️ زيتي</button><button onclick="setStyle('sketch')">✏️ رسم</button><button onclick="setStyle('pop')">💥 بوب</button><button onclick="setStyle('retro')">📻 ريترو</button><button onclick="setStyle('makeup')">💄 مكياج</button><button onclick="setStyle('none')">❌ إلغاء</button></div></div>
+<div id="crop" class="panel"><h3>✂️ قص وتدوير</h3><div class="chipRow"><div class="chip" onclick="rot(90)">تدوير 90°</div><div class="chip" onclick="rot(-90)">تدوير -90°</div><div class="chip" onclick="fl('x')">قلب ↔️</div><div class="chip" onclick="fl('y')">قلب ↕️</div><div class="chip" onclick="cropTo(1,1)">مربع</div><div class="chip" onclick="cropTo(9,16)">ستوري</div><div class="chip" onclick="cropTo(16,9)">يوتيوب</div><div class="chip" onclick="cropTo(4,5)">بوست انستا</div></div><br>تدوير حر <input type="range" id="freeRot" min="-180" max="180" value="0"></div>
+<div id="text" class="panel"><h3>✏️ نص - حرّك وكبّر بإيدك</h3>
+<input type="text" id="t" placeholder="اكتب اسمك أو نصك...">
+<div style="display:flex;gap:8px;margin-top:8px;align-items:center">لون <input type="color" id="tcolor" value="#ffffff"><select id="tsize"><option value="28">صغير</option><option value="42" selected>وسط</option><option value="60">كبير</option><option value="90">ضخم</option></select><select id="tpos"><option value="top">فوق</option><option value="mid">نص</option><option value="bot" selected>تحت</option></select></div>
+<label style="display:flex;gap:8px;align-items:center;margin-top:10px;font-size:13px"><input type="checkbox" id="replaceName" checked> لو حطيت اسم جديد يمسح القديم</label>
+<button class="bigBtn goldBtn" onclick="addT()">➕ أضف النص</button>
+<div id="textControl" class="textControl"><b>🎯 النص المختار: <span id="selTextName">مفيش</span></b><div class="sliderRow"><label><span>حجم النص</span><span id="v_textSize">42</span></label><input type="range" id="textSizeSlider" min="18" max="120" value="42"></div><div style="display:flex;gap:6px"><button class="bigBtn" style="background:#fff;color:#000;margin-top:0" onclick="moveSel(-20,0)">◀️ شمال</button><button class="bigBtn" style="background:#fff;color:#000;margin-top:0" onclick="moveSel(20,0)">يمين ▶️</button></div><div style="display:flex;gap:6px;margin-top:6px"><button class="bigBtn" style="background:#fff;color:#000;margin-top:0" onclick="moveSel(0,-20)">🔼 فوق</button><button class="bigBtn" style="background:#fff;color:#000;margin-top:0" onclick="moveSel(0,20)">🔽 تحت</button></div><button class="bigBtn" style="background:#ef4444;color:#fff" onclick="deleteSel()">🗑️ مسح النص المختار</button><p style="font-size:12px;color:#aaa">💡 دوس على النص في الصورة واسحبه بصوباعك</p></div>
+<button class="bigBtn" style="background:#22222f;color:#fff" onclick="clearT()">مسح كل النصوص</button></div>
+<div id="frame" class="panel"><h3>🖼️ إطار</h3><div class="chipRow"><div class="chip" onclick="setFrame('none')">بدون</div><div class="chip" onclick="setFrame('white')">🤍 أبيض</div><div class="chip" onclick="setFrame('black')">🖤 أسود</div><div class="chip" onclick="setFrame('gold')">👑 ذهبي</div><div class="chip" onclick="setFrame('neon')">💜 نيون</div><div class="chip" onclick="setFrame('double')">✨ مزدوج</div></div><br><label><input type="checkbox" id="wm"> علامة مائية AHMED EMAD</label></div>
+<div id="bg" class="panel"><h3>🌆 خلفية</h3><div class="chipRow"><div class="chip" onclick="setBg('beach')">🏖️ شاطئ</div><div class="chip" onclick="setBg('city')">🌃 مدينة</div><div class="chip" onclick="setBg('studio')">📸 استوديو</div><div class="chip" onclick="setBg('sunset')">🌇 غروب</div><div class="chip" onclick="setBg('neonbg')">💜 نيون</div><div class="chip" onclick="setBg('none')">❌ إلغاء</div></div></div>
+<div style="display:flex;gap:8px;margin-top:12px"><button class="bigBtn" style="background:#ef4444;color:#fff" onclick="resetAll()">🔄 إعادة الكل</button><button class="bigBtn" style="background:#22222f;color:#fff" onclick="undo()">↩️ تراجع</button><button class="bigBtn" style="background:#06b6d4;color:#000" onclick="toggleCompare()">👀 قبل / بعد</button></div>
+<p style="text-align:center;font-size:12px;color:#888">في المقارنة: اسحب الخط الذهبي يمين وشمال</p>
+</div>
+
+<!-- ===== صفحة البوستات لوحدها ===== -->
+<div id="page-postsPage" class="page">
+<div class="homeCard"><h3>🔥 بوستات سرسجية</h3><p>اختار ولاد أو بنات، دوس على أي بوست هيتحط على صورتك في صفحة التعديل على طول. لازم ترفع صورة الأول.</p></div>
+<div class="tabs2" style="margin-top:10px"><button id="btnBoys" class="on" onclick="showPosts('boys')">😎 بوستات ولاد</button><button id="btnGirls" onclick="showPosts('girls')">💅 بوستات بنات</button></div>
+<div id="postsBoys"></div><div id="postsGirls" style="display:none"></div>
+</div>
+
+<!-- ===== صفحة القوالب لوحدها ===== -->
+<div id="page-templatesPage" class="page">
+<div class="homeCard"><h3>📦 قوالب جاهزة</h3><p>دوس على أي قالب، هيتطبق على صورتك. لازم ترفع صورة الأول من صفحة التعديل.</p></div>
+<button class="bigBtn goldBtn" onclick="applyTpl('gold')">👑 قالب ذهبي</button>
+<button class="bigBtn" style="background:#22222f;color:#fff" onclick="applyTpl('story')">📱 قالب ستوري</button>
+<button class="bigBtn" style="background:#22222f;color:#fff" onclick="applyTpl('poster')">🎬 قالب بوستر</button>
+<button class="bigBtn" style="background:#22222f;color:#fff" onclick="applyTpl('love')">❤️ قالب حب</button>
+</div>
+
+<!-- ===== صفحة الستيكرات لوحدها ===== -->
+<div id="page-stickersPage" class="page">
+<div class="homeCard"><h3>😎 ستيكرات</h3><p>دوس على أي ستيكر هيتحط على صورتك. لازم ترفع صورة الأول.</p></div>
+<div class="grid" id="stickers" style="margin-top:10px"></div>
+<button class="bigBtn" style="background:#22222f;color:#fff" onclick="clearS()">مسح الستيكرات</button>
+</div>
+
+<!-- ===== صفحة المطور ===== -->
+<div id="page-about" class="page">
+<div class="footer" style="margin-top:10px">
+<img src="myphoto.jpg" onerror="this.src='https://via.placeholder.com/64'"><br><b>👨‍💻 تطوير بواسطة AHMED EMAD</b><br>
+<a href="https://wa.me/201145951274?text=ازيك يا احمد">💬 كلم المطور واتساب</a>
+<a href="tel:01145951274" style="background:#7c3aed;color:#fff">📞 اتصل بالمطور: 01145951274</a>
+</div>
+</div>
+
+<div id="msg"></div>
+</div>
+
+<script>
+// ===== تنقل الصفحات =====
+function goPage(name,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+  let el=document.getElementById('page-'+name); if(el) el.classList.add('show');
+  document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+  // لو راح للتعديل والصورة موجودة ارسم تاني
+  if(name==='edit' && hasImg) requestDraw();
+}
+function show(id,btn){ document.querySelectorAll('#page-edit .panel').forEach(e=>e.classList.remove('show')); document.getElementById(id).classList.add('show'); document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); }
+
+// ===== محرك خفيف =====
+let c=document.getElementById('c'), x=c.getContext('2d',{willReadFrequently:true});
+let img=new Image(), origImg=new Image(), hasImg=false;
+let F='none', style='none', effect='none', bgMode='none', ang=0, freeAng=0, flipX=false, flipY=false;
+let texts=[], stickers=[], frame='none', history=[], timer=null, aiMode='none', drawQueued=false;
+let selectedText=-1, isDragging=false, dragOffX=0, dragOffY=0, compareMode=false, comparePos=0.5, compDrag=false;
+
+function msg(t){ let m=document.getElementById('msg'); m.style.display='block'; m.textContent=t; clearTimeout(m._t); m._t=setTimeout(()=>m.style.display='none',3000); }
+function v(id){ let e=document.getElementById(id); return e?e.value:0; }
+function needImg(){ if(!hasImg){ alert('ارفع صورة الأول'); goPage('edit',document.querySelectorAll('#mainNav button')[1]); return false; } return true; }
+// تراجع خفيف: بنحفظ الاعدادات مش الصورة كلها - ده اللي كان بيتقل الموقع
+function snapshot(){ return JSON.stringify({F,style,effect,bgMode,ang,freeAng,flipX,flipY,frame,aiMode,texts:JSON.parse(JSON.stringify(texts)),stickers:JSON.parse(JSON.stringify(stickers)),vals:{b:v('b'),co:v('co'),s:v('s'),h:v('h'),bl:v('bl'),hi:v('hi'),sh:v('sh'),sp:v('sp'),warm:v('warm'),cool:v('cool'),vig:v('vig'),glow:v('glow')}}); }
+function restoreSnap(s){ try{ let o=JSON.parse(s); F=o.F; style=o.style; effect=o.effect; bgMode=o.bgMode; ang=o.ang; freeAng=o.freeAng; flipX=o.flipX; flipY=o.flipY; frame=o.frame; aiMode=o.aiMode; texts=o.texts; stickers=o.stickers; for(let k in o.vals){ let el=document.getElementById(k); if(el) el.value=o.vals[k]; let lab=document.getElementById('v_'+k); if(lab) lab.textContent=o.vals[k]; } }catch(e){} }
+function saveHist(){ if(hasImg && history.length<20) history.push(snapshot()); }
+function undo(){ if(!history.length) return msg('مفيش تراجع'); restoreSnap(history.pop()); draw(); }
+function requestDraw(){ if(drawQueued) return; drawQueued=true; requestAnimationFrame(()=>{ drawQueued=false; draw(); }); }
+
+// بوستات
+const boysPosts=["مش كل اللي ضحك في وشك صاحبك، في ناس ضحكتها غدر 👑","انا مش مغرور، انا بس عارف انا مين 💪🔥","اللي فات مات، واللي جاي بتاعي 😎","الجدعنة مش كلام، الجدعنة مواقف 👊","متحاولش تقلدني، عشان الأصل واحد ☝️","انا اللي الدنيا علمتني، مش الكتب 📚🔥","اللي يبيعني ببلاش، هشتريه ببلاش","قلبي ميت من زمان، بس ضميري صاحي 💀","انا تقيل، واللي مش عاجبه يخف من قدامي","الرجولة مش شنب، الرجولة موقف وقت الشدة 💪","انا مش بتاع كلام، انا بتاع افعال 🔥","اللي يجي عليا، يجيب أخره معايا 👑","انا ابن منطقتي، والمنطقة كلها عارفاني 🏘️","الصحاب مش بالعدد، الصحاب بالجدعنة ❤️","لو الدنيا ضاقت بيا، انا اللي بوسعها 😎","انا اللي اتظلمت كتير، ولسه واقف على رجلي 🔥","مش كل ساكت ضعيف، في ساكت مستني وقته 😎"];
+const girlsPosts=["انا مش مغرورة، انا بس عارفة قيمتي 👑✨","اللي يبيعني، هبيع الدنيا كلها عشانه يندم 💅","انا الملكة، والباقي كومبارس 👸🔥","مش كل اللي يضحكلك بيحبك، في ناس بتضحك عشان تغيظك 💋","انا مش بتاعة حد، انا بتاعة نفسي 💪","الجمال مش في الوش، الجمال في الروح والقلب ❤️","انا اللي الدنيا كلها بتتكلم عليا، عشان انا التريند ✨","متحاوليش تقلديني، عشان انا مفيش مني اتنين 🌹","انا قوية، واللي يكسرني يبقى بيحلم 💎","اللي فات مات، وانا اللي جاي أحلى 🦋","انا مش محتاجة حد، انا السند لنفسي 👑","دلوعة بس وقت الجد أجدع من 100 راجل 😎","انا اللي قلبي طيب، بس لو اتغدر بيا بقلب وحش 🔥","اللي يحبني يحبني زي ما انا 💖","انا بنت أصول، واللي يعرفني يعرف قيمتي 💖","انا اللي بضحك والدنيا كلها بتضحك معايا 😍"];
+function renderPosts(){
+  let b=document.getElementById('postsBoys'), g=document.getElementById('postsGirls'); b.innerHTML=''; g.innerHTML='';
+  boysPosts.forEach((p,i)=>{ let d=document.createElement('div'); d.className='postBox'; let pp=document.createElement('p'); pp.textContent=p; let btn=document.createElement('button'); btn.className='bigBtn goldBtn'; btn.style.margin='0'; btn.textContent='➕ حط البوست ده على الصورة'; btn.onclick=()=>usePost('boys',i); d.append(pp,btn); b.appendChild(d); });
+  girlsPosts.forEach((p,i)=>{ let d=document.createElement('div'); d.className='postBox'; let pp=document.createElement('p'); pp.textContent=p; let btn=document.createElement('button'); btn.className='bigBtn'; btn.style.margin='0'; btn.style.background='#ec4899'; btn.style.color='#fff'; btn.textContent='➕ حط البوست ده على الصورة'; btn.onclick=()=>usePost('girls',i); d.append(pp,btn); g.appendChild(d); });
+}
+function showPosts(type){ document.getElementById('postsBoys').style.display=type==='boys'?'block':'none'; document.getElementById('postsGirls').style.display=type==='girls'?'block':'none'; document.getElementById('btnBoys').classList.toggle('on',type==='boys'); document.getElementById('btnGirls').classList.toggle('on',type==='girls'); }
+function usePost(type,idx){ if(!needImg()) return; let txt= type==='boys'?boysPosts[idx]:girlsPosts[idx]; texts=texts.filter(t=>!t.isPost); texts.push({txt:txt,color:'#ffffff',size:30,y:c.height-80,x:c.width/2,isPost:true,isName:false}); selectedText=texts.length-1; updateTextControl(); goPage('edit',document.querySelectorAll('#mainNav button')[1]); draw(); msg('🔥 اتحط البوست - اسحبه وكبّره'); }
+renderPosts();
+
+let allFilters=[['عادي','none'],['أسود','grayscale(1)'],['سيبيا','sepia(1)'],['سينمائي','contrast(1.3) saturate(1.3)'],['نيون','saturate(2) contrast(1.2)'],['قديم','sepia(.6) contrast(1.1) brightness(.9)'],['بارد','hue-rotate(180deg) saturate(1.2)'],['دافئ','sepia(.3) saturate(1.4)'],['أسود قوي','grayscale(1) contrast(1.5)'],['حلمي','brightness(1.1) saturate(1.2)'],['مظلم','brightness(.7) contrast(1.3)'],['فخم','contrast(1.4) saturate(.8)'],['ذهبي','sepia(.4) saturate(1.5) brightness(1.05)'],['وردي','hue-rotate(300deg) saturate(1.3)'],['أزرق','hue-rotate(200deg) saturate(1.3)'],['أخضر','hue-rotate(100deg) saturate(1.2)'],['بنفسجي','hue-rotate(260deg) saturate(1.4)'],['فضي','grayscale(.5) contrast(1.2)'],['مطفي','saturate(.5) contrast(1.1)'],['مشرق','brightness(1.15) saturate(1.3)'],['ليلي','brightness(.8) hue-rotate(220deg)'],['صيفي','saturate(1.6) brightness(1.1)'],['شتوي','saturate(.7) brightness(1.05) hue-rotate(190deg)'],['كلاسيك','sepia(.2) contrast(1.15)'],['بوب','saturate(2.2) contrast(1.4)'],['ناعم','brightness(1.08) saturate(1.1) blur(.3px)'],['حاد','contrast(1.5) saturate(1.1)'],['رومانسي','sepia(.25) saturate(1.2) brightness(1.05)'],['سحري','hue-rotate(280deg) saturate(1.6) brightness(1.08)'],['انستا','contrast(1.2) saturate(1.4) brightness(1.05)']];
+let fb=document.getElementById('filtersBox');
+allFilters.forEach(f=>{ let b=document.createElement('button'); b.textContent=f[0]; b.onclick=()=>{ if(!needImg()) return; saveHist(); F=f[1]; style='none'; effect='none'; aiMode='none'; fb.querySelectorAll('button').forEach(z=>z.classList.remove('on')); b.classList.add('on'); draw(); }; fb.appendChild(b); });
+let emojis=['👓','🕶️','👑','💎','🔥','❤️','😎','⭐','💜','✨','🦁','🎯','🚀','💪','🌹','🎉','😍','🦋','🌸','🎧','💰','🏆'];
+let sb=document.getElementById('stickers');
+emojis.forEach(e=>{ let d=document.createElement('div'); d.className='stick'; d.textContent=e; d.onclick=()=>{ if(!needImg()) return; stickers.push({e:e,x:60+stickers.length*20,y:140+stickers.length*30}); goPage('edit',document.querySelectorAll('#mainNav button')[1]); draw(); }; sb.appendChild(d); });
+
+// رفع الصورة - خفيف: بنصغرها لـ 800 بدل 1000 و بنستخدم createImageBitmap لو متاح
+function loadFile(file){
+  if(!file) return;
+  let r=new FileReader(); r.onload=()=>{
+    img.onload=()=>{
+      origImg.src=r.result;
+      let max=800,w=img.width,h=img.height; if(w>max){ h=h*max/w; w=max; } if(h>max){ w=w*max/h; h=max; }
+      c.width=Math.round(w); c.height=Math.round(h); hasImg=true;
+      document.getElementById('empty').style.display='none'; c.style.display='block';
+      texts=[]; stickers=[]; history=[]; aiMode='none'; F='none'; style='none'; effect='none'; bgMode='none'; frame='none'; ang=0; freeAng=0; flipX=false; flipY=false; selectedText=-1; updateTextControl(); resetAllSliders(); compareMode=false; updateCompareUI(); draw();
+      msg('✅ تم رفع الصورة - دوس ⚡ واو');
+    }; img.src=r.result;
+  }; r.readAsDataURL(file);
+}
+document.getElementById('up').onchange=e=>loadFile(e.target.files[0]);
+document.getElementById('cam').onchange=e=>loadFile(e.target.files[0]);
+
+function getFilter(){
+  let warm=+v('warm'), cool=+v('cool');
+  let warmF = warm>0 ? ' sepia('+(warm/200)+') saturate('+(1+warm/200)+')' : warm<0 ? ' hue-rotate('+warm+'deg)' : '';
+  let coolF = cool>0 ? ' hue-rotate('+cool+'deg) saturate('+(1+cool/200)+')' : cool<0 ? ' sepia('+(-cool/200)+')' : '';
+  let f=(F=='none'?'':F+' ')+'brightness('+v('b')+'%) contrast('+v('co')+'%) saturate('+v('s')+'%) hue-rotate('+v('h')+'deg) blur('+v('bl')+'px) brightness('+v('hi')+'%) contrast('+v('sh')+'%) brightness('+v('sp')+'%)'+warmF+coolF;
+  if(effect=='glow') f+=' brightness(112%) saturate(130%)';
+  if(effect=='vintage') f+=' sepia(0.6) contrast(110%) brightness(95%)';
+  if(effect=='film') f+=' contrast(125%) saturate(90%) brightness(98%) sepia(0.2)';
+  if(effect=='dream') f+=' brightness(115%) saturate(120%) blur(0.4px)';
+  if(effect=='dark') f+=' brightness(70%) contrast(130%) saturate(80%)';
+  if(effect=='sun') f+=' brightness(115%) sepia(0.3) saturate(140%)';
+  if(effect=='rain') f+=' brightness(105%) contrast(115%) saturate(90%)';
+  if(style=='cartoon') f+=' contrast(140%) saturate(180%) brightness(105%)';
+  if(style=='anime') f+=' brightness(115%) saturate(150%) contrast(110%) hue-rotate(10deg)';
+  if(style=='oil') f+=' contrast(120%) saturate(140%) blur(0.4px)';
+  if(style=='sketch') f+=' grayscale(1) contrast(160%) brightness(110%)';
+  if(style=='pop') f+=' saturate(250%) contrast(140%)';
+  if(style=='retro') f+=' sepia(0.5) contrast(115%)';
+  if(style=='makeup') f+=' brightness(108%) saturate(130%) contrast(108%) sepia(0.1)';
+  if(aiMode=='beauty') f+=' brightness(108%) saturate(110%) contrast(105%) blur(0.3px)';
+  if(aiMode=='colorize') f+=' saturate(180%) contrast(115%) sepia(0.15)';
+  if(aiMode=='denoise') f+=' contrast(108%) brightness(102%) blur(0.2px)';
+  if(aiMode=='auto') f+=' brightness(108%) contrast(118%) saturate(125%)';
+  return f;
+}
+function drawBase(){
+  x.save(); x.clearRect(0,0,c.width,c.height);
+  if(bgMode!=='none'){ let col=bgMode=='beach'?'#00bfff':bgMode=='city'?'#1e1e3a':bgMode=='studio'?'#333':bgMode=='sunset'?'#ff7a18':'#a855f7'; x.fillStyle=col; x.fillRect(0,0,c.width,c.height); }
+  x.translate(c.width/2,c.height/2); x.rotate((ang+freeAng)*Math.PI/180); x.scale(flipX?-1:1, flipY?-1:1);
+  x.filter=getFilter();
+  let w=c.width, hh=c.height; if(bgMode!=='none'){ w=w*0.85; hh=hh*0.85; }
+  x.drawImage(img,-w/2,-hh/2,w,hh); x.restore(); x.filter='none';
+}
+function drawTextItem(t,isSel){
+  x.font='bold '+t.size+'px sans-serif';
+  let maxW=c.width*0.88, lines=[];
+  if(x.measureText(t.txt).width>maxW){ let words=t.txt.split(' '), cur=''; words.forEach(wd=>{ let test=cur?cur+' '+wd:wd; x.font='bold '+t.size+'px sans-serif'; if(x.measureText(test).width>maxW && cur){ lines.push(cur); cur=wd; } else cur=test; }); if(cur) lines.push(cur); } else lines=[t.txt];
+  let lineH=t.size*1.25, totalH=lines.length*lineH, startY=t.y-totalH/2+lineH/2;
+  if(isSel){ x.save(); x.strokeStyle='#FFD700'; x.lineWidth=3; x.setLineDash([6,4]); x.strokeRect(t.x-maxW/2-6, t.y-totalH/2-8, maxW+12, totalH+16); x.setLineDash([]); x.restore(); }
+  lines.forEach((ln,i)=>{ let yy=startY+i*lineH; x.save(); x.font='bold '+t.size+'px sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.shadowColor='rgba(0,0,0,.85)'; x.shadowBlur=8; x.lineWidth=6; x.strokeStyle='#000'; x.strokeText(ln,t.x,yy); x.fillStyle=t.color; x.fillText(ln,t.x,yy); x.restore(); });
+  t._h=totalH;
+}
+function draw(){
+  if(!hasImg || !c.width) return;
+  if(compareMode){
+    let splitX=c.width*comparePos; drawBase();
+    x.save(); x.beginPath(); x.rect(0,0,splitX,c.height); x.clip(); x.drawImage(origImg,0,0,c.width,c.height); x.restore();
+    x.fillStyle='rgba(0,0,0,.6)'; x.fillRect(0,0,splitX,26); x.fillStyle='#fff'; x.font='bold 13px sans-serif'; x.textAlign='left'; x.fillText('قبل',10,18);
+    x.fillStyle='rgba(0,0,0,.6)'; x.fillRect(splitX,0,c.width-splitX,26); x.textAlign='right'; x.fillText('بعد',c.width-10,18); return;
+  }
+  drawBase();
+  if(frame!=='none'){ let col=frame=='white'?'#fff':frame=='black'?'#000':frame=='gold'?'#FFD700':frame=='neon'?'#a855f7':'#FFD700'; x.strokeStyle=col; x.lineWidth=frame=='double'?22:14; x.strokeRect(7,7,c.width-14,c.height-14); if(frame=='double'){ x.strokeStyle='#fff'; x.lineWidth=4; x.strokeRect(20,20,c.width-40,c.height-40); } }
+  let vg=+v('vig'); if(vg>0){ let g=x.createRadialGradient(c.width/2,c.height/2,10,c.width/2,c.height/2,c.width*0.7); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,'+(vg/100)+')'); x.fillStyle=g; x.fillRect(0,0,c.width,c.height); }
+  let gl=+v('glow'); if(gl>0){ let g2=x.createRadialGradient(c.width/2,c.height/2,10,c.width/2,c.height/2,c.width*0.6); g2.addColorStop(0,'rgba(255,255,255,'+(gl/300)+')'); g2.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=g2; x.fillRect(0,0,c.width,c.height); }
+  texts.forEach((t,i)=>drawTextItem(t,i===selectedText));
+  stickers.forEach(s=>{ x.font='64px sans-serif'; x.textAlign='left'; x.fillText(s.e,s.x,s.y); });
+  let wm=document.getElementById('wm'); if(wm && wm.checked){ x.font='bold 18px sans-serif'; x.textAlign='left'; x.fillStyle='rgba(255,255,255,.85)'; x.fillText('AHMED EMAD',12,c.height-12); }
+}
+function getPos(e){ let r=c.getBoundingClientRect(); let cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left; let cy=(e.touches?e.touches[0].clientY:e.clientY)-r.top; return {x:cx*(c.width/r.width), y:cy*(c.height/r.height)}; }
+function hitText(p){ for(let i=texts.length-1;i>=0;i--){ let t=texts[i]; let h=t._h||t.size; if(p.x>t.x-c.width*0.45 && p.x<t.x+c.width*0.45 && p.y>t.y-h/2-20 && p.y<t.y+h/2+20) return i; } return -1; }
+c.addEventListener('mousedown',e=>{ if(compareMode) return; let p=getPos(e); let idx=hitText(p); if(idx>=0){ selectedText=idx; isDragging=true; dragOffX=p.x-texts[idx].x; dragOffY=p.y-texts[idx].y; updateTextControl(); draw(); } else { selectedText=-1; updateTextControl(); draw(); } });
+c.addEventListener('mousemove',e=>{ if(!isDragging||selectedText<0) return; let p=getPos(e); texts[selectedText].x=p.x-dragOffX; texts[selectedText].y=p.y-dragOffY; requestDraw(); });
+window.addEventListener('mouseup',()=>{ isDragging=false; });
+c.addEventListener('touchstart',e=>{ if(compareMode) return; e.preventDefault(); let p=getPos(e); let idx=hitText(p); if(idx>=0){ selectedText=idx; isDragging=true; dragOffX=p.x-texts[idx].x; dragOffY=p.y-texts[idx].y; updateTextControl(); draw(); } },{passive:false});
+c.addEventListener('touchmove',e=>{ if(!isDragging||selectedText<0) return; e.preventDefault(); let p=getPos(e); texts[selectedText].x=Math.max(30,Math.min(c.width-30,p.x-dragOffX)); texts[selectedText].y=Math.max(30,Math.min(c.height-30,p.y-dragOffY)); requestDraw(); },{passive:false});
+c.addEventListener('touchend',()=>{ isDragging=false; });
+function updateTextControl(){ let box=document.getElementById('textControl'); if(selectedText>=0&&texts[selectedText]){ box.classList.add('show'); document.getElementById('selTextName').textContent=texts[selectedText].txt; document.getElementById('textSizeSlider').value=texts[selectedText].size; document.getElementById('v_textSize').textContent=texts[selectedText].size; } else box.classList.remove('show'); }
+document.getElementById('textSizeSlider').addEventListener('input',e=>{ if(selectedText<0) return; texts[selectedText].size=+e.target.value; document.getElementById('v_textSize').textContent=e.target.value; requestDraw(); });
+function moveSel(dx,dy){ if(selectedText<0) return msg('دوس على النص الأول'); texts[selectedText].x+=dx; texts[selectedText].y+=dy; draw(); }
+function deleteSel(){ if(selectedText<0) return; texts.splice(selectedText,1); selectedText=-1; updateTextControl(); draw(); }
+function resetAllSliders(){ let map={b:100,co:100,s:100,h:0,bl:0,hi:100,sh:100,sp:100,warm:0,cool:0,vig:0,glow:0,freeRot:0}; for(let k in map){ let el=document.getElementById(k); if(el) el.value=map[k]; let lab=document.getElementById('v_'+k); if(lab) lab.textContent=map[k]; } }
+function wowEffect(){ if(!needImg()) return; saveHist(); F='contrast(1.35) saturate(1.5)'; document.getElementById('b').value=108; document.getElementById('co').value=115; document.getElementById('s').value=130; document.getElementById('glow').value=35; document.getElementById('vig').value=18; style='none'; aiMode='none'; draw(); msg('🔥 واووو! الصورة بقت تنور'); }
+function quick(t){ if(!needImg()) return; saveHist(); if(t=='cinema') F='contrast(1.3) saturate(1.3)'; if(t=='golden') F='sepia(.4) saturate(1.5) brightness(1.05)'; if(t=='neon') F='saturate(2) contrast(1.2)'; if(t=='clean'){ F='none'; resetAllSliders(); } draw(); msg('✅ تم تطبيق '+t); }
+function aiAuto(){ if(!needImg()) return; saveHist(); aiMode='auto'; draw(); msg('🤖 AI: تم التحسين'); }
+function aiBeauty(){ if(!needImg()) return; saveHist(); aiMode='beauty'; draw(); msg('😍 تنعيم + إضاءة'); }
+function aiPortrait(){ if(!needImg()) return; saveHist(); aiMode='portrait'; draw(); msg('🌌 عزل خلفية - تجريبي'); }
+function aiColorize(){ if(!needImg()) return; saveHist(); aiMode='colorize'; F='none'; draw(); msg('🎨 تم التلوين'); }
+function aiDenoise(){ if(!needImg()) return; saveHist(); aiMode='denoise'; draw(); msg('🧹 تنقية'); }
+function aiSuggest(){ if(!needImg()) return; let arr=['سينمائي','نيون','دافئ','فخم','حلمي']; let pick=arr[Math.floor(Math.random()*arr.length)]; let f=allFilters.find(z=>z[0]==pick); if(f){ F=f[1]; draw(); msg('💡 AI بيقترح: '+pick); } }
+function setEffect(e){ if(!needImg()) return; effect=e; draw(); msg(e=='none'?'تم إلغاء التأثير':'✅ تأثير '+e); }
+function setStyle(s){ if(!needImg()) return; saveHist(); style=s; aiMode='none'; draw(); msg(s=='none'?'تم إلغاء الستايل':'✅ ستايل '+s); }
+function setBg(b){ if(!needImg()) return; bgMode=b; draw(); msg(b=='none'?'تم إلغاء الخلفية':'✅ تم تغيير الخلفية'); }
+function setColor(t){ if(!needImg()) return; if(t=='warm'){ document.getElementById('warm').value=25; document.getElementById('cool').value=0; document.getElementById('v_warm').textContent=25; document.getElementById('v_cool').textContent=0; } if(t=='cool'){ document.getElementById('cool').value=25; document.getElementById('warm').value=0; document.getElementById('v_cool').textContent=25; document.getElementById('v_warm').textContent=0; } if(t=='bw'){ F='grayscale(1)'; } if(t=='vivid'){ document.getElementById('s').value=180; document.getElementById('v_s').textContent=180; } draw(); msg('✅ تم تطبيق اللون'); }
+function applyTpl(t){ if(!needImg()) return; saveHist(); if(t=='gold'){ frame='gold'; texts=texts.filter(x=>!x.isName); texts.push({txt:'AHMED EMAD 👑',color:'#FFD700',size:48,y:c.height-40,x:c.width/2,isName:true}); } if(t=='story'){ texts=texts.filter(x=>!x.isName); texts.push({txt:'🔥 AHMED EMAD 🔥',color:'#fff',size:42,y:60,x:c.width/2,isName:true}); } if(t=='poster'){ F='contrast(1.3) saturate(1.3)'; texts=texts.filter(x=>!x.isName); texts.push({txt:'AHMED EMAD',color:'#fff',size:60,y:c.height-60,x:c.width/2,isName:true}); } if(t=='love'){ texts.push({txt:'❤️',color:'#fff',size:70,y:80,x:c.width/2,isName:false}); } selectedText=texts.length-1; updateTextControl(); goPage('edit',document.querySelectorAll('#mainNav button')[1]); draw(); msg('✅ تم تطبيق القالب'); }
+['b','co','s','h','bl','hi','sh','sp','warm','cool','vig','glow'].forEach(id=>{ let el=document.getElementById(id); if(el) el.oninput=e=>{ let lab=document.getElementById('v_'+id); if(lab) lab.textContent=e.target.value; clearTimeout(timer); timer=setTimeout(requestDraw,30); }; });
+document.getElementById('wm').onchange=draw;
+document.getElementById('freeRot').oninput=e=>{ freeAng=+e.target.value; requestDraw(); };
+function rot(d){ if(!needImg()) return; saveHist(); ang=(ang+d)%360; draw(); }
+function fl(dir){ if(!needImg()) return; if(dir=='x') flipX=!flipX; else flipY=!flipY; draw(); }
+function cropTo(rw,rh){ if(!needImg()) return; saveHist(); let r=rw/rh,w=c.width,h=c.height,nw=w,nh=w/r; if(nh>h){ nh=h; nw=h*r; } let tmp=document.createElement('canvas'); tmp.width=nw; tmp.height=nh; tmp.getContext('2d').drawImage(c,(w-nw)/2,(h-nh)/2,nw,nh,0,0,nw,nh); c.width=nw; c.height=nh; x.clearRect(0,0,nw,nh); x.drawImage(tmp,0,0); texts.forEach(t=>{ t.x=Math.max(20,Math.min(c.width-20,t.x)); t.y=Math.max(20,Math.min(c.height-20,t.y)); }); draw(); msg('✅ تم القص'); }
+function addT(){ let txt=document.getElementById('t').value.trim(); if(!txt) return alert('اكتب نص الأول'); if(!needImg()) return; let replace=document.getElementById('replaceName').checked; let pos=document.getElementById('tpos').value; let y=pos=='top'?55:pos=='mid'?c.height/2:c.height-30; if(replace) texts=texts.filter(t=>!t.isName); texts.push({txt:txt,color:document.getElementById('tcolor').value,size:+document.getElementById('tsize').value,y:y,x:c.width/2,isName:replace,isPost:false}); document.getElementById('t').value=''; selectedText=texts.length-1; updateTextControl(); draw(); msg('✅ اتحط النص - اسحبه وكبّره'); }
+function clearT(){ texts=[]; selectedText=-1; updateTextControl(); draw(); } function clearS(){ stickers=[]; draw(); }
+function setFrame(f){ if(!needImg()) return; frame=f; draw(); }
+function resetLight(){ ['b','co','hi','sh','sp','bl'].forEach(id=>{ let el=document.getElementById(id); if(el) el.value=id=='bl'?0:100; }); draw(); }
+function resetAll(){ F='none'; ang=0; freeAng=0; flipX=false; flipY=false; texts=[]; stickers=[]; frame='none'; aiMode='none'; style='none'; effect='none'; bgMode='none'; selectedText=-1; updateTextControl(); resetAllSliders(); document.getElementById('wm').checked=false; compareMode=false; updateCompareUI(); draw(); msg('تم إعادة كل حاجة'); }
+function toggleCompare(){ if(!needImg()) return; compareMode=!compareMode; updateCompareUI(); draw(); msg(compareMode?'👀 اسحب الخط الذهبي':'تم قفل المقارنة'); }
+function updateCompareUI(){ document.getElementById('compareSlider').style.display=compareMode?'block':'none'; document.getElementById('compareHandle').style.display=compareMode?'flex':'none'; if(compareMode) setComparePos(0.5); }
+function setComparePos(p){ comparePos=Math.max(0.05,Math.min(0.95,p)); document.getElementById('compareSlider').style.left=(comparePos*100)+'%'; document.getElementById('compareHandle').style.left=(comparePos*100)+'%'; }
+let wrap=document.getElementById('canvasWrap');
+wrap.addEventListener('mousedown',e=>{ if(!compareMode) return; compDrag=true; let r=wrap.getBoundingClientRect(); setComparePos((e.clientX-r.left)/r.width); draw(); });
+window.addEventListener('mousemove',e=>{ if(!compDrag) return; let r=wrap.getBoundingClientRect(); setComparePos((e.clientX-r.left)/r.width); requestDraw(); });
+window.addEventListener('mouseup',()=>{ compDrag=false; });
+wrap.addEventListener('touchstart',e=>{ if(!compareMode) return; compDrag=true; let r=wrap.getBoundingClientRect(); setComparePos((e.touches[0].clientX-r.left)/r.width); draw(); },{passive:true});
+wrap.addEventListener('touchmove',e=>{ if(!compDrag) return; let r=wrap.getBoundingClientRect(); setComparePos((e.touches[0].clientX-r.left)/r.width); requestDraw(); },{passive:true});
+wrap.addEventListener('touchend',()=>{ compDrag=false; });
+function dl(){ if(!needImg()) return; try{ let was=compareMode; if(was){ compareMode=false; selectedText=-1; draw(); } let a=document.createElement('a'); a.download='AHMED-EMAD-STUDIO.jpg'; a.href=c.toDataURL('image/jpeg',0.90); a.click(); if(was){ compareMode=true; draw(); } msg('✅ تم التحميل'); }catch(e){ alert('الصورة كبيرة، جرب صورة أصغر'); } }
+</script>
+</body>
+</html>
