@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محرر صور برو</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:sans-serif;background:#0f0f0f;color:#fff}
+header{padding:15px;text-align:center;background:#1a1a1a;font-size:22px;font-weight:800}
+header span{color:#a855f7}
+.wrap{max-width:1000px;margin:auto;padding:12px}
+.top{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button{padding:10px 14px;border:0;border-radius:12px;background:#262626;color:#fff;cursor:pointer}
+button.active{background:#7c3aed}
+button.green{background:#22c55e;color:#000;font-weight:800}
+canvas{width:100%;max-height:55vh;object-fit:contain;background:#222;border-radius:16px;margin:12px 0;touch-action:none}
+.panel{background:#1a1a1a;border-radius:16px;padding:14px;margin-bottom:12px}
+.panel h3{margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+label{flex:1;min-width:140px;background:#262626;padding:10px;border-radius:12px;font-size:13px}
+input[type=range]{width:100%}
+input[type=text],input[type=color],select{width:100%;padding:10px;border-radius:10px;border:0;background:#333;color:#fff;margin-top:6px}
+.filter-btn{width:70px;height:70px;border-radius:14px;font-size:24px;background:#333}
+.sticker{font-size:28px;padding:8px}
+</style>
+</head>
+<body>
+<header>📸 محرر صور <span>PRO</span></header>
+<div class="wrap">
+<div class="top">
+<input type="file" id="upload" accept="image/*" hidden>
+<button class="green" onclick="document.getElementById('upload').click()">📤 رفع صورة</button>
+<button onclick="resetAll()">🔄 إعادة</button>
+<button onclick="undo()">↩️ تراجع</button>
+<button onclick="rotateL()">↪️ شمال</button>
+<button onclick="rotateR()">↩️ يمين</button>
+<button onclick="flipH()">↔️ قلب أفقي</button>
+<button onclick="flipV()">↕️ قلب عمودي</button>
+<button onclick="cropCenter()">✂️ قص مربع</button>
+<button class="green" onclick="downloadImg('png')">⬇️ تحميل PNG</button>
+<button class="green" onclick="downloadImg('jpeg')">⬇️ تحميل JPG</button>
+</div>
+
+<canvas id="c"></canvas>
+
+<div class="panel"><h3>🎨 فلاتر جاهزة</h3><div class="row" id="filters"></div></div>
+
+<div class="panel"><h3>🌞 تعديل الألوان</h3>
+<div class="row">
+<label>سطوع <span id="v-bright">100</span><input type="range" id="bright" min="0" max="200" value="100"></label>
+<label>تباين <span id="v-contrast">100</span><input type="range" id="contrast" min="0" max="200" value="100"></label>
+<label>تشبع <span id="v-sat">100</span><input type="range" id="sat" min="0" max="300" value="100"></label>
+<label>تدرج لوني <span id="v-hue">0</span><input type="range" id="hue" min="0" max="360" value="0"></label>
+<label>تمويه <span id="v-blur">0</span><input type="range" id="blur" min="0" max="10" value="0"></label>
+<label>أبيض وأسود <span id="v-gray">0</span><input type="range" id="gray" min="0" max="100" value="0"></label>
+<label>سيبيا <span id="v-sepia">0</span><input type="range" id="sepia" min="0" max="100" value="0"></label>
+<label>عكس <span id="v-invert">0</span><input type="range" id="invert" min="0" max="100" value="0"></label>
+</div></div>
+
+<div class="panel"><h3>✏️ رسم ونص وستيكرات</h3>
+<div class="row">
+<button onclick="mode='draw';setActive(this)">🖌️ رسم</button>
+<button onclick="mode='erase';setActive(this)">🧽 مسح</button>
+<button onclick="mode='none';setActive(this)">🖱️ تحديد</button>
+<label>لون الفرشة<input type="color" id="brushColor" value="#ff0000"></label>
+<label>حجم الفرشة<input type="range" id="brushSize" min="2" max="50" value="8"></label>
+</div>
+<div class="row" style="margin-top:10px">
+<input type="text" id="textInput" placeholder="اكتب نص هنا...">
+<input type="color" id="textColor" value="#ffffff" style="width:70px">
+<button onclick="addText()">➕ أضف النص</button>
+</div>
+<div class="row" style="margin-top:10px">
+<span class="sticker" onclick="addSticker(this.innerText)">😍</span><span class="sticker" onclick="addSticker(this.innerText)">🔥</span><span class="sticker" onclick="addSticker(this.innerText)">❤️</span><span class="sticker" onclick="addSticker(this.innerText)">⭐</span><span class="sticker" onclick="addSticker(this.innerText)">👑</span><span class="sticker" onclick="addSticker(this.innerText)">😂</span><span class="sticker" onclick="addSticker(this.innerText)">🎉</span><span class="sticker" onclick="addSticker(this.innerText)">💎</span><span class="sticker" onclick="addSticker(this.innerText)">🦁</span><span class="sticker" onclick="addSticker(this.innerText)">🌹</span>
+</div>
+</div>
+
+<div class="panel"><h3>🖼️ إطار</h3>
+<div class="row">
+<button onclick="setFrame('#fff')">أبيض</button>
+<button onclick="setFrame('#000')">أسود</button>
+<button onclick="setFrame('#a855f7')">بنفسجي</button>
+<button onclick="setFrame('#f59e0b')">ذهبي</button>
+<button onclick="setFrame('')">بدون</button>
+<label>سمك الإطار<input type="range" id="frameW" min="0" max="40" value="0"></label>
+</div></div>
+</div>
+
+<script>
+let canvas=document.getElementById('c'), ctx=canvas.getContext('2d');
+let img=new Image(), history=[], mode='none', drawing=false, lastX,lastY, frame='', frameW=0, angle=0, flipHv=false, flipVv=false;
+let filters=[
+ {n:'عادي',f:'none',e:'🙂'},{n:'أبيض وأسود',f:'grayscale(100%)',e:'⬛'},{n:'سيبيا',f:'sepia(100%)',e:'🟫'},{n:'فينتاج',f:'sepia(60%) contrast(110%) brightness(110%)',e:'📷'},{n:'سينمائي',f:'contrast(130%) saturate(130%)',e:'🎬'},{n:'بارد',f:'hue-rotate(180deg) saturate(120%)',e:'🧊'},{n:'دافئ',f:'hue-rotate(-30deg) saturate(140%)',e:'🔥'},{n:'نيون',f:'saturate(200%) contrast(140%)',e:'🌈'},{n:'ضبابي',f:'blur(1px) brightness(115%)',e:'🌫️'},{n:'معكوس',f:'invert(100%)',e:'👽'}
+];
+let fDiv=document.getElementById('filters');
+filters.forEach(f=>{
+ let b=document.createElement('button'); b.className='filter-btn'; b.innerHTML=f.e+'<br><small style="font-size:11px">'+f.n+'</small>';
+ b.onclick=()=>{applyPreset(f.f); document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active')};
+ fDiv.appendChild(b);
+});
+let preset='none';
+function applyPreset(f){preset=f; render();}
+function save(){history.push(canvas.toDataURL()); if(history.length>20) history.shift();}
+function undo(){if(!history.length) return; let d=new Image(); d.onload=()=>{canvas.width=d.width;canvas.height=d.height;ctx.drawImage(d,0,0);}; d.src=history.pop();}
+function resetAll(){preset='none';['bright','contrast','sat','hue','blur','gray','sepia','invert'].forEach(id=>document.getElementById(id).value=id=='bright'||id=='contrast'||id=='sat'?100:0); frame=''; angle=0; flipHv=flipVv=false; render();}
+document.getElementById('upload').addEventListener('change',e=>{
+ let r=new FileReader(); r.onload=()=>{img.onload=()=>{canvas.width=img.width; canvas.height=img.height; resetAll();}; img.src=r.result;}; r.readAsDataURL(e.target.files[0]);
+});
+function getFilter(){
+ let b=document.getElementById('bright').value, c=document.getElementById('contrast').value, s=document.getElementById('sat').value, h=document.getElementById('hue').value, bl=document.getElementById('blur').value, g=document.getElementById('gray').value, se=document.getElementById('sepia').value, inv=document.getElementById('invert').value;
+ document.getElementById('v-bright').innerText=b; document.getElementById('v-contrast').innerText=c; document.getElementById('v-sat').innerText=s; document.getElementById('v-hue').innerText=h; document.getElementById('v-blur').innerText=bl; document.getElementById('v-gray').innerText=g; document.getElementById('v-sepia').innerText=se; document.getElementById('v-invert').innerText=inv;
+ return `${preset!=='none'?preset+' ':''}brightness(${b}%) contrast(${c}%) saturate(${s}%) hue-rotate(${h}deg) blur(${bl}px) grayscale(${g}%) sepia(${se}%) invert(${inv}%)`;
+}
+function render(){
+ if(!img.src) return; save();
+ let w=img.width, h=img.height;
+ // لو متدوّر 90 نبدل العرض والطول
+ let swapped = angle%180!==0;
+ canvas.width = swapped?h:w; canvas.height = swapped?w:h;
+ ctx.save(); ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.translate(canvas.width/2,canvas.height/2); ctx.rotate(angle*Math.PI/180); ctx.scale(flipHv?-1:1, flipVv?-1:1);
+ ctx.filter=getFilter(); ctx.drawImage(img,-w/2,-h/2,w,h); ctx.restore();
+ if(frame && frameW>0){ctx.strokeStyle=frame; ctx.lineWidth=frameW*2; ctx.strokeRect(0,0,canvas.width,canvas.height);}
+}
+['bright','contrast','sat','hue','blur','gray','sepia','invert','frameW'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{frameW=document.getElementById('frameW').value; render();}));
+function setActive(btn){document.querySelectorAll('button').forEach(b=>b.classList.remove('active')); btn.classList.add('active');}
+function rotateL(){angle-=90; render();}
+function rotateR(){angle+=90; render();}
+function flipH(){flipHv=!flipHv; render();}
+function flipV(){flipVv=!flipVv; render();}
+function cropCenter(){if(!img.src) return; save(); let s=Math.min(canvas.width,canvas.height); let t=document.createElement('canvas'); t.width=s; t.height=s; t.getContext('2d').drawImage(canvas,(canvas.width-s)/2,(canvas.height-s)/2,s,s,0,0,s,s); canvas.width=s; canvas.height=s; ctx.drawImage(t,0,0);}
+function addText(){
+ let txt=document.getElementById('textInput').value; if(!txt||!img.src) return; save();
+ ctx.font='bold 60px sans-serif'; ctx.fillStyle=document.getElementById('textColor').value; ctx.strokeStyle='#000'; ctx.lineWidth=4;
+ ctx.strokeText(txt,30,80); ctx.fillText(txt,30,80);
+}
+function addSticker(e){if(!img.src) return; save(); ctx.font='80px sans-serif'; ctx.fillText(e,canvas.width/2-40,canvas.height/2);}
+function setFrame(c){frame=c; frameW=document.getElementById('frameW').value; if(frameW==0) document.getElementById('frameW').value=15; render();}
+// رسم
+function pos(e){let r=canvas.getBoundingClientRect(); let x=(e.touches?e.touches[0].clientX:e.clientX)-r.left; let y=(e.touches?e.touches[0].clientY:e.clientY)-r.top; return {x:x/r.width*canvas.width, y:y/r.height*canvas.height};}
+canvas.addEventListener('mousedown',e=>{if(mode=='none')return; drawing=true; let p=pos(e); lastX=p.x; lastY=p.y;});
+canvas.addEventListener('mousemove',e=>{if(!drawing) return; let p=pos(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.strokeStyle=mode=='erase'?'#222':document.getElementById('brushColor').value; ctx.lineWidth=document.getElementById('brushSize').value; ctx.lineCap='round'; ctx.stroke(); lastX=p.x; lastY=p.y;});
+window.addEventListener('mouseup',()=>drawing=false);
+canvas.addEventListener('touchstart',e=>{if(mode=='none')return; drawing=true; let p=pos(e); lastX=p.x; lastY=p.y;});
+canvas.addEventListener('touchmove',e=>{if(!drawing) return; e.preventDefault(); let p=pos(e); ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(p.x,p.y); ctx.strokeStyle=mode=='erase'?'#222':document.getElementById('brushColor').value; ctx.lineWidth=document.getElementById('brushSize').value; ctx.lineCap='round'; ctx.stroke(); lastX=p.x; lastY=p.y;},{passive:false});
+canvas.addEventListener('touchend',()=>drawing=false);
+function downloadImg(type){
+ if(!img.src) return alert('ارفع صورة الأول');
+ let a=document.createElement('a'); a.download='edited.'+type; a.href=canvas.toDataURL('image/'+type,0.95); a.click();
+}
+</script>
+</body>
+</html>
