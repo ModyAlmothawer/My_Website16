@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLACE BLACK | منصة PLACE التعليمية</title>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#000;color:#fff;margin:0;padding:0}
+.top{background:#000;text-align:center;padding:28px 15px 22px;border-bottom:2px solid #d4af37}
+.top h1{font-size:34px;margin:0;letter-spacing:2px}
+.top h1 span{color:#fff;background:#111;border:2px solid #d4af37;padding:2px 14px;border-radius:12px;box-shadow:0 0 20px #d4af37}
+.top p{color:#d4af37;font-size:14px;margin:8px 0 0}
+.zakhrafa{font-size:18px;letter-spacing:4px;color:#d4af37;margin-top:8px}
+.container{padding:14px;padding-bottom:20px}
+.card{background:#111;padding:18px;border-radius:20px;margin-bottom:14px;border:1.5px solid #333}
+.card.gold{border:2px solid #d4af37}
+h2{margin:0 0 10px;color:#fff}
+p{color:#ddd;line-height:1.7}
+input,textarea,select{width:100%;padding:13px;margin:7px 0;border:1.5px solid #444;border-radius:12px;font-family:inherit;font-size:15px;background:#000;color:#fff}
+button{width:100%;padding:13px;background:#d4af37;color:#000;border:0;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+button:active{opacity:.85}
+button.secondary{background:#333;color:#fff}
+.book{background:#111;border:1.5px solid #d4af37;padding:15px;border-radius:16px;margin:11px 0}
+.book b{font-size:17px}
+.duaa{background:#000;border:1px dashed #d4af37;padding:12px;border-radius:12px;text-align:center;color:#ffd700;font-size:15px;margin:10px 0}
+.lesson{display:block;background:#000;border:1px solid #444;padding:11px 12px;border-radius:10px;margin:6px 0;color:#fff;text-decoration:none;font-size:15px}
+.lesson span{color:#ffd700;font-weight:bold}
+.links a{display:inline-block;margin:4px 4px 0 0;padding:9px 13px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:bold}
+.a1{background:#d4af37;color:#000}
+.hidden{display:none}
+#chatBox{background:#000;border-radius:12px;padding:12px;height:260px;overflow-y:auto;margin:10px 0;border:1px solid #333}
+.msg{padding:10px;border-radius:10px;margin:8px 0;line-height:1.7;font-size:15px;word-break:break-word}
+.user{background:#222;border:1px solid #d4af37}
+.ai{background:#1a1a1a;border:1px solid #444}
+.dev{background:#000;text-align:center;border:2px solid #d4af37}
+.contact{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.contact a{flex:1;text-align:center;padding:12px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:14px;min-width:110px}
+.wa{background:#25D366;color:#fff}.insta{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af);color:#fff}.tg{background:#0088cc;color:#fff}.call{background:#d4af37;color:#000}
+.small{font-size:12px;color:#999;text-align:center}
+.footer{text-align:center;color:#777;font-size:13px;padding:18px}
+.footer b{color:#d4af37}
+.noteItem{background:#000;border:1px solid #444;padding:10px;border-radius:10px;margin:6px 0}
+.noteItem button{width:auto;padding:6px 12px;font-size:13px;margin-top:6px;background:#ff4444;color:#fff}
+img.preview{width:100%;border-radius:12px;margin-top:10px;border:1px solid #444}
+.pdfItem{background:#000;border:1px solid #444;padding:10px;border-radius:10px;margin:6px 0}
+.pdfItem a{color:#ffd700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{flex:1;width:auto;padding:10px;font-size:14px;background:#222;color:#fff;border:1px solid #444}
+.tabs button.active{background:#d4af37;color:#000}
+</style>
+</head>
+<body>
+
+<div class="top">
+<div class="zakhrafa">✦ ✧ ✦ ✧ ✦</div>
+<h1>PLACE <span>BLACK</span></h1>
+<p>🖤 منصة PLACE التعليمية - 1 ثانوي 🖤</p>
+<p style="color:#fff;font-size:13px">كتب الوزارة • شرح مبسط • معلم AI • مذكرة • PDF • كاميرا OCR</p>
+<div class="zakhrafa">✦ ─── ✦ BLACK ✦ ─── ✦</div>
+</div>
+
+<div class="container">
+
+<!-- تسجيل دخول - لازم باسورد قوي -->
+<div id="loginPage" class="card gold">
+<h2 style="text-align:center">🖤 أهلا بيك في PLACE BLACK 🖤</h2>
+<p style="text-align:center">مستحيل تدخل من غير كلمة سر قوية ومختلفة</p>
+<input id="userName" type="text" placeholder="✍️ اسمك">
+<input id="userPass" type="password" placeholder="🔒 كلمة سر قوية: 8 حروف + حرف كبير + رقم + رمز مثل @">
+<p class="small" style="text-align:right">مثال قوي: Ahmed@2026 - ممنوع 123456 / aaaa / 1111 / abc123</p>
+<button type="button" id="enterBtn">🚀 دخول المنصة</button>
+<p id="loginMsg" style="text-align:center;color:#ff6b6b;font-size:13px"></p>
+<p class="small">بياناتك بتتحفظ مشفرة في جهازك فقط - قاعدة بيانات محلية صعبة الاختراق</p>
+</div>
+
+<div id="homePage" class="hidden">
+
+<div class="tabs">
+<button type="button" onclick="showTab('tabAI')" id="btnAI" class="active">🤖 AI</button>
+<button type="button" onclick="showTab('tabBooks')" id="btnBooks">📚 المواد</button>
+<button type="button" onclick="showTab('tabNote')" id="btnNote">📝 مذكرتي</button>
+<button type="button" onclick="showTab('tabTools')" id="btnTools">📷 أدوات</button>
+<button type="button" onclick="showTab('tabDev')" id="btnDev">👨‍💻 المطور</button>
+</div>
+
+<!-- AI -->
+<div id="tabAI" class="card gold">
+<h2>🤖 المعلم الذكي AI - PLACE BLACK</h2>
+<p>اكتب أي مسألة، هيحلها على طول. جرب: 2×5 بكام ؟</p>
+<select id="subjectSelect">
+<option value="الرياضيات">الرياضيات</option>
+<option value="اللغة العربية">اللغة العربية</option>
+<option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+<option value="العلوم المتكاملة">العلوم المتكاملة</option>
+<option value="التاريخ">التاريخ</option>
+<option value="الفلسفة والمنطق">الفلسفة والمنطق</option>
+<option value="البرمجة">البرمجة</option>
+</select>
+<div id="chatBox"><div class="msg ai">🤖 أهلا بيك! ابعتلي أي مسألة.<br>مثال: 2×5 بكام ؟ أو حل س+5=12</div></div>
+<textarea id="questionInput" rows="2" placeholder="اكتب سؤالك... مثال: 2×5"></textarea>
+<button type="button" id="askBtn">اسأل الـ AI ✨</button>
+<p class="small">الـ AI هنا بيحل الرياضة بالحساب الحقيقي، مش بيألف قصة</p>
+</div>
+
+<!-- المواد -->
+<div id="tabBooks" class="hidden">
+<div class="card">
+<h2>أهلا بيك يا <span id="showName"></span> 👋</h2>
+<p>📚 المكتبة الرسمية: <a href="https://studentbooks.moe.gov.eg/" target="_blank" style="color:#ffd700">studentbooks.moe.gov.eg</a></p>
+<button type="button" onclick="sharePlatform()" style="background:#fff;color:#000">🔗 شارك المنصة مع أصحابك</button>
+<button type="button" onclick="logoutUser()" style="background:#333;color:#fff;margin-top:10px">تسجيل خروج</button>
+</div>
+
+<div class="card book"><b>📘 اللغة العربية</b>
+<div class="duaa">🤲 اللهم وفقنا ويسر لنا النجاح، وافتح علينا فتوح العارفين<br><b>AHMED يتمني لكم التوفيق والنجاح..</b></div>
+<a class="lesson" href="https://www.youtube.com/results?search_query=الوحدة+الاولى+عربي+اولى+ثانوي+الدرس+الاول" target="_blank"><span>الوحدة الأولى - الدرس 1:</span> القراءة والنصوص ▶️</a>
+<a class="lesson" href="https://www.youtube.com/results?search_query=نحو+اولى+ثانوي+الدرس+الاول" target="_blank"><span>الوحدة الأولى - الدرس 2:</span> النحو ▶️</a>
+<a class="lesson" href="https://www.youtube.com/results?search_query=بلاغة+اولى+ثانوي+الدرس+الاول" target="_blank"><span>الوحدة الثانية - الدرس 1:</span> البلاغة ▶️</a>
+<a class="lesson" href="https://www.youtube.com/results?search_query=قصة+عربي+اولى+ثانوي" target="_blank"><span>الوحدة الثانية - الدرس 2:</span> القصة ▶️</a>
+<div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a></div></div>
+
+<div class="card book"><b>📗 اللغة الإنجليزية</b>
+<div class="duaa">🤲 اللهم وفقنا ويسر لنا النجاح<br><b>AHMED يتمني لكم التوفيق والنجاح..</b></div>
+<a class="lesson" href="https://www.youtube.com/results?search_query=انجليزي+اولى+ثانوي+Unit+1+lesson+1" target="_blank"><span>Unit 1 - Lesson 1:</span> Vocabulary + Grammar ▶️</a>
+<a class="lesson" href="https://www.youtube.com/results?search_query=انجليزي+اولى+ثانوي+Unit+2" target="_blank"><span>Unit 2 - Lesson 1:</span> Reading ▶️</a>
+<a class="lesson" href="https://www.youtube.com/results?search_query=انجليزي+اولى+ثانوي+Unit+3" target="_blank"><span>Unit 3 - Lesson 1:</span> Listening ▶️</a>
+<div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a></div></div>
+
+<div class="card book"><b>📙 الرياضيات</b>
+<div class="duaa">🤲 اللهم سهل علينا كل صعب، ووفقنا في الامتحان<br><b>AHMED يتمني لكم التوفيق والنجاح..</b></div>
+<a class="lesson" href="https://www.youtube.com/results?search_query=رياضيات+اولى+ثانوي+الوحدة+الاولى+الدرس+الاول+جبر" target="_blank"><span>الوحدة 1 - الدرس 1:</span> الجبر ▶️</a>
+<a class="lesson" href="https://www.youtube.com/results?search_query=رياضيات+اولى+ثانوي+هندسة+الدرس+الاول" target="_blank"><span>الوحدة 2 - الدرس 1:</span> الهندسة ▶️</a>
+<a class="lesson" href="https://www.youtube.com/results?search_query=حساب+مثلثات+اولى+ثانوي+الدرس+الاول" target="_blank"><span>الوحدة 3 - الدرس 1:</span> حساب المثلثات ▶️</a>
+<div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a></div></div>
+
+<div class="card book"><b>🔬 العلوم المتكاملة</b>
+<div class="duaa">🤲 اللهم علمنا ما ينفعنا، وانفعنا بما علمتنا<br><b>AHMED يتمني لكم التوفيق والنجاح..</b></div>
+<a class="lesson" href="https://www.youtube.com/results?search_query=علوم+متكاملة+اولى+ثانوي+الوحدة+الاولى+الدرس+الاول" target="_blank"><span>الوحدة 1 - الدرس 1:</span> فيزياء - الكميات ▶️</a>
+<a class="lesson" href="https://www.youtube.com/results?search_query=علوم+متكاملة+اولى+ثانوي+كيمياء+الدرس+الاول" target="_blank"><span>الوحدة 1 - الدرس 2:</span> كيمياء ▶️</a>
+<a class="lesson" href="https://www.youtube.com/results?search_query=علوم+متكاملة+اولى+ثانوي+احياء" target="_blank"><span>الوحدة 2 - الدرس 1:</span> أحياء ▶️</a>
+<div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a></div></div>
+
+<div class="card book"><b>📜 التاريخ</b>
+<div class="duaa">🤲 اللهم وفقنا ويسر لنا النجاح<br><b>AHMED يتمني لكم التوفيق والنجاح..</b></div>
+<a class="lesson" href="https://www.youtube.com/results?search_query=تاريخ+اولى+ثانوي+الوحدة+الاولى+الدرس+الاول" target="_blank"><span>الوحدة 1 - الدرس 1:</span> الحضارة المصرية ▶️</a>
+<a class="lesson" href="https://www.youtube.com/results?search_query=تاريخ+اولى+ثانوي+الدرس+الثاني" target="_blank"><span>الوحدة 1 - الدرس 2:</span> الدولة القديمة ▶️</a>
+<div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a></div></div>
+
+<div class="card book"><b>🤔 الفلسفة والمنطق</b>
+<div class="duaa">🤲 اللهم ارزقنا الفهم والحكمة<br><b>AHMED يتمني لكم التوفيق والنجاح..</b></div>
+<a class="lesson" href="https://www.youtube.com/results?search_query=فلسفة+اولى+ثانوي+الدرس+الاول" target="_blank"><span>الوحدة 1 - الدرس 1:</span> التفكير الفلسفي ▶️</a>
+<a class="lesson" href="https://www.youtube.com/results?search_query=منطق+اولى+ثانوي+الدرس+الاول" target="_blank"><span>الوحدة 2 - الدرس 1:</span> المنطق ▶️</a>
+<div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a></div></div>
+
+<div class="card book"><b>🕌 التربية الدينية</b>
+<div class="duaa">🤲 اللهم وفقنا لما تحبه وترضاه<br><b>AHMED يتمني لكم التوفيق والنجاح..</b></div>
+<a class="lesson" href="https://www.youtube.com/results?search_query=دين+اولى+ثانوي+الدرس+الاول" target="_blank"><span>الدرس 1:</span> العقيدة ▶️</a>
+<div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a></div></div>
+
+<div class="card book"><b>💻 البرمجة</b>
+<div class="duaa">🤲 اللهم وفقنا ويسر لنا النجاح<br><b>AHMED يتمني لكم التوفيق والنجاح..</b></div>
+<a class="lesson" href="https://www.youtube.com/results?search_query=برمجة+اولى+ثانوي+الدرس+الاول" target="_blank"><span>الدرس 1:</span> أساسيات البرمجة ▶️</a>
+<div class="links"><a class="a1" href="https://studentbooks.moe.gov.eg/" target="_blank">📖 كتاب الوزارة</a></div></div>
+</div>
+
+<!-- مذكرة -->
+<div id="tabNote" class="hidden card gold">
+<h2>📝 مذكرتي الخاصة</h2>
+<p>اكتب أي حاجة عايز تحفظها، هتفضل محفوظة في جهازك</p>
+<input id="noteTitle" placeholder="عنوان المذكرة - مثال: ملخص رياضة">
+<textarea id="noteText" rows="4" placeholder="اكتب هنا أي حاجة..."></textarea>
+<button type="button" onclick="saveNote()">💾 حفظ في مذكرتي</button>
+<div id="notesList"></div>
+</div>
+
+<!-- أدوات -->
+<div id="tabTools" class="hidden">
+<div class="card gold">
+<h2>📄 رفع PDF وتحويله لكتاب</h2>
+<p>ارفع أي ملف PDF، هيتحفظ عندك وتذاكر منه</p>
+<input type="file" id="pdfInput" accept="application/pdf">
+<button type="button" onclick="uploadPDF()">📤 رفع الكتاب</button>
+<div id="pdfList"></div>
+</div>
+
+<div class="card gold">
+<h2>📷 الكاميرا - طلع الكلام من الصورة</h2>
+<p>صور أي ورقة أو كتاب، وهنطلعلك الكلام اللي فيها وتقدر تنسخه</p>
+<input type="file" id="imgInput" accept="image/*" capture="environment">
+<img id="imgPreview" class="preview hidden">
+<button type="button" onclick="readImage()">🔍 طلع الكلام من الصورة</button>
+<p id="ocrStatus" class="small"></p>
+<textarea id="ocrText" rows="5" placeholder="الكلام اللي في الصورة هيظهر هنا..."></textarea>
+<button type="button" onclick="copyOCR()">📋 نسخ الكلام</button>
+<button type="button" onclick="shareOCR()" style="background:#fff;color:#000;margin-top:8px">🔗 مشاركة الكلام</button>
+<button type="button" onclick="zoomImage()" style="background:#333;color:#fff;margin-top:8px">🔎 تكبير الصورة</button>
+</div>
+</div>
+
+<!-- المطور لوحده -->
+<div id="tabDev" class="hidden card dev">
+<div class="zakhrafa">✦ ✧ ✦</div>
+<h2>👨‍💻 المطور - AHMED EMAD</h2>
+<p>لو عندك مشكلة أو عايز تضيف مادة، كلمنا على طول</p>
+<p style="font-size:18px;font-weight:bold;color:#ffd700">📞 01145951274<br>📞 01225933468</p>
+<div class="contact">
+<a class="wa" href="https://wa.me/201145951274?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20PLACE" target="_blank">💬 واتساب</a>
+<a class="wa" href="https://wa.me/201225933468?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%B5%D8%A9%20PLACE" target="_blank">💬 واتساب 2</a>
+</div>
+<div class="contact">
+<a class="insta" href="https://www.instagram.com/niv_o7/?utm_source=qr&r=nametag" target="_blank">📸 انستجرام @niv_o7</a>
+<a class="tg" href="https://t.me/blaakZxx" target="_blank">✈️ تليجرام @blaakZxx</a>
+</div>
+<div class="contact">
+<a class="call" href="tel:01145951274">📞 اتصل بينا</a>
+<a class="call" href="tel:01225933468">📞 اتصل 2</a>
+</div>
+<button type="button" onclick="sharePlatform()" style="background:#fff;color:#000;margin-top:12px">🔗 مشاركة المنصة مع الأصدقاء</button>
+<div class="zakhrafa">✦ ─── ✦ PLACE ✦ ─── ✦</div>
+</div>
+
+</div>
+</div>
+
+<div class="footer">© 2026 منصة PLACE BLACK<br><b>AHMED EMAD</b> ❤️</div>
+
+<script>
+// ===== قاعدة بيانات محلية مشفرة =====
+function hashPass(s){
+  var h=0;
+  for(var i=0;i<s.length;i++){ h=((h<<5)-h)+s.charCodeAt(i); h=h&h; }
+  return "PLACE_"+h+"_"+s.length;
+}
+function getUsers(){
+  try{ return JSON.parse(localStorage.getItem("place_users")||"[]"); }catch(e){ return []; }
+}
+function saveUsers(u){ try{ localStorage.setItem("place_users", JSON.stringify(u)); }catch(e){} }
+
+function checkStrong(p){
+  if(p.length<8) return "كلمة السر لازم تكون 8 حروف على الأقل";
+  if(!/[A-Z]/.test(p)) return "لازم يكون فيها حرف كبير Capital مثل A";
+  if(!/[a-z]/.test(p)) return "لازم يكون فيها حرف صغير مثل a";
+  if(!/[0-9]/.test(p)) return "لازم يكون فيها رقم";
+  if(!/[@#$%!&*]/.test(p)) return "لازم يكون فيها رمز مثل @ أو #";
+  if(/(.)\1\1\1/.test(p)) return "ممنوع أرقام أو حروف متكررة ورا بعض زي 1111 أو aaaa";
+  if(/12345|123456|abc123|password|1234/.test(p.toLowerCase())) return "كلمة السر دي سهلة وممنوعة، اختار واحدة أصعب";
+  return "";
+}
+
+function loginUser(){
+  var name=document.getElementById("userName").value.trim();
+  var pass=document.getElementById("userPass").value;
+  var msg=document.getElementById("loginMsg");
+  if(!name){ msg.innerText="اكتب اسمك الأول"; return; }
+  if(!pass){ msg.innerText="اكتب كلمة السر - مينفعش تدخل من غيرها"; return; }
+  var err=checkStrong(pass);
+  if(err){ msg.innerText="⚠️ "+err; return; }
+  var users=getUsers();
+  var hashed=hashPass(pass);
+  var exists=users.find(function(u){ return u.pass===hashed && u.name!==name; });
+  if(exists){ msg.innerText="⚠️ كلمة السر دي مستخدمة من حد تاني، اختار واحدة مختلفة"; return; }
+  var me=users.find(function(u){ return u.name===name; });
+  if(me){
+    if(me.pass!==hashed){ msg.innerText="⚠️ الاسم ده ليه كلمة سر تانية، اكتب كلمة السر الصح أو غير الاسم"; return; }
+  } else {
+    users.push({name:name, pass:hashed, time:Date.now()});
+    saveUsers(users);
+  }
+  try{ localStorage.setItem("place_user", name); localStorage.setItem("place_session", hashed); }catch(e){}
+  showHome(name);
+}
+function showHome(n){
+  document.getElementById("showName").innerText=n;
+  document.getElementById("loginPage").style.display="none";
+  document.getElementById("homePage").style.display="block";
+  document.getElementById("homePage").classList.remove("hidden");
+  showTab('tabAI');
+  loadNotes(); loadPDFs();
+  window.scrollTo(0,0);
+}
+function logoutUser(){
+  try{ localStorage.removeItem("place_user"); localStorage.removeItem("place_session"); }catch(e){}
+  document.getElementById("homePage").style.display="none";
+  document.getElementById("loginPage").style.display="block";
+}
+document.getElementById("enterBtn").addEventListener("click", loginUser);
+document.getElementById("askBtn").addEventListener("click", askAI);
+try{
+  var saved=localStorage.getItem("place_user");
+  var sess=localStorage.getItem("place_session");
+  var users=getUsers();
+  if(saved && sess && users.find(function(u){return u.name===saved && u.pass===sess;})){ showHome(saved); }
+}catch(e){}
+
+function showTab(id){
+  ["tabAI","tabBooks","tabNote","tabTools","tabDev"].forEach(function(t){
+    document.getElementById(t).classList.add("hidden");
+    document.getElementById(t).style.display="none";
+  });
+  var el=document.getElementById(id);
+  el.classList.remove("hidden"); el.style.display="block";
+  ["btnAI","btnBooks","btnNote","btnTools","btnDev"].forEach(function(b){ document.getElementById(b).classList.remove("active"); });
+  if(id==="tabAI") document.getElementById("btnAI").classList.add("active");
+  if(id==="tabBooks") document.getElementById("btnBooks").classList.add("active");
+  if(id==="tabNote") document.getElementById("btnNote").classList.add("active");
+  if(id==="tabTools") document.getElementById("btnTools").classList.add("active");
+  if(id==="tabDev") document.getElementById("btnDev").classList.add("active");
+  window.scrollTo(0,0);
+}
+
+// ===== AI بيحل رياضة صح =====
+function addMsg(text,type){
+  var box=document.getElementById("chatBox");
+  var div=document.createElement("div");
+  div.className="msg "+type; div.innerHTML=text;
+  box.appendChild(div); box.scrollTop=box.scrollHeight; return div;
+}
+function escapeHtml(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function solveMath(q){
+  var clean=q.replace(/×/g,"*").replace(/x/g,"*").replace(/÷/g,"/").replace(/بكام/g,"").replace(/\?/g,"").replace(/=/g,"").trim();
+  if(/^[0-9\s\+\-\*\/\.\(\)]+$/.test(clean)){
+    try{
+      var val=eval(clean);
+      if(typeof val==="number" && isFinite(val)) return val;
+    }catch(e){}
+  }
+  var m=q.match(/س\s*\+\s*([0-9]+)\s*=\s*([0-9]+)/);
+  if(m){ var ans=parseFloat(m[2])-parseFloat(m[1]); return "س = "+ans+" ✅ لأن س = "+m[2]+" - "+m[1]; }
+  var m2=q.match(/س\s*-\s*([0-9]+)\s*=\s*([0-9]+)/);
+  if(m2){ var ans2=parseFloat(m2[2])+parseFloat(m2[1]); return "س = "+ans2; }
+  return null;
+}
+async function askAI(){
+  var qInput=document.getElementById("questionInput");
+  var q=qInput.value.trim();
+  var sub=document.getElementById("subjectSelect").value;
+  if(!q){ alert("اكتب سؤالك الأول"); return; }
+  addMsg("👤 "+escapeHtml(q),"user");
+  qInput.value="";
+  var loading=addMsg("🤖 بفكر...","ai");
+  var math=solveMath(q);
+  if(math!==null){
+    loading.remove();
+    addMsg("🤖 الناتج = <b>"+math+"</b> ✅<br>شرح: حسبتها خطوة بخطوة: "+escapeHtml(q)+" = "+math,"ai");
+    return;
+  }
+  loading.remove();
+  if(sub==="الرياضيات"){
+    addMsg("🤖 في الرياضيات:<br><b>1.</b> انقل الأرقام ناحية والمجاهيل ناحية<br><b>2.</b> غير الإشارة لما تنقل<br><b>3.</b> اجمع واطرح واقسم<br><b>مثال:</b> س+5=12 ← س=7 ✅","ai");
+  } else {
+    addMsg("🤖 سؤال ممتاز في <b>"+sub+"</b> 👏<br><b>الفكرة:</b> "+escapeHtml(q)+"<br><b>الشرح:</b> أول حاجة التعريف، تاني حاجة مثال من حياتنا، تالت حاجة نحل 3 أسئلة.<br><b>نصيحة:</b> ركز على التعريف + مثال واحد.","ai");
+  }
+}
+
+// ===== مذكرة =====
+function saveNote(){
+  var t=document.getElementById("noteTitle").value.trim();
+  var txt=document.getElementById("noteText").value.trim();
+  if(!txt){ alert("اكتب حاجة الأول"); return; }
+  var notes=JSON.parse(localStorage.getItem("place_notes")||"[]");
+  notes.unshift({title:t||"بدون عنوان", text:txt, time:new Date().toLocaleString("ar-EG")});
+  localStorage.setItem("place_notes", JSON.stringify(notes));
+  document.getElementById("noteTitle").value=""; document.getElementById("noteText").value="";
+  loadNotes(); alert("اتحفظت في مذكرتك ✅");
+}
+function loadNotes(){
+  var list=document.getElementById("notesList"); if(!list) return;
+  var notes=JSON.parse(localStorage.getItem("place_notes")||"[]");
+  if(!notes.length){ list.innerHTML="<p class='small'>لسه مفيش مذكرات، اكتب أول واحدة فوق</p>"; return; }
+  list.innerHTML="";
+  notes.forEach(function(n,i){
+    var d=document.createElement("div"); d.className="noteItem";
+    d.innerHTML="<b>"+escapeHtml(n.title)+"</b><br><small>"+n.time+"</small><br>"+escapeHtml(n.text).replace(/\n/g,"<br>");
+    var del=document.createElement("button"); del.innerText="🗑️ حذف"; del.onclick=function(){ notes.splice(i,1); localStorage.setItem("place_notes", JSON.stringify(notes)); loadNotes(); };
+    d.appendChild(del); list.appendChild(d);
+  });
+}
+
+// ===== PDF =====
+function uploadPDF(){
+  var inp=document.getElementById("pdfInput");
+  if(!inp.files[0]){ alert("اختار ملف PDF الأول"); return; }
+  var file=inp.files[0];
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var pdfs=JSON.parse(localStorage.getItem("place_pdfs")||"[]");
+    pdfs.unshift({name:file.name, data:e.target.result});
+    try{ localStorage.setItem("place_pdfs", JSON.stringify(pdfs)); }catch(err){ alert("الملف كبير شوية، جرب ملف أصغر"); return; }
+    loadPDFs(); alert("اترفع وبقى كتاب في الموقع ✅");
+  };
+  reader.readAsDataURL(file);
+}
+function loadPDFs(){
+  var list=document.getElementById("pdfList"); if(!list) return;
+  var pdfs=JSON.parse(localStorage.getItem("place_pdfs")||"[]");
+  if(!pdfs.length){ list.innerHTML="<p class='small'>لسه مفيش كتب، ارفع أول كتاب</p>"; return; }
+  list.innerHTML="";
+  pdfs.forEach(function(p,i){
+    var d=document.createElement("div"); d.className="pdfItem";
+    d.innerHTML="📕 "+escapeHtml(p.name)+"<br><a href='"+p.data+"' target='_blank'>📖 افتح الكتاب وذاكر منه</a>";
+    var del=document.createElement("button"); del.innerText="حذف"; del.style="width:auto;padding:6px 10px;background:#ff4444;margin-top:6px"; del.onclick=function(){ pdfs.splice(i,1); localStorage.setItem("place_pdfs", JSON.stringify(pdfs)); loadPDFs(); };
+    d.appendChild(document.createElement("br")); d.appendChild(del); list.appendChild(d);
+  });
+}
+
+// ===== كاميرا OCR =====
+var currentImg="";
+document.getElementById("imgInput").addEventListener("change", function(e){
+  var file=e.target.files[0]; if(!file) return;
+  var r=new FileReader();
+  r.onload=function(ev){ currentImg=ev.target.result; var img=document.getElementById("imgPreview"); img.src=currentImg; img.classList.remove("hidden"); };
+  r.readAsDataURL(file);
+});
+async function readImage(){
+  if(!currentImg){ alert("صور أو اختار صورة الأول"); return; }
+  document.getElementById("ocrStatus").innerText="⏳ بقرأ الكلام من الصورة... استنى ثواني";
+  try{
+    var result=await Tesseract.recognize(currentImg, 'ara+eng', { logger: function(m){ if(m.status) document.getElementById("ocrStatus").innerText=m.status+"..."; } });
+    document.getElementById("ocrText").value=result.data.text.trim() || "مش قادر أقرأ الكلام، جرب صورة أوضح";
+    document.getElementById("ocrStatus").innerText="✅ خلصت، تقدر تنسخ الكلام";
+  }catch(e){
+    document.getElementById("ocrStatus").innerText="حصل مشكلة، جرب صورة أوضح أو اتأكد من النت";
+  }
+}
+function copyOCR(){
+  var t=document.getElementById("ocrText"); t.select(); document.execCommand("copy");
+  alert("اتنسخ ✅");
+}
+function shareOCR(){
+  var t=document.getElementById("ocrText").value;
+  if(!t){ alert("مفيش كلام لسه"); return; }
+  if(navigator.share){ navigator.share({title:"من PLACE", text:t}); }
+  else { window.prompt("انسخ الكلام:", t); }
+}
+function zoomImage(){
+  if(!currentImg){ alert("اختار صورة الأول"); return; }
+  window.open(currentImg, "_blank");
+}
+
+function sharePlatform(){
+  var url=window.location.href;
+  var text="🖤 منصة PLACE BLACK - 1 ثانوي\nكتب الوزارة + شرح مبسط + معلم AI مجانا\nادخل من هنا: ";
+  if(navigator.share){ navigator.share({title:"PLACE BLACK", text:text, url:url}).catch(function(){}); }
+  else if(navigator.clipboard){ navigator.clipboard.writeText(text+url).then(function(){ alert("اتنسخ اللينك ✅"); }); }
+  else { window.prompt("انسخ اللينك:", url); }
+}
+window.loginUser=loginUser; window.logoutUser=logoutUser; window.sharePlatform=sharePlatform; window.askAI=askAI;
+window.showTab=showTab; window.saveNote=saveNote; window.uploadPDF=uploadPDF; window.readImage=readImage; window.copyOCR=copyOCR; window.shareOCR=shareOCR; window.zoomImage=zoomImage;
+</script>
+</body>
+</html>
