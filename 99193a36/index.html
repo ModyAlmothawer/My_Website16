@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صانع الملصقات الصوتية - AHMED - نسخة صح</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:sans-serif;background:#0b0f14;color:#fff;margin:0;padding:15px;text-align:center;padding-bottom:90px}
+header{background:linear-gradient(135deg,#ff0055,#ffcc00);padding:22px;border-radius:20px;color:#000}
+.box{background:#1c2530;padding:18px;border-radius:18px;margin:15px auto;max-width:520px;text-align:right}
+label{display:block;margin:12px 0 5px;font-weight:bold}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #333;background:#0b0f14;color:#fff}
+button{width:100%;padding:13px;border:none;border-radius:12px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
+.btn-green{background:#00e676;color:#000}
+.btn-red{background:#ff3b30;color:#fff}
+#preview{width:200px;height:200px;object-fit:cover;border-radius:20px;border:3px solid #ff0055;display:none;margin:10px auto}
+.sounds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.sounds button{background:#2a3644;color:#fff;font-size:14px;padding:11px}
+.sounds button.active{background:#ff0055}
+canvas{display:none}
+a.dl{display:block;background:#25D366;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:10px;display:none;text-align:center}
+.wa{position:fixed;bottom:12px;left:12px;right:12px;background:#25D366;color:#fff;padding:15px;border-radius:15px;font-weight:bold;text-decoration:none;display:block;z-index:99}
+</style>
+</head>
+<body>
+<header><h1>🎤 صانع الملصقات الصوتية 🔊</h1><p>AHMED - 01225933468</p><p style="color:#000;font-size:13px">✅ النسخة المصلحة - الصوت + الصورة مع بعض</p></header>
+<div class="box">
+<label>1- اختار صورة الملصق:</label>
+<input type="file" id="imgInput" accept="image/*">
+<img id="preview">
+<label>2- اختار الصوت (لازم يكون ملف أو تسجيل):</label>
+<select id="soundType" onchange="toggleSound()">
+<option value="record">🎤 سجل صوتك - ده أحسن واحد بيشتغل 100%</option>
+<option value="upload">🎵 ارفع أغنية / صوت MP3</option>
+</select>
+<div id="recordBox">
+<button class="btn-red" id="recBtn" onclick="toggleRec()">▶️ ابدأ التسجيل</button>
+<p id="recStatus" style="text-align:center">لسه مسجلتش - سجل كلامك المضحك هنا</p>
+</div>
+<div id="uploadBox" style="display:none"><input type="file" id="audioInput" accept="audio/*"></div>
+<audio id="audioPlayer" controls style="display:none;width:100%;margin-top:10px"></audio>
+<p style="text-align:center;color:#ffd700">أفكار تقولها في التسجيل 😂</p>
+<div class="sounds">
+<button onclick="setText('يا نهار ابيض ايه ده')">😱 يا نهار ابيض</button>
+<button onclick="setText('هات فلوس بقى يلا')">💸 هات فلوس بقى</button>
+<button onclick="setText('نورهان ردي عليا بسرعة')">😂 نورهان ردي</button>
+<button onclick="setText('فين الاكل انا جعان')">🍔 فين الاكل</button>
+</div>
+<p id="funnySelected" style="text-align:center;color:#00e676;font-weight:bold"></p>
+<label>3- مدة الاستيكر:</label>
+<select id="duration"><option value="3">3 ثواني</option><option value="5" selected>5 ثواني</option><option value="10">10 ثواني</option></select>
+<button class="btn-green" onclick="makeSticker()">✨ اعمل الاستيكر - صوت + صورة</button>
+<a id="downloadLink" class="dl">⬇️ حمل الاستيكر</a>
+<video id="resultVideo" controls style="display:none;width:100%;margin-top:10px;border-radius:15px"></video>
+<p style="color:#aaa;font-size:13px;text-align:center">بعد ما يتعمل، شغل الفيديو هنا الأول، لو سمعت الصوت يبقى تمام، بعدين دوس تحميل وابعتو واتساب</p>
+</div>
+<canvas id="canvas" width="512" height="512"></canvas>
+<a class="wa" href="https://wa.me/201225933468?text=عايز%20اعمل%20استيكر%20صوتي">💬 واتساب - 01225933468</a>
+<script>
+let imgEl=new Image();
+let audioURL=null, audioBlob=null;
+let mediaRecorder, chunks=[], isRec=false, streamRec;
+document.getElementById('imgInput').addEventListener('change',e=>{
+let f=e.target.files[0]; if(!f) return;
+let url=URL.createObjectURL(f); imgEl.src=url;
+let p=document.getElementById('preview'); p.src=url; p.style.display='block';
+});
+function toggleSound(){
+let v=document.getElementById('soundType').value;
+document.getElementById('recordBox').style.display=v=='record'?'block':'none';
+document.getElementById('uploadBox').style.display=v=='upload'?'block':'none';
+}
+function setText(t){
+document.getElementById('funnySelected').innerText='قول ده في التسجيل: '+t;
+}
+document.getElementById('audioInput').addEventListener('change',async e=>{
+let f=e.target.files[0]; if(!f) return;
+audioBlob=f; audioURL=URL.createObjectURL(f);
+let a=document.getElementById('audioPlayer'); a.src=audioURL; a.style.display='block';
+});
+async function toggleRec(){
+if(!isRec){
+streamRec=await navigator.mediaDevices.getUserMedia({audio:true});
+mediaRecorder=new MediaRecorder(streamRec); chunks=[];
+mediaRecorder.ondataavailable=e=>chunks.push(e.data);
+mediaRecorder.onstop=()=>{
+audioBlob=new Blob(chunks,{type:'audio/webm'});
+audioURL=URL.createObjectURL(audioBlob);
+let a=document.getElementById('audioPlayer'); a.src=audioURL; a.style.display='block';
+document.getElementById('recStatus').innerText='✅ اتسجل! اسمعه تحت';
+};
+mediaRecorder.start(); isRec=true;
+document.getElementById('recBtn').innerText='⏹️ وقف التسجيل';
+document.getElementById('recStatus').innerText='🔴 بيسجل دلوقتي... اتكلم';
+}else{
+mediaRecorder.stop(); streamRec.getTracks().forEach(t=>t.stop()); isRec=false;
+document.getElementById('recBtn').innerText='▶️ سجل تاني';
+}
+}
+async function makeSticker(){
+if(!imgEl.src){alert('اختار صورة الأول');return}
+if(!audioBlob){alert('سجل صوت الأول أو ارفع أغنية - دي اللي هتطلع مع الصورة');return}
+let canvas=document.getElementById('canvas');
+let ctx=canvas.getContext('2d');
+let audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+let dest=audioCtx.createMediaStreamDestination();
+let audio=new Audio(audioURL);
+audio.crossOrigin='anonymous';
+let src=audioCtx.createMediaElementSource(audio);
+src.connect(dest);
+src.connect(audioCtx.destination);
+let canvasStream=canvas.captureStream(30);
+let combined=new MediaStream([...canvasStream.getVideoTracks(), ...dest.stream.getAudioTracks()]);
+let rec=new MediaRecorder(combined,{mimeType:'video/webm;codecs=vp8,opus'});
+let ch=[];
+rec.ondataavailable=e=>ch.push(e.data);
+rec.onstop=()=>{
+let blob=new Blob(ch,{type:'video/webm'});
+let url=URL.createObjectURL(blob);
+let v=document.getElementById('resultVideo'); v.src=url; v.style.display='block'; v.play();
+let dl=document.getElementById('downloadLink');
+dl.href=url; dl.download='sticker-soty.webm'; dl.style.display='block';
+dl.innerText='⬇️ حمل الاستيكر - صوت + صورة';
+alert('اتعمل! شغل الفيديو اللي تحت، هتلاقي الصوت شغال مع الصورة 🔊');
+};
+function draw(){
+ctx.fillStyle='#000'; ctx.fillRect(0,0,512,512);
+if(imgEl.complete) ctx.drawImage(imgEl,0,0,512,512);
+ctx.fillStyle='rgba(0,0,0,0.45)'; ctx.fillRect(0,430,512,82);
+ctx.fillStyle='#fff'; ctx.font='bold 28px sans-serif'; ctx.textAlign='center';
+ctx.fillText('🔊 دوس واسمع',256,480);
+}
+let interval=setInterval(draw,33);
+await audioCtx.resume();
+audio.currentTime=0;
+audio.play();
+rec.start();
+let dur=parseInt(document.getElementById('duration').value)*1000;
+setTimeout(()=>{rec.stop(); clearInterval(interval); audio.pause();},dur);
+}
+</script>
+</body>
+</html>
