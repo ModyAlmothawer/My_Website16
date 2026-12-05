@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>واتساب</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,sans-serif}
+body{margin:0;background:#0b141a;color:#fff}
+input,button{outline:none}
+.top{background:#0b141a;padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:23px;font-weight:900}
+.top .icons span{font-size:22px;padding:0 7px;cursor:pointer}
+.search{background:#202c33;margin:6px 12px;padding:11px 14px;border-radius:25px;display:flex;gap:8px;align-items:center;color:#8696a0}
+.search input{background:transparent;border:none;color:#fff;width:100%;font-size:14px}
+.filter{display:flex;gap:8px;padding:10px 12px;overflow-x:auto}
+.filter div{background:#202c33;padding:7px 14px;border-radius:20px;font-size:13px;white-space:nowrap;cursor:pointer}
+.filter div.active{background:#00a884;color:#000;font-weight:bold}
+.chatlist{padding-bottom:90px}
+.chatItem{display:flex;gap:11px;padding:12px 14px;align-items:center;cursor:pointer}
+.chatItem img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.chatItem .mid{flex:1;min-width:0}
+.chatItem .mid b{font-size:16px}
+.chatItem .mid p{margin:3px 0;color:#8696a0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{text-align:center;padding:60px 20px;color:#8696a0}
+.empty b{color:#fff;font-size:17px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0b141a;display:flex;justify-content:space-around;padding:8px 0 10px;border-top:1px solid #222;z-index:10}
+.bottom div{text-align:center;font-size:11px;cursor:pointer;color:#8696a0}
+.bottom div.active{color:#fff}
+.bottom div i{font-size:22px;display:block;font-style:normal}
+.plusBtn{position:fixed;bottom:85px;left:16px;background:#e9a8d8;width:58px;height:58px;border-radius:18px;display:flex;justify-content:center;align-items:center;font-size:30px;color:#000;cursor:pointer;z-index:10}
+#chatPage{display:none;height:100vh;flex-direction:column;background:#0b141a}
+.chatHeader{background:#202c33;padding:10px;display:flex;gap:10px;align-items:center}
+.chatHeader img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.online{font-size:11px;color:#00a884}
+#msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:7px}
+.msg{background:#202c33;padding:7px 9px;border-radius:10px;max-width:82%;align-self:flex-start;font-size:15px}
+.msg.me{background:#005c4b;align-self:flex-end}
+.msg small{font-size:10px;color:#aebac1;display:block;text-align:left;margin-top:3px}
+.tick{color:#53bdeb;font-weight:bold}
+.tick.gray{color:#8696a0}
+#sendBar{display:flex;gap:6px;padding:8px;background:#0b141a;align-items:center}
+#sendBar .box{flex:1;background:#202c33;border-radius:25px;display:flex;align-items:center;padding:0 10px}
+#sendBar .box input{flex:1;background:transparent;border:none;color:#fff;padding:12px}
+.sendBtn{background:#00a884;width:48px;height:48px;border-radius:50%;border:none;font-size:20px;cursor:pointer}
+#login{padding:20px;text-align:center}
+#login input{width:95%;padding:13px;margin:7px;border-radius:12px;border:none;background:#202c33;color:#fff}
+#login button{width:95%;padding:13px;background:#00a884;border:none;border-radius:12px;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);justify-content:center;align-items:center;z-index:99}
+.modal>div{background:#202c33;padding:18px;border-radius:15px;width:92%}
+.modal input{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:none}
+.modal button{width:100%;padding:11px;background:#00a884;border:none;border-radius:10px;font-weight:bold;margin-top:5px}
+.verified{color:#1da1f2}
+#netBar{display:none;background:#e74c3c;text-align:center;padding:7px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="netBar">⚠️ مفيش نت - الرسايل مش هتوصل، شغل النت الأول</div>
+
+<div id="login">
+<h2>واتساب</h2>
+<input id="phone" placeholder="رقم تليفونك">
+<input id="rName" placeholder="اسمك">
+<button onclick="sendCode()">ابعتلي كود التحقق</button>
+<p id="codeShow" style="color:#00a884"></p>
+<input id="otp" placeholder="الكود" style="display:none">
+<button id="verifyBtn" style="display:none" onclick="verifyCode()">تأكيد ✅</button>
+</div>
+
+<div id="main" style="display:none">
+<div class="top"><b>واتساب</b><div class="icons"><span>📷</span><span>🔍</span><span onclick="openSettings()">⋮</span></div></div>
+<div class="search"><span>🔍</span><input id="searchIn" placeholder="اسأل Meta AI أو ابحث" oninput="doSearch()"></div>
+<div class="filter"><div class="active" onclick="setFilter(this)">الكل</div><div onclick="setFilter(this)">غير مقروءة</div><div onclick="setFilter(this)">المفضلة</div><div onclick="setFilter(this)">المجموعات</div></div>
+<div style="padding:2px 15px;color:#8696a0;font-size:12px">كودي: <b id="myCodeShow" style="color:#00a884"></b> <button onclick="copyMyCode()" style="background:#00a884;border:none;padding:3px 8px;border-radius:8px">نسخ</button> | <span id="netStatus" style="color:#00a884">● متصل بالسيرفر</span></div>
+<div class="chatlist" id="chatList"></div>
+<div class="plusBtn" onclick="openAddContact()">+</div>
+<div class="bottom">
+<div><i>👥</i>المجتمعات</div>
+<div><i>📞</i>المكالمات</div>
+<div><i>🌀</i>التحديثات</div>
+<div class="active"><i>💬</i>الدردشات</div>
+<div onclick="openSettings()"><i>👤</i>أنت</div>
+</div>
+</div>
+
+<div id="chatPage">
+<div class="chatHeader"><span onclick="backToList()" style="cursor:pointer;font-size:24px">‹</span><img id="chImg" src=""><div style="flex:1"><b id="chName"></b><div id="chStatus" class="online">متصل الآن</div></div><span>📞</span><span>📹</span></div>
+<div id="msgs"></div>
+<div id="sendBar"><div class="box"><span onclick="togglePanel()" style="cursor:pointer">😀</span><input id="txt" placeholder="رسالة"><span>📎</span><span>📷</span></div><button class="sendBtn" onclick="sendMsg()">➤</button></div>
+<div id="panel" style="display:none;background:#202c33;padding:10px;text-align:center"></div>
+</div>
+
+<div id="settingsM" class="modal"><div><h3>أنت ✔️</h3><input id="sName" placeholder="الاسم"><input id="sImg" placeholder="لينك صورتك"><button onclick="saveSettings()">حفظ</button><button style="background:#555" onclick="closeM()">إغلاق</button></div></div>
+<div id="contactM" class="modal"><div><h3>شات جديد</h3><input id="cName" placeholder="اسم الشخص"><input id="cCode" placeholder="كود الشخص"><input id="cImg" placeholder="لينك صورته"><button onclick="saveContactByCode()">إضافة ودردشة</button><button onclick="openMySelf()">رسالة لنفسي</button><button style="background:#555" onclick="closeM()">إغلاق</button></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+// ===== الكونفج - placke-chat - متأكد منه =====
+const firebaseConfig = {
+  apiKey: "AIzaSyDq6E7t9yU8G1Q8r2qg9h6qgGq",
+  authDomain: "placke-chat.firebaseapp.com",
+  databaseURL: "https://placke-chat-default-rtdb.firebaseio.com",
+  projectId: "placke-chat",
+  storageBucket: "placke-chat.firebasestorage.app",
+  messagingSenderId: "1033845009547",
+  appId: "1:1033845009547:web:2c0b5ba8c1c5ca6e0d9f8a",
+  measurementId: "G-2XJ9D9N5D8"
+};
+firebase.initializeApp(firebaseConfig);
+const dbRoot = firebase.database();
+
+function enc(t){ try{ return btoa(unescape(encodeURIComponent("PLACE"+t))); }catch(e){ return t; } }
+function dec(t){ try{ return decodeURIComponent(escape(atob(t))).replace("PLACE",""); }catch(e){ return t; } }
+function safeKey(s){ return String(s||"").replace(/[\.\$\#\[\]\/]/g,"_"); }
+
+function checkNet(){
+  let on = navigator.onLine;
+  document.getElementById('netBar').style.display = on ? 'none' : 'block';
+  let st = document.getElementById('netStatus');
+  if(st){ st.innerHTML = on ? '● متصل بالسيرفر' : '● مفيش نت'; st.style.color = on ? '#00a884' : '#e74c3c'; }
+  return on;
+}
+window.addEventListener('online', checkNet);
+window.addEventListener('offline', checkNet);
+
+const BADGE = ' <span class="verified">✔️</span>';
+let myName = localStorage.getItem('myName') || "";
+let myCode = localStorage.getItem('myCode') || "";
+let myImg = localStorage.getItem('myImg') || "https://i.imgur.com/6VBx3io.png";
+let myPhone = "";
+let db = null, presenceRef = null, realOTP = "", isInChat = false;
+let contacts = [];
+try{ contacts = JSON.parse(localStorage.getItem('contacts')||'[]'); }catch(e){ contacts = []; }
+
+function sendCode(){
+  if(!checkNet()){ alert("شغل النت الأول ⚠️"); return; }
+  myPhone = document.getElementById('phone').value.trim();
+  myName = document.getElementById('rName').value.trim();
+  if(myPhone.length < 10 || !myName){ alert("اكتب رقمك واسمك صح"); return; }
+  realOTP = Math.floor(1000 + Math.random()*9000).toString();
+  document.getElementById('codeShow').innerText = "كودك: " + realOTP;
+  document.getElementById('otp').style.display = 'block';
+  document.getElementById('verifyBtn').style.display = 'block';
+}
+function verifyCode(){
+  if(!checkNet()){ alert("شغل النت الأول ⚠️"); return; }
+  if(document.getElementById('otp').value.trim() !== realOTP){ alert("الكود غلط ❌"); return; }
+  if(!myCode) myCode = "PL" + Math.floor(1000 + Math.random()*9000);
+  localStorage.setItem('myCode', myCode);
+  localStorage.setItem('myName', myName);
+  localStorage.setItem('myImg', myImg);
+  document.getElementById('login').style.display = 'none';
+  document.getElementById('main').style.display = 'block';
+  document.getElementById('myCodeShow').innerText = myCode;
+  dbRoot.ref('presence/'+safeKey(myName)).set({online:true, lastSeen: Date.now()});
+  dbRoot.ref('presence/'+safeKey(myName)).onDisconnect().set({online:false, lastSeen: Date.now()});
+  renderList();
+}
+function copyMyCode(){ navigator.clipboard.writeText(myCode); alert("اتنسخ: " + myCode); }
+
+function renderList(){
+  let list = document.getElementById('chatList');
+  if(!list) return;
+  if(contacts.length === 0){
+    list.innerHTML = '<div class="empty"><b>لسه مفيش دردشات</b><br><br>دوس على زرار + اللي تحت<br>وضيف حد بكوده وابدأ تكلمه<br><br>أو دوس + واختار رسالة لنفسي</div>';
+    return;
+  }
+  list.innerHTML = "";
+  contacts.forEach(function(c, idx){
+    let div = document.createElement('div');
+    div.className = 'chatItem';
+    div.innerHTML = '<img src="'+c.im+'"><div class="mid"><b></b><p>دوس عشان تكمل الشات</p></div><div style="text-align:left"><small style="color:#8696a0">الآن</small></div>';
+    div.querySelector('b').textContent = c.n;
+    div.querySelector('b').innerHTML += BADGE;
+    div.onclick = function(){ openChat(c.code, c.n, c.im); };
+    list.appendChild(div);
+  });
+}
+function setFilter(el){ document.querySelectorAll('.filter div').forEach(function(d){ d.className=''; }); el.className='active'; renderList(); }
+
+function makeRoom(otherCode){
+  if(otherCode === "ME") return "خاص_لنفسي_"+safeKey(myCode);
+  // أهم تصليح: نفس الغرفة للطرفين مهما مين اللي بدأ
+  let arr = [String(myCode).toUpperCase(), String(otherCode).toUpperCase()].sort();
+  return "خاص_" + arr.join("_");
+}
+
+function openChat(code, name, img){
+  if(!checkNet()){ alert("شغل النت الأول عشان الشات يفتح ⚠️"); return; }
+  if(!myCode){ alert("سجل الأول"); return; }
+  isInChat = true;
+  document.getElementById('main').style.display = 'none';
+  document.getElementById('chatPage').style.display = 'flex';
+  document.getElementById('chName').innerHTML = "";
+  document.getElementById('chName').textContent = name;
+  document.getElementById('chName').innerHTML += BADGE;
+  document.getElementById('chImg').src = img;
+  document.getElementById('chStatus').innerText = "جارٍ الاتصال...";
+
+  if(presenceRef) presenceRef.off();
+  presenceRef = dbRoot.ref('presence/'+safeKey(name));
+  presenceRef.on('value', function(snap){
+    let v = snap.val();
+    if(v && v.online) document.getElementById('chStatus').innerText = "متصل الآن";
+    else if(v && v.lastSeen) document.getElementById('chStatus').innerText = "آخر ظهور " + new Date(v.lastSeen).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'numeric'});
+    else document.getElementById('chStatus').innerText = "آخر ظهور اليوم";
+  });
+
+  let room = makeRoom(code);
+  if(db) db.off();
+  db = dbRoot.ref('rooms/'+room);
+  document.getElementById('msgs').innerHTML = '';
+  db.on('child_added', function(snap){
+    let d = snap.val();
+    let text = dec(d.text);
+    let div = document.createElement('div');
+    div.className = 'msg' + (d.name === myName ? ' me' : '');
+    let ticks = "";
+    if(d.name === myName){
+      ticks = d.seen ? ' <span class="tick">✓✓</span>' : ' <span class="tick gray">✓✓</span>';
+    }
+    let timeStr = new Date(d.time || Date.now()).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'numeric'});
+    let txtDiv = document.createElement('div');
+    txtDiv.textContent = text;
+    let small = document.createElement('small');
+    small.innerHTML = timeStr + ticks;
+    div.appendChild(txtDiv);
+    div.appendChild(small);
+    div.oncontextmenu = function(e){ e.preventDefault(); navigator.clipboard.writeText(text); alert("اتنسخت ✅"); };
+    document.getElementById('msgs').appendChild(div);
+    document.getElementById('msgs').scrollTop = 99999;
+    if(d.name !== myName && isInChat){
+      db.child(snap.key).update({seen:true});
+    }
+  });
+  db.once('value', function(s){
+    s.forEach(function(ch){
+      if(ch.val().name !== myName) db.child(ch.key).update({seen:true});
+    });
+  });
+}
+function backToList(){ isInChat = false; document.getElementById('chatPage').style.display='none'; document.getElementById('main').style.display='block'; renderList(); }
+function sendMsg(){
+  if(!checkNet()){ alert("مفيش نت - الرسالة مش هتوصل، شغل النت الأول"); return; }
+  let inp = document.getElementById('txt');
+  let t = inp.value.trim();
+  if(!t || !db) return;
+  db.push({name: myName, img: myImg, text: enc(t), seen: false, time: Date.now()});
+  inp.value = '';
+}
+function togglePanel(){ let p=document.getElementById('panel'); p.style.display = p.style.display=='block' ? 'none' : 'block'; if(!p.innerHTML){ ["😀","😂","❤️","🔥","😍","👍","🙏","🎉"].forEach(function(x){ let s=document.createElement('span'); s.style.cssText="font-size:26px;padding:5px;cursor:pointer"; s.textContent=x; s.onclick=function(){ document.getElementById('txt').value+=x; }; p.appendChild(s); }); } }
+function openSettings(){ document.getElementById('sName').value = myName; document.getElementById('sImg').value = myImg; document.getElementById('settingsM').style.display='flex'; }
+function saveSettings(){ myName = document.getElementById('sName').value.trim() || myName; myImg = document.getElementById('sImg').value.trim() || myImg; localStorage.setItem('myName', myName); localStorage.setItem('myImg', myImg); alert("اتحفظ ✅"); closeM(); renderList(); }
+function openAddContact(){ document.getElementById('contactM').style.display='flex'; }
+function openMySelf(){ closeM(); openChat("ME","أنا - رسايل لنفسي", myImg); }
+function saveContactByCode(){
+  if(!checkNet()){ alert("شغل النت الأول"); return; }
+  let n = document.getElementById('cName').value.trim();
+  let code = document.getElementById('cCode').value.trim().toUpperCase();
+  let im = document.getElementById('cImg').value.trim() || myImg;
+  if(!n || !code){ alert("لازم الاسم والكود"); return; }
+  if(code === myCode){ alert("ده كودك انت، اختار رسالة لنفسي"); return; }
+  if(contacts.some(function(c){ return c.code === code; })){ alert("ضايفه قبل كده"); closeM(); openChat(code, n, im); return; }
+  contacts.push({n:n, code:code, im:im});
+  localStorage.setItem('contacts', JSON.stringify(contacts));
+  closeM(); renderList(); openChat(code, n, im);
+}
+function doSearch(){ let q = document.getElementById('searchIn').value.toLowerCase(); document.querySelectorAll('.chatItem').forEach(function(el){ el.style.display = el.innerText.toLowerCase().includes(q) ? 'flex' : 'none'; }); }
+function closeM(){ document.querySelectorAll('.modal').forEach(function(m){ m.style.display='none'; }); }
+window.onload = function(){ checkNet(); if(myName) document.getElementById('rName').value = myName; };
+</script>
+</body>
+</html>
