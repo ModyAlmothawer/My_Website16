@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLACE CHAT - شات زي الواتساب</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#000;color:#fff;margin:0}
+.top{background:#111;text-align:center;padding:18px;border-bottom:2px solid #25D366;position:sticky;top:0;z-index:10}
+.top h1{margin:0;font-size:24px}.top h1 span{color:#25D366}
+.top p{color:#d4af37;font-size:13px;margin:4px}
+.box{padding:12px;max-width:600px;margin:auto}
+input{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:1.5px solid #333;background:#111;color:#fff;font-size:15px}
+button{width:100%;padding:13px;background:#25D366;color:#fff;border:0;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+.msg{background:#111;padding:10px 12px;border-radius:14px;margin:8px 0;border:1px solid #222}
+.msg.me{background:#0b3d20;border-color:#25D366}
+.msg b{font-size:14px}
+.msg p{margin:4px 0}
+.time{font-size:11px;color:#888}
+.verified{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;background:#1DA1F2;color:#fff;border-radius:50%;font-size:10px;margin-right:4px}
+.chatBox{height:55vh;overflow-y:auto;padding-bottom:10px}
+.sendRow{display:flex;gap:8px;position:fixed;bottom:0;left:0;right:0;padding:10px;background:#000;max-width:600px;margin:auto}
+.sendRow input{margin:0}
+.sendRow button{width:90px}
+.hidden{display:none!important}
+.userRow{background:#111;padding:10px;border-radius:12px;margin:6px 0;display:flex;justify-content:space-between;align-items:center}
+.userRow button{width:auto;padding:8px 14px}
+</style>
+</head>
+<body>
+<div class="top">
+<h1>PLACE <span>CHAT</span></h1>
+<p>🖤 شات AHMED EMAD - BLA_CK 🖤</p>
+</div>
+
+<div class="box" id="loginBox">
+<div style="background:#111;padding:18px;border-radius:18px;border:2px solid #25D366">
+<h2 style="text-align:center">👋 اهلا بيك في PLACE CHAT</h2>
+<input id="myName" placeholder="اكتب اسمك...">
+<input id="myPhone" placeholder="رقم موبايلك...">
+<button onclick="enterChat()">دخول الشات 💬</button>
+<p style="font-size:12px;color:#888;text-align:center">بضغطك دخول انت موافق على قوانين الشات</p>
+</div>
+</div>
+
+<div class="box hidden" id="chatBox">
+<h3>👥 الناس الموجودة: <span id="onlineCount">0</span></h3>
+<div id="usersList"></div>
+<h3>💬 الشات العام</h3>
+<div class="chatBox" id="messages"></div>
+</div>
+
+<div class="sendRow hidden" id="sendRow">
+<input id="msgInput" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter') sendMsg()">
+<button onclick="sendMsg()">ارسال ➤</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getDatabase, ref, push, onChildAdded, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+// 👇 حط الكونفج بتاعك هنا من Firebase
+const firebaseConfig = {
+  apiKey: "حط_الكونفج_بتاعك_هنا",
+  authDomain: "place-chat.firebaseapp.com",
+  databaseURL: "https://place-chat-default-rtdb.firebaseio.com",
+  projectId: "place-chat",
+  storageBucket: "place-chat.appspot.com",
+  messagingSenderId: "123456",
+  appId: "1:123456:web:abc"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+let myName = "";
+let myPhone = "";
+
+window.enterChat = function(){
+  myName = document.getElementById("myName").value.trim();
+  myPhone = document.getElementById("myPhone").value.trim();
+  if(!myName || !myPhone){ alert("اكتب اسمك ورقمك"); return; }
+  localStorage.setItem("place_chat_name", myName);
+  localStorage.setItem("place_chat_phone", myPhone);
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("chatBox").classList.remove("hidden");
+  document.getElementById("sendRow").classList.remove("hidden");
+  // سجل انك موجود
+  set(ref(db, "users/" + myPhone), {name: myName, phone: myPhone, time: Date.now()});
+  loadMessages();
+  loadUsers();
+}
+
+window.sendMsg = function(){
+  let text = document.getElementById("msgInput").value.trim();
+  if(!text) return;
+  let isVerified = (myPhone === "01145951274" || myPhone === "201145951274"); // رقمك انت بس اللي عليه توثيق
+  push(ref(db, "messages"), {
+    name: myName,
+    phone: myPhone,
+    text: text,
+    verified: isVerified,
+    time: new Date().toLocaleTimeString("ar-EG", {hour:'2-digit', minute:'2-digit'})
+  });
+  document.getElementById("msgInput").value = "";
+}
+
+function loadMessages(){
+  onChildAdded(ref(db, "messages"), (snap)=>{
+    let m = snap.val();
+    let box = document.getElementById("messages");
+    let d = document.createElement("div");
+    let isMe = m.phone === myPhone;
+    d.className = "msg " + (isMe ? "me" : "");
+    let badge = m.verified ? `<span class="verified">✓</span>` : "";
+    d.innerHTML = `<b>${m.name} ${badge}</b> <span class="time">${m.time}</span><p>${m.text}</p>`;
+    box.appendChild(d);
+    box.scrollTop = box.scrollHeight;
+  });
+}
+
+function loadUsers(){
+  onValue(ref(db, "users"), (snap)=>{
+    let users = snap.val() || {};
+    document.getElementById("onlineCount").innerText = Object.keys(users).length;
+    let list = document.getElementById("usersList");
+    list.innerHTML = "";
+    Object.values(users).forEach(u=>{
+      let isMe = u.phone === myPhone;
+      let badge = (u.phone === "01145951274" || u.phone === "201145951274") ? `<span class="verified">✓</span>` : "";
+      let div = document.createElement("div");
+      div.className = "userRow";
+      div.innerHTML = `<span>🟢 ${u.name} ${badge} ${isMe ? "(انت)" : ""}</span>`;
+      list.appendChild(div);
+    });
+  });
+}
+
+// لو دخل قبل كده يدخل على طول
+let savedName = localStorage.getItem("place_chat_name");
+let savedPhone = localStorage.getItem("place_chat_phone");
+if(savedName && savedPhone){
+  document.getElementById("myName").value = savedName;
+  document.getElementById("myPhone").value = savedPhone;
+}
+</script>
+</body>
+</html>
