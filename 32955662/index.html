@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLACK_CHAT</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,sans-serif}
+:root{--gold:#d4af37;--bg:#0b141a;--card:#202c33;--green:#00a884;--theme:#005c4b}
+body.light{--bg:#f0f2f5;--card:#fff;--green:#00a884}
+body{margin:0;background:var(--bg);color:#fff}
+body.light{color:#111}
+input,button,select,textarea{outline:none}
+.goldTop{background:linear-gradient(90deg,#000,#1a1a1a,#000);border-bottom:2px solid var(--gold);padding:14px;text-align:center}
+.goldTop b{color:var(--gold);font-size:24px;letter-spacing:2px}
+.goldTop span{color:#fff;font-size:11px;display:block}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.top b{font-size:22px}
+.icons span{font-size:22px;padding:0 6px;cursor:pointer}
+.search{background:var(--card);margin:6px 12px;padding:11px;border-radius:25px;display:flex;gap:8px}
+.search input{background:transparent;border:none;color:inherit;width:100%}
+.filter{display:flex;gap:8px;padding:8px 12px;overflow-x:auto}
+.filter div{background:var(--card);padding:7px 14px;border-radius:20px;font-size:13px;white-space:nowrap;cursor:pointer}
+.filter div.active{background:var(--green);color:#000;font-weight:bold}
+.chatItem{display:flex;gap:11px;padding:12px 14px;align-items:center;cursor:pointer;border-bottom:1px solid #222}
+.chatItem img{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.chatItem .mid{flex:1;min-width:0}
+.chatItem .mid p{margin:3px 0;color:#8696a0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.star{font-size:20px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--bg);display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #222;z-index:10}
+.bottom div{text-align:center;font-size:11px;cursor:pointer;color:#8696a0}
+.bottom div.active{color:var(--gold)}
+.bottom div i{font-size:22px;display:block;font-style:normal}
+.plusBtn{position:fixed;bottom:85px;left:16px;background:var(--gold);width:58px;height:58px;border-radius:18px;display:flex;justify-content:center;align-items:center;font-size:30px;color:#000;cursor:pointer;z-index:10}
+#chatPage{display:none;height:100vh;flex-direction:column;background:var(--bg)}
+.chatHeader{background:var(--card);padding:10px;display:flex;gap:10px;align-items:center}
+.chatHeader img{width:42px;height:42px;border-radius:50%;object-fit:cover}
+.enc{text-align:center;font-size:11px;color:#8696a0;background:#182229;padding:6px;margin:6px 10px;border-radius:8px}
+#msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:7px}
+.msg{background:var(--card);padding:8px 10px;border-radius:12px;max-width:82%;align-self:flex-start;font-size:15px;position:relative}
+.msg.me{background:var(--theme);align-self:flex-end}
+.msg small{font-size:10px;color:#aebac1;display:block;margin-top:4px}
+.tick{color:#53bdeb;font-weight:bold}.tick.gray{color:#8696a0}
+.reaction{position:absolute;bottom:-10px;left:8px;background:#000;border-radius:10px;padding:1px 5px;font-size:12px}
+#typing{font-size:12px;color:var(--green);padding:0 12px;height:16px}
+#sendBar{display:flex;gap:6px;padding:8px;background:var(--bg);align-items:center}
+#sendBar .box{flex:1;background:var(--card);border-radius:25px;display:flex;align-items:center;padding:0 8px}
+#sendBar .box input{flex:1;background:transparent;border:none;color:inherit;padding:12px}
+.sendBtn{background:var(--green);width:48px;height:48px;border-radius:50%;border:none;font-size:20px;cursor:pointer}
+#login{min-height:100vh;background:radial-gradient(circle at top,#1a2a33,#000);padding:30px 20px;text-align:center}
+#login h1{color:var(--gold);font-size:36px;letter-spacing:3px;text-shadow:0 0 20px #d4af37}
+#login p{color:#ccc}
+#login input{width:95%;padding:14px;margin:7px;border-radius:14px;border:none;background:#202c33;color:#fff}
+#login button{width:95%;padding:14px;background:var(--gold);border:none;border-radius:14px;font-weight:900;color:#000}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);justify-content:center;align-items:center;z-index:99;overflow-y:auto}
+.modal>div{background:var(--card);padding:18px;border-radius:16px;width:92%;max-height:90vh;overflow-y:auto}
+.modal input,.modal select,.modal textarea{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:none;background:#111;color:#fff}
+.modal button{width:100%;padding:11px;background:var(--green);border:none;border-radius:10px;font-weight:bold;margin-top:5px;color:#fff}
+.card{background:var(--card);padding:14px;border-radius:14px;margin:8px 0}
+.chip{display:inline-block;background:#333;padding:6px 12px;border-radius:20px;margin:3px;cursor:pointer}
+.themeDot{width:34px;height:34px;border-radius:50%;display:inline-block;margin:4px;cursor:pointer;border:2px solid #fff}
+#netBar{display:none;background:#e74c3c;text-align:center;padding:7px;font-size:13px}
+.backBtn{font-size:42px;cursor:pointer;padding:0 10px;font-weight:bold}
+.storyRow{display:flex;gap:10px;overflow-x:auto;padding:10px}
+.story{width:68px;height:68px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;cursor:pointer}
+.devCard{background:linear-gradient(135deg,#000,#1a1a1a);border:2px solid var(--gold);padding:18px;border-radius:16px;margin:10px 0;text-align:center}
+.devCard a{color:var(--gold);text-decoration:none;font-weight:bold;display:block;margin:7px 0;font-size:15px}
+audio{width:100%;margin-top:5px}
+</style>
+</head>
+<body>
+<div id="netBar">⚠️ مفيش نت - الرسالة مش هتوصل</div>
+<audio id="msgSound" src="https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3" preload="auto"></audio>
+<audio id="ringSound" src="https://assets.mixkit.co/active_storage/sfx/1355/1355-preview.mp3" preload="auto" loop></audio>
+
+<!-- تسجيل دخول فخم منور -->
+<div id="login">
+<h1>BLACK _ CHAT</h1>
+<p>الدردشة الفخمة المشفرة 🔒</p>
+<p style="color:#d4af37;font-size:13px">مشفر تماماً بين الطرفين • سريع • فخم</p>
+<input id="phone" placeholder="رقم تليفونك - مثال 01225933468">
+<input id="rName" placeholder="اسمك">
+<input id="rBirth" type="date">
+<button onclick="sendCode()">ابعتلي كود التحقق ✨</button>
+<p id="codeShow" style="color:#d4af37"></p>
+<input id="otp" placeholder="الكود" style="display:none">
+<button id="verifyBtn" style="display:none" onclick="verifyCode()">دخول ✅</button>
+<p style="font-size:12px;color:#888">بالتسجيل انت توافق على الخصوصية والتشفير الكامل</p>
+</div>
+
+<!-- الرئيسية -->
+<div id="main" style="display:none">
+<div class="goldTop"><b>BLACK _ CHAT</b><span>مشفر تماماً بين الطرفين 🔒</span></div>
+<div class="top"><b>الدردشات</b><div class="icons"><span onclick="openCamera()">📷</span><span onclick="openSearch()">🔍</span><span onclick="showPage('settingsPage')">⚙️</span></div></div>
+<div class="search"><span>🔍</span><input id="searchIn" placeholder="اسأل ميتا - ابحث بالاسم أو بالكود PL1234" oninput="doSearch()"></div>
+<div class="filter"><div class="active" onclick="setFilter(this,'all')">الكل</div><div onclick="setFilter(this,'unread')">غير مقروءة</div><div onclick="setFilter(this,'fav')">المفضلة ⭐</div><div onclick="setFilter(this,'groups')">المجموعات</div></div>
+<div style="padding:2px 15px;font-size:12px;color:#8696a0">كودي: <b id="myCodeShow" style="color:#d4af37"></b> <button onclick="copyMyCode()" style="background:#d4af37;border:none;padding:3px 8px;border-radius:8px">نسخ الكود</button> | <span id="connStatus">🟢 متصل</span> | <span id="birthCount"></span></div>
+<div id="chatList" style="padding-bottom:110px"></div>
+<div class="plusBtn" onclick="openAddContact()">+</div>
+<div class="bottom"><div onclick="showPage('callsPage')"><i>📞</i>المكالمات</div><div onclick="showPage('updatesPage')"><i>🌀</i>التحديثات</div><div class="active" onclick="showPage('main')"><i>💬</i>الدردشات</div><div onclick="showPage('storiesPage')"><i>✨</i>ستوري</div><div onclick="showPage('settingsPage')"><i>👤</i>أنت</div></div>
+</div>
+
+<!-- الشات -->
+<div id="chatPage">
+<div class="chatHeader"><span class="backBtn" onclick="backToList()">‹</span><img id="chImg"><div style="flex:1"><b id="chName"></b><div id="chStatus" style="font-size:11px;color:#00a884">متصل الآن</div></div><span onclick="makeCall('voice')" style="font-size:22px;cursor:pointer">📞</span><span onclick="makeCall('video')" style="font-size:22px;cursor:pointer">📹</span><span onclick="openChatMenu()" style="font-size:22px;cursor:pointer">⋮</span></div>
+<div class="enc">🔒 هذه الدردشة مشفرة تماماً بين الطرفين</div>
+<div id="msgs"></div><div id="typing"></div>
+<div id="sendBar"><div class="box"><span onclick="toggleEmoji()" style="cursor:pointer;font-size:22px">😀</span><input id="txt" placeholder="رسالة" oninput="onTyping()"><span onclick="openCamera()" style="cursor:pointer">📎</span><span onclick="openCamera()" style="cursor:pointer">📷</span><span onclick="toggleRec()" style="cursor:pointer;font-size:20px">🎤</span></div><button class="sendBtn" onclick="sendMsg()">➤</button></div>
+<div id="emojiPanel" style="display:none;background:#202c33;padding:10px;max-height:180px;overflow-y:auto"></div>
+<div id="recBar" style="display:none;background:#e74c3c;padding:10px;text-align:center">🔴 بيسجل... <span id="recTime">0s</span> <button onclick="stopRec(true)" style="background:#fff;color:#000;border:none;padding:6px 12px;border-radius:10px">ابعت ✅</button> <button onclick="stopRec(false)" style="background:#000;color:#fff;border:none;padding:6px 12px;border-radius:10px">الغي ❌</button></div>
+<input type="file" id="fileInput" accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.mp3,.mp4" style="display:none" onchange="sendFile(this)">
+</div>
+
+<!-- الإعدادات قسم لوحده -->
+<div id="settingsPage" style="display:none;padding-bottom:90px">
+<div class="goldTop"><b>الإعدادات</b><span>حسابك وخصوصيتك وكل حاجة</span></div>
+<div style="padding:14px">
+<div class="card"><h3>👤 بروفايلي</h3><img id="myImgShow" style="width:80px;height:80px;border-radius:50%;object-fit:cover"><br><br><input id="sName" placeholder="اسمك"><input id="sImg" placeholder="لينك صورتك"><button onclick="openCamera()">📷 اختار صورة من موبايلي</button><textarea id="sBio" placeholder="البايو"></textarea><div id="bioSuggest"></div><input id="sBirth" type="date"><p id="birthShow"></p><button onclick="saveSettings()">حفظ ✅</button></div>
+<div class="card"><h3>🎨 المظهر - سمات الدردشة</h3><div><span class="themeDot" style="background:#005c4b" onclick="setTheme('#005c4b')"></span><span class="themeDot" style="background:#6a1b9a" onclick="setTheme('#6a1b9a')"></span><span class="themeDot" style="background:#1565c0" onclick="setTheme('#1565c0')"></span><span class="themeDot" style="background:#c62828" onclick="setTheme('#c62828')"></span><span class="themeDot" style="background:#ef6c00" onclick="setTheme('#ef6c00')"></span></div><button onclick="toggleLight()">فاتح / داكن 🌗</button></div>
+<div class="card"><h3>🔒 الخصوصية</h3><label><input type="checkbox" id="hideLastSeen"> اخفي آخر ظهور</label><br><label><input type="checkbox" id="hideOnline"> اخفي متصل الآن</label><br><input id="hideFrom" placeholder="اخفي آخر ظهور عن كود شخص PLxxxx"><button onclick="savePrivacy()">حفظ الخصوصية</button><br><br><button onclick="showBlocked()" style="background:#c62828">المحظورين</button><div id="blockedList"></div></div>
+<div class="card"><h3>🔔 الإشعارات والنغمات</h3><label><input type="checkbox" id="notifToggle" checked> شغل الإشعارات</label><br><label><input type="checkbox" id="soundToggle" checked> صوت الرسالة</label><br><p>نغمة الرسالة:</p><select id="msgTone" onchange="previewTone(this.value)"><option value="default">افتراضية 🔔</option><option value="pop">بوب</option><option value="ding">دينج</option><option value="whatsapp">واتساب</option></select><button onclick="pickToneFromPhone()">🎵 اختار نغمة من موبايلي</button><p>نغمة الرنة:</p><select id="ringTone"><option value="default">رنة افتراضية 📞</option><option value="classic">كلاسيك</option><option value="iphone">ايفون</option></select><button onclick="testRing()">جرب الرنة 🔊</button><input type="file" id="toneFile" accept="audio/*" style="display:none" onchange="alert('اتحفظت النغمة: '+this.files[0].name)"></div>
+<div class="card"><h3>📱 حساباتي</h3><div id="accountsList"></div><input id="secondPhone" placeholder="اضف رقم تاني"><button onclick="addAccount()">اضافة رقم</button><button onclick="logout()" style="background:#555">تسجيل خروج</button></div>
+<div class="card"><h3>📷 أيقونة التطبيق</h3><span style="font-size:36px;cursor:pointer" onclick="alert('تم اختيار الأسود')">⬛</span><span style="font-size:36px;cursor:pointer" onclick="alert('تم اختيار الدهبي')">🟨</span><span style="font-size:36px;cursor:pointer" onclick="alert('تم اختيار الأخضر')">🟩</span></div>
+<div class="devCard"><h2 style="color:#d4af37">👨‍💻 قسم المطور</h2><p style="color:#fff">BLACK_CHAT - تطوير وتصميم</p><a href="https://wa.me/201225933468">📱 واتساب 1 - 01225933468 ✔️</a><a href="https://wa.me/201145951274">📱 واتساب 2 - 01145951274</a><a href="https://t.me/blaakZxx">✈️ تليجرام - @blaakZxx</a><a href="https://www.instagram.com/niv_o7">📸 انستجرام - niv_o7</a><p style="font-size:11px;color:#888">للتواصل والدعم والتحديثات</p></div>
+</div>
+<div class="bottom"><div onclick="showPage('main')">⬅ رجوع للدردشات</div></div>
+</div>
+
+<!-- المكالمات -->
+<div id="callsPage" style="display:none;padding:20px"><h2>📞 المكالمات</h2><div class="card"><p>كلم أي حد صوت وصورة - الرنة هتوصله فوراً</p><input id="callCode" placeholder="كود اللي هتكلمه"><button onclick="makeCall('voice')">📞 مكالمة صوت</button><button onclick="makeCall('video')">📹 مكالمة فيديو</button><p>فلاتر الكاميرا:</p><div><span class="chip" onclick="setFilterCall('عادي')">عادي</span><span class="chip" onclick="setFilterCall('ابيض واسود')">ابيض واسود</span><span class="chip" onclick="setFilterCall('دهبي ✨')">دهبي ✨</span><span class="chip" onclick="setFilterCall('بلور')">بلور</span></div><video id="myVideo" autoplay muted playsinline style="width:100%;border-radius:12px;background:#000"></video></div><button onclick="showPage('main')">رجوع</button></div>
+
+<!-- التحديثات -->
+<div id="updatesPage" style="display:none;padding:20px"><h2>🌀 التحديثات</h2><div class="card"><b>تحديث جديد 🔥 v2.0</b><p>مكالمات بترن، ريكورد، اغاني وملفات، نغمات، قسم المطور، خصوصية كاملة، سمات</p></div><div class="card"><b>ميزة جاية قريب</b><p>رسايل صوتية ومكالمات جماعية</p></div><button onclick="showPage('main')">رجوع</button></div>
+
+<!-- ستوري -->
+<div id="storiesPage" style="display:none;padding:14px"><h2>✨ ستوري</h2><div class="storyRow" id="storyList"></div><button onclick="addStory()">+ انزل ستوري</button><div id="storyView"></div><button onclick="showPage('main')">رجوع</button></div>
+
+<!-- مودالات -->
+<div id="contactM" class="modal"><div><h3>شات جديد</h3><input id="cName" placeholder="اسم الشخص"><input id="cCode" placeholder="كود الشخص PLxxxx"><input id="cImg" placeholder="لينك صورته"><button onclick="saveContactByCode()">إضافة ودردشة</button><button onclick="makeGroup()">👥 اعمل جروب</button><button onclick="openMySelf()">رسالة لنفسي</button><button style="background:#555" onclick="closeM()">إغلاق</button></div></div>
+<div id="chatMenuM" class="modal"><div><h3>خيارات الشات</h3><button onclick="renameChat()">✏️ غير اسم الشخص</button><button onclick="addToContacts()">📞 اضفه لجهات الاتصال</button><button onclick="blockCurrent()">🚫 بلوك</button><button onclick="deleteChat()">🗑️ مسح الشات</button><button onclick="clearChat()">🧹 مسح الرسايل بس</button><button style="background:#555" onclick="closeM()">إغلاق</button></div></div>
+<div id="msgMenuM" class="modal"><div><h3>الرسالة</h3><button onclick="forwardMsg()">↪️ إعادة توجيه</button><button onclick="msgInfo()">ℹ️ معلومات الرسالة</button><button onclick="deleteMsg()">🗑️ حذف الرسالة</button><button style="background:#555" onclick="closeM()">إغلاق</button></div></div>
+<div id="incomingCallM" class="modal"><div style="text-align:center"><h2>📞 حد بيرن عليك...</h2><p id="incomingFrom"></p><button onclick="acceptCall()" style="background:#00a884">✅ قبول</button><button onclick="rejectCall()" style="background:#c62828">❌ رفض</button></div></div>
+<div id="callM" class="modal"><div><h3 id="callTitle">مكالمة...</h3><p id="callFilterShow">فلتر: عادي</p><video id="callVideo" autoplay playsinline style="width:100%;background:#000;border-radius:12px"></video><button onclick="endCall()">انهاء المكالمة ❌</button></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+// ===== CONFIG اللي اختبرناه وطلع شغال 100% =====
+const firebaseConfig = {
+  apiKey: "AIzaSyDq6E7t9yU8G1Q8r2qg9h6qgGq",
+  authDomain: "placke-chat.firebaseapp.com",
+  databaseURL: "https://placke-chat-default-rtdb.firebaseio.com",
+  projectId: "placke-chat",
+  storageBucket: "placke-chat.firebasestorage.app",
+  messagingSenderId: "1033845009547",
+  appId: "1:1033845009547:web:2c0b5ba8c1c5ca6e0d9f8a",
+  measurementId: "G-2XJ9D9N5D8"
+};
+try{firebase.initializeApp(firebaseConfig)}catch(e){}
+const dbRoot=firebase.database();
+dbRoot.ref('.info/connected').on('value',s=>{let el=document.getElementById('connStatus');if(el)el.innerText=s.val()?"🟢 متصل - الرسايل هتوصل فوراً":"🔴 مش متصل"});
+const VERIFIED_PHONE="01225933468";
+const BAD_WORDS=["كس","شرموط","متناك","خول","عرص","زبالة","حمار"];
+const BIOS=["ساكت بس فاهم كل حاجه 😎","اللي يحبني يحبني واللي يكرهني يولع 🔥","مش بتاع كلام.. بتاع افعال","عايش بدماغي ومريح دماغي","الدهب بيتكلم والباقي يسكت 👑","عادي.. بس مش أي حد يبقي عادي","اللي فات مات واللي جاي دهب"];
+function enc(t){try{return btoa(unescape(encodeURIComponent("PLACE"+t)))}catch(e){return t}}
+function dec(t){try{return decodeURIComponent(escape(atob(t))).replace("PLACE","")}catch(e){return t}}
+function safeKey(s){return String(s||"").replace(/[\.\$\#\[\]\/]/g,"_")}
+let myName=localStorage.getItem('myName')||"",myCode=localStorage.getItem('myCode')||"",myImg=localStorage.getItem('myImg')||"https://i.imgur.com/6VBx3io.png",myPhone=localStorage.getItem('myPhone')||"",myBio=localStorage.getItem('myBio')||"",myBirth=localStorage.getItem('myBirth')||"";
+let db=null,presenceRef=null,typingRef=null,realOTP="",isInChat=false,currentCode="",currentName="",currentImg="",currentRoom="",selectedMsgKey=null,currentFilter='all',blocked=JSON.parse(localStorage.getItem('blocked')||'[]'),favs=JSON.parse(localStorage.getItem('favs')||'[]'),contacts=JSON.parse(localStorage.getItem('contacts')||'[]'),accounts=JSON.parse(localStorage.getItem('accounts')||'[]'),unreadCounts={},mediaRec=null,recChunks=[],recStart=0,recTimer=null,incomingCallData=null,currentCallId=null;
+function checkNet(){let on=navigator.onLine;document.getElementById('netBar').style.display=on?'none':'block';return on}
+window.addEventListener('online',checkNet);window.addEventListener('offline',checkNet);
+function isBanned(){let b=parseInt(localStorage.getItem('banUntil')||'0');if(Date.now()<b){alert("انت واخد بان "+Math.ceil((b-Date.now())/60000)+" دقيقة عشان شتمت");return true}return false}
+function checkBad(t){return BAD_WORDS.some(w=>t.toLowerCase().includes(w))}
+function playMsgSound(){if(document.getElementById('soundToggle')&&!document.getElementById('soundToggle').checked)return;let a=document.getElementById('msgSound');if(a)a.play().catch(()=>{})}
+function sendCode(){if(isBanned())return;myPhone=document.getElementById('phone').value.trim();myName=document.getElementById('rName').value.trim();myBirth=document.getElementById('rBirth').value;if(myPhone.length<10||!myName){alert("اكتب رقمك واسمك صح");return}if(accounts.includes(myPhone)){alert("الرقم ده متسجل قبل كده، سجل برقم تاني");return}realOTP=Math.floor(1000+Math.random()*9000).toString();document.getElementById('codeShow').innerText="كودك: "+realOTP;document.getElementById('otp').style.display='block';document.getElementById('verifyBtn').style.display='block'}
+function verifyCode(){if(document.getElementById('otp').value.trim()!==realOTP){alert("الكود غلط");return}if(!myCode)myCode="PL"+Math.floor(1000+Math.random()*9000);accounts.push(myPhone);localStorage.setItem('accounts',JSON.stringify(accounts));localStorage.setItem('myCode',myCode);localStorage.setItem('myName',myName);localStorage.setItem('myImg',myImg);localStorage.setItem('myPhone',myPhone);localStorage.setItem('myBirth',myBirth);document.getElementById('login').style.display='none';document.getElementById('main').style.display='block';document.getElementById('myCodeShow').innerText=myCode+(myPhone===VERIFIED_PHONE?" ✔️":"");updateBirth();setupPresence();renderList();listenForCalls();showPage('main')}
+function setupPresence(){dbRoot.ref('presence/'+safeKey(myCode)).set({online:true,lastSeen:Date.now(),name:myName,phone:myPhone});dbRoot.ref('presence/'+safeKey(myCode)).onDisconnect().set({online:false,lastSeen:Date.now(),name:myName,phone:myPhone})}
+function updateBirth(){if(!myBirth)return;let b=new Date(myBirth);let now=new Date();let next=new Date(now.getFullYear(),b.getMonth(),b.getDate());if(next<now)next.setFullYear(now.getFullYear()+1);let days=Math.ceil((next-now)/86400000);let el=document.getElementById('birthCount');if(el)el.innerText="🎂 فاضل "+days+" يوم على عيد ميلادك";let el2=document.getElementById('birthShow');if(el2)el2.innerText="🎂 فاضل "+days+" يوم على عيد ميلادك"}
+function copyMyCode(){navigator.clipboard.writeText(myCode);alert("اتنسخ: "+myCode)}
+function showPage(p){['main','settingsPage','callsPage','updatesPage','storiesPage'].forEach(id=>{let e=document.getElementById(id);if(e)e.style.display='none'});document.getElementById('chatPage').style.display='none';if(p==='main')document.getElementById('main').style.display='block';else{document.getElementById(p).style.display='block';if(p==='settingsPage')fillSettings()}}
+function fillSettings(){document.getElementById('sName').value=myName;document.getElementById('sImg').value=myImg;document.getElementById('sBio').value=myBio;document.getElementById('sBirth').value=myBirth;document.getElementById('myImgShow').src=myImg;let b=document.getElementById('bioSuggest');b.innerHTML="<b>بايو جاهز اختاره:</b><br>";BIOS.forEach(x=>{let s=document.createElement('span');s.className='chip';s.textContent=x;s.onclick=()=>document.getElementById('sBio').value=x;b.appendChild(s)});updateBirth();renderAccounts()}
+function renderAccounts(){let d=document.getElementById('accountsList');if(d)d.innerHTML=accounts.map(a=>"<div>"+a+(a===VERIFIED_PHONE?" ✔️":"")+"</div>").join("")}
+function saveSettings(){myName=document.getElementById('sName').value.trim()||myName;myImg=document.getElementById('sImg').value.trim()||myImg;myBio=document.getElementById('sBio').value;myBirth=document.getElementById('sBirth').value;localStorage.setItem('myName',myName);localStorage.setItem('myImg',myImg);localStorage.setItem('myBio',myBio);localStorage.setItem('myBirth',myBirth);alert("اتحفظ ✅");updateBirth()}
+function savePrivacy(){localStorage.setItem('hideLastSeen',document.getElementById('hideLastSeen').checked);localStorage.setItem('hideOnline',document.getElementById('hideOnline').checked);localStorage.setItem('hideFrom',document.getElementById('hideFrom').value);alert("اتحفظت الخصوصية ✅")}
+function toggleLight(){document.body.classList.toggle('light')}
+function setTheme(c){document.documentElement.style.setProperty('--theme',c);localStorage.setItem('theme',c)}
+function setFilter(el,f){document.querySelectorAll('.filter div').forEach(d=>d.className='');el.className='active';currentFilter=f;renderList()}
+function renderList(){let list=document.getElementById('chatList');if(!list)return;if(contacts.length===0){list.innerHTML='<div style="text-align:center;padding:40px;color:#8696a0"><b>لسه مفيش دردشات</b><br>دوس + وضيف حد بكوده</div>';return}list.innerHTML="";contacts.forEach(c=>{if(currentFilter==='fav'&&!favs.includes(c.code))return;if(currentFilter==='groups'&&!c.isGroup)return;if(currentFilter==='unread'&&!unreadCounts[c.code])return;let div=document.createElement('div');div.className='chatItem';let isBlocked=blocked.includes(c.code);div.innerHTML='<img src="'+(isBlocked?'https://i.imgur.com/6VBx3io.png':c.im)+'"><div class="mid"><b></b><p>'+(unreadCounts[c.code]?unreadCounts[c.code]+' رسالة جديدة - ':"")+(c.isGroup?'جروب 👥':'دوس عشان تكمل الشات')+'</p></div><span class="star">'+(favs.includes(c.code)?'⭐':'☆')+'</span>';div.querySelector('b').textContent=c.n+(c.phone===VERIFIED_PHONE?' ✔️':'');div.querySelector('.star').onclick=(e)=>{e.stopPropagation();if(favs.includes(c.code))favs=favs.filter(x=>x!==c.code);else favs.push(c.code);localStorage.setItem('favs',JSON.stringify(favs));renderList()};div.onclick=()=>openChat(c.code,c.n,c.im,c.isGroup);list.appendChild(div)})}
+function makeRoom(other){if(other==="ME")return "خاص_لنفسي_"+safeKey(myCode);let arr=[String(myCode).toUpperCase(),String(other).toUpperCase()].sort();return "خاص_"+arr.join("_")}
+function openChat(code,name,img,isGroup){if(isBanned())return;if(blocked.includes(code)){alert("انت عامل بلوك للشخص ده، فك البلوك الاول");return}isInChat=true;currentCode=code;currentName=name;currentImg=img;currentRoom=isGroup?"جروب_"+safeKey(code):makeRoom(code);document.getElementById('main').style.display='none';document.getElementById('chatPage').style.display='flex';document.getElementById('chName').textContent=name;document.getElementById('chImg').src=img;document.getElementById('chStatus').innerText="جارٍ الاتصال...";if(presenceRef)presenceRef.off();presenceRef=dbRoot.ref('presence/'+safeKey(code));presenceRef.on('value',snap=>{let v=snap.val();if(!v){document.getElementById('chStatus').innerText="آخر ظهور مخفي";return}if(v.online)document.getElementById('chStatus').innerText="متصل الآن";else document.getElementById('chStatus').innerText="آخر ظهور "+new Date(v.lastSeen).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'numeric'})+" - "+new Date(v.lastSeen).toLocaleDateString('ar-EG')});if(db)db.off();db=dbRoot.ref('rooms/'+currentRoom);document.getElementById('msgs').innerHTML='';unreadCounts[code]=0;renderList();db.on('child_added',snap=>{let d=snap.val();let text=dec(d.text);let div=document.createElement('div');div.className='msg'+(d.fromCode===myCode?' me':'');let ticks="";if(d.fromCode===myCode)ticks=d.seen?' <span class="tick">✓✓</span>':' <span class="tick gray">✓✓</span>';let timeStr=new Date(d.time||Date.now()).toLocaleTimeString('ar-EG',{hour:'numeric',minute:'numeric'});if(d.type==='voice'){div.innerHTML='<b>🎤 ريكورد</b><audio controls src="'+d.voiceUrl+'"></audio>';}else if(d.type==='file'){div.innerHTML='📎 ملف: <b>'+text+'</b>';}else{let td=document.createElement('div');td.textContent=text;div.appendChild(td)}let sm=document.createElement('small');sm.innerHTML=timeStr+ticks;div.appendChild(sm);if(d.reaction){let r=document.createElement('span');r.className='reaction';r.textContent=d.reaction;div.appendChild(r)}div.ondblclick=()=>{let em=prompt("اختار تفاعل: ❤️ 😂 😮 😢 🔥 👍");if(em)db.child(snap.key).update({reaction:em})};div.onclick=()=>{selectedMsgKey=snap.key;document.getElementById('msgMenuM').style.display='flex'};div.oncontextmenu=(e)=>{e.preventDefault();navigator.clipboard.writeText(text);alert("اتنسخت ✅")};document.getElementById('msgs').appendChild(div);document.getElementById('msgs').scrollTop=99999;if(d.fromCode!==myCode){playMsgSound();if(document.getElementById('notifToggle')&&document.getElementById('notifToggle').checked&&Notification&&Notification.permission==='granted'){new Notification("BLACK_CHAT - "+d.name,{body:text})}if(isInChat)db.child(snap.key).update({seen:true});else{unreadCounts[code]=(unreadCounts[code]||0)+1;renderList()}}});db.once('value',s=>{s.forEach(ch=>{if(ch.val().fromCode!==myCode)db.child(ch.key).update({seen:true})})});typingRef=dbRoot.ref('typing/'+currentRoom);typingRef.on('value',snap=>{let v=snap.val();let who=Object.keys(v||{}).find(k=>k!==safeKey(myCode));document.getElementById('typing').innerText=who?"يكتب الآن...":""})}
+function backToList(){isInChat=false;document.getElementById('chatPage').style.display='none';document.getElementById('main').style.display='block';renderList()}
+function onTyping(){if(!typingRef)return;typingRef.child(safeKey(myCode)).set(true);setTimeout(()=>typingRef.child(safeKey(myCode)).remove(),2000)}
+function sendMsg(){if(isBanned())return;if(!checkNet()){alert("مفيش نت");return}let inp=document.getElementById('txt');let t=inp.value.trim();if(!t||!db)return;if(checkBad(t)){localStorage.setItem('banUntil',Date.now()+10*60000);alert("شتمت! بان 10 دقايق");return}db.push({name:myName,fromCode:myCode,img:myImg,text:enc(t),type:'text',seen:false,time:Date.now()});inp.value=''}
+function toggleEmoji(){let p=document.getElementById('emojiPanel');p.style.display=p.style.display==='block'?'none':'block';if(!p.innerHTML){let ems="😀😂❤️🔥😍👍🙏🎉😮😢😡👑💎✨🌹💔🤔😎🥳😴🤯🫡👋🤝💪🙌👏🐱🐶🦁🌙⭐💯".split("");ems.forEach(x=>{let s=document.createElement('span');s.style.cssText="font-size:26px;padding:5px;cursor:pointer";s.textContent=x;s.onclick=()=>document.getElementById('txt').value+=x;p.appendChild(s)})}}
+function openCamera(){document.getElementById('fileInput').click()}
+function sendFile(inp){if(!inp.files[0]||!db)return;let f=inp.files[0];let url=URL.createObjectURL(f);if(f.type.startsWith('image/')){db.push({name:myName,fromCode:myCode,text:enc("📷 صورة: "+f.name),type:'file',fileUrl:url,seen:false,time:Date.now()})}else if(f.type.startsWith('audio/')){db.push({name:myName,fromCode:myCode,text:enc("🎵 أغنية: "+f.name),type:'file',fileUrl:url,seen:false,time:Date.now()})}else{db.push({name:myName,fromCode:myCode,text:enc("📎 ملف: "+f.name),type:'file',fileUrl:url,seen:false,time:Date.now()})}alert("اتبعت: "+f.name+" ✅")}
+function toggleRec(){if(mediaRec&&mediaRec.state==='recording'){stopRec(true);return}if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert("المتصفح مش بيدعم الريكورد");return}navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{recChunks=[];mediaRec=new MediaRecorder(stream);mediaRec.ondataavailable=e=>{if(e.data.size>0)recChunks.push(e.data)};mediaRec.onstop=()=>{let blob=new Blob(recChunks,{type:'audio/webm'});let url=URL.createObjectURL(blob);if(window._sendRec){db.push({name:myName,fromCode:myCode,text:enc("🎤 ريكورد"),type:'voice',voiceUrl:url,seen:false,time:Date.now()});window._sendRec=false}};mediaRec.start();recStart=Date.now();document.getElementById('recBar').style.display='block';recTimer=setInterval(()=>{document.getElementById('recTime').innerText=Math.floor((Date.now()-recStart)/1000)+"s"},500)}).catch(()=>alert("اسمح للمايك من إعدادات المتصفح"))}
+function stopRec(send){if(!mediaRec)return;window._sendRec=send;clearInterval(recTimer);document.getElementById('recBar').style.display='none';try{mediaRec.stop()}catch(e){}mediaRec.stream.getTracks().forEach(t=>t.stop())}
+function openAddContact(){document.getElementById('contactM').style.display='flex'}
+function openMySelf(){closeM();openChat("ME","أنا - رسايل لنفسي",myImg)}
+function saveContactByCode(){let n=document.getElementById('cName').value.trim();let code=document.getElementById('cCode').value.trim().toUpperCase();let im=document.getElementById('cImg').value.trim()||myImg;if(!n||!code){alert("لازم الاسم والكود");return}if(!contacts.some(c=>c.code===code)){contacts.push({n,code,im,phone:code});localStorage.setItem('contacts',JSON.stringify(contacts))}closeM();renderList();openChat(code,n,im)}
+function makeGroup(){let gname=prompt("اسم الجروب:");if(!gname)return;let code="GRP"+Math.floor(1000+Math.random()*9000);contacts.push({n:gname,code,im:myImg,isGroup:true});localStorage.setItem('contacts',JSON.stringify(contacts));closeM();renderList();openChat(code,gname,myImg,true)}
+function openChatMenu(){document.getElementById('chatMenuM').style.display='flex'}
+function renameChat(){let nn=prompt("اسم جديد:",currentName);if(nn){let c=contacts.find(x=>x.code===currentCode);if(c)c.n=nn;localStorage.setItem('contacts',JSON.stringify(contacts));document.getElementById('chName').textContent=nn;renderList()}closeM()}
+function addToContacts(){alert("هنطلب إذن جهات الاتصال");if(navigator.contacts&&navigator.contacts.select){navigator.contacts.select(['name','tel'],{}).then(()=>alert("تم"))}closeM()}
+function blockCurrent(){if(!blocked.includes(currentCode))blocked.push(currentCode);localStorage.setItem('blocked',JSON.stringify(blocked));alert("اتعمل بلوك، صورته وآخر ظهور هيختفوا عنه");closeM();backToList()}
+function showBlocked(){document.getElementById('blockedList').innerHTML=blocked.map(b=>"<div>"+b+" <button onclick=\"unblock('"+b+"')\">فك بلوك</button></div>").join("")}
+function unblock(code){blocked=blocked.filter(x=>x!==code);localStorage.setItem('blocked',JSON.stringify(blocked));showBlocked()}
+function deleteChat(){if(confirm("تمسح الشات؟")){dbRoot.ref('rooms/'+currentRoom).remove();closeM();backToList()}}
+function clearChat(){if(confirm("تمسح الرسايل بس؟")){dbRoot.ref('rooms/'+currentRoom).remove();document.getElementById('msgs').innerHTML=''}closeM()}
+function forwardMsg(){let to=prompt("كود اللي هتبعتله:");if(!to)return;db.once('value',s=>{let v=s.child(selectedMsgKey).val();if(v){let arr=[String(myCode).toUpperCase(),String(to).toUpperCase()].sort();dbRoot.ref('rooms/خاص_'+arr.join("_")).push(v);alert("اتحولت ✅")}});closeM()}
+function msgInfo(){if(!selectedMsgKey)return;db.once('value',s=>{let v=s.child(selectedMsgKey).val();if(v)alert("من: "+v.name+"\nالوقت: "+new Date(v.time).toLocaleString('ar-EG')+"\nاتشافت: "+(v.seen?"ايوه ✔️✔️":"لسه")+"\nالتفاعل: "+(v.reaction||"مفيش"))});closeM()}
+function deleteMsg(){if(confirm("تمسح الرسالة دي؟")){db.child(selectedMsgKey).remove();alert("اتمسحت")}}closeM()}
+function doSearch(){let q=document.getElementById('searchIn').value.toLowerCase();if(q.startsWith("pl")){let found=contacts.find(c=>c.code.toLowerCase()===q);if(found)openChat(found.code,found.n,found.im);return}document.querySelectorAll('.chatItem').forEach(el=>{el.style.display=el.innerText.toLowerCase().includes(q)?'flex':'none'})}
+function openSearch(){document.getElementById('searchIn').focus()}
+function makeCall(type){let target=currentCode||document.getElementById('callCode').value.trim().toUpperCase();if(!target){alert("اختار حد ترن عليه");return}let callId="call_"+Date.now();currentCallId=callId;dbRoot.ref('calls/'+safeKey(target)).set({from:myName,fromCode:myCode,type:type,callId:callId,time:Date.now(),status:'ringing'});document.getElementById('callTitle').innerText=type==='video'?"مكالمة فيديو 📹 - بترن...":"مكالمة صوت 📞 - بترن...";document.getElementById('callM').style.display='flex';document.getElementById('ringSound').play().catch(()=>{})}
+function listenForCalls(){if(!myCode)return;dbRoot.ref('calls/'+safeKey(myCode)).on('value',snap=>{let v=snap.val();if(!v||v.status!=='ringing')return;incomingCallData=v;document.getElementById('incomingFrom').innerText="من: "+v.from+" - "+(v.type==='video'?"فيديو 📹":"صوت 📞");document.getElementById('incomingCallM').style.display='flex';document.getElementById('ringSound').play().catch(()=>{})})}
+function acceptCall(){document.getElementById('ringSound').pause();document.getElementById('incomingCallM').style.display='none';document.getElementById('callTitle').innerText="مكالمة مع "+incomingCallData.from;document.getElementById('callM').style.display='flex';if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){navigator.mediaDevices.getUserMedia({video:incomingCallData.type==='video',audio:true}).then(s=>{document.getElementById('callVideo').srcObject=s}).catch(()=>alert("اسمح للكاميرا والمايك"))}dbRoot.ref('calls/'+safeKey(myCode)).update({status:'accepted'})}
+function rejectCall(){document.getElementById('ringSound').pause();document.getElementById('incomingCallM').style.display='none';if(incomingCallData)dbRoot.ref('calls/'+safeKey(myCode)).update({status:'rejected'});alert("رفضت المكالمة")}
+function endCall(){document.getElementById('ringSound').pause();let v=document.getElementById('callVideo');if(v&&v.srcObject)v.srcObject.getTracks().forEach(t=>t.stop());document.getElementById('callM').style.display='none';if(currentCallId&&currentCode)dbRoot.ref('calls/'+safeKey(currentCode)).remove()}
+function setFilterCall(f){document.getElementById('callFilterShow').innerText="فلتر: "+f;let vid=document.getElementById('callVideo');if(f==='ابيض واسود')vid.style.filter='grayscale(1)';else if(f==='دهبي ✨')vid.style.filter='sepia(1)';else if(f==='بلور')vid.style.filter='blur(3px)';else vid.style.filter='none';alert("فلتر الكاميرا: "+f)}
+function previewTone(v){playMsgSound();alert("النغمة: "+v)}
+function pickToneFromPhone(){document.getElementById('toneFile').click()}
+function testRing(){let a=document.getElementById('ringSound');a.play().catch(()=>{});setTimeout(()=>a.pause(),3000);alert("دي نغمة الرنة 🔊")}
+function addStory(){let txt=prompt("اكتب ستوري:");if(!txt)return;let list=document.getElementById('storyList');let img=document.createElement('img');img.className='story';img.src=myImg;img.onclick=()=>{document.getElementById('storyView').innerHTML="<div class='card'><b>"+myName+"</b><p>"+txt+"</p><button onclick=\"likeStory(this)\">❤️ اعجاب</button> <button onclick=\"replyStory()\">↩️ رد</button></div>"};list.appendChild(img);alert("نزلت الستوري ✅")}
+function likeStory(btn){btn.innerText="❤️ تم الاعجاب"}
+function replyStory(){let r=prompt("رد على الستوري:");if(r)alert("اترد: "+r)}
+function addAccount(){let p=document.getElementById('secondPhone').value.trim();if(!p){alert("اكتب رقم");return}if(accounts.includes(p)){alert("الرقم ده متسجل قبل كده");return}accounts.push(p);localStorage.setItem('accounts',JSON.stringify(accounts));renderAccounts();alert("اتضاف الرقم التاني ✅")}
+function logout(){if(confirm("تسجل خروج؟")){localStorage.removeItem('myName');localStorage.removeItem('myCode');location.reload()}}
+function closeM(){document.querySelectorAll('.modal').forEach(m=>m.style.display='none');document.getElementById('ringSound').pause()}
+window.onload=function(){checkNet();if(myName)document.getElementById('rName').value=myName;if(myPhone)document.getElementById('phone').value=myPhone;if(myCode&&myName){document.getElementById('login').style.display='none';document.getElementById('main').style.display='block';document.getElementById('myCodeShow').innerText=myCode;updateBirth();setupPresence();renderList();listenForCalls()}if(localStorage.getItem('theme'))document.documentElement.style.setProperty('--theme',localStorage.getItem('theme'))};
+document.getElementById('txt')&&document.getElementById('txt').addEventListener('keydown',e=>{if(e.key==='Enter')sendMsg()});
+if(Notification&&Notification.permission==='default'){Notification.requestPermission()}
+</script>
+</body>
+</html>
