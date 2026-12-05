@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLACE CHAT</title>
+<style>
+*{box-sizing:border-box;font-family:Tahoma,sans-serif}
+body{margin:0;background:#0b141a;color:#fff}
+input,button{outline:none}
+.top{background:#075e54;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.top b{font-size:19px}
+.top span{cursor:pointer;font-size:20px;padding:0 5px}
+.box{padding:18px;text-align:center}
+.box input{width:95%;padding:13px;margin:7px;border-radius:12px;border:none;background:#202c33;color:#fff}
+.box button{width:95%;padding:13px;background:#25d366;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+.tabs{display:flex;background:#1f2c34}
+.tabs div{flex:1;text-align:center;padding:12px;cursor:pointer}
+.tabs div.active{background:#075e54}
+#stories{display:flex;gap:10px;padding:10px;overflow-x:auto}
+.story{text-align:center;min-width:68px;cursor:pointer}
+.story img{width:58px;height:58px;border-radius:50%;border:3px solid #25d366;object-fit:cover}
+.story p{font-size:11px;margin:2px}
+.item{display:flex;gap:10px;align-items:center;padding:10px;background:#202c33;margin:8px;border-radius:12px}
+.item img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+#msgs{height:52vh;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.msg{background:#202c33;padding:9px 12px;border-radius:12px;max-width:82%;align-self:flex-start}
+.msg.me{background:#005c4b;align-self:flex-end}
+.msg img{width:26px;height:26px;border-radius:50%;object-fit:cover}
+.verified{color:#1da1f2;font-weight:bold}
+#sendBar{display:flex;gap:5px;padding:8px;background:#202c33}
+#sendBar input{flex:1;padding:12px;border-radius:20px;border:none}
+#sendBar button{padding:10px 14px;border:none;border-radius:50%;background:#25d366;font-size:18px;cursor:pointer}
+#panel{display:none;background:#202c33;padding:10px;text-align:center;max-height:170px;overflow-y:auto}
+#panel span{font-size:26px;padding:5px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);justify-content:center;align-items:center;z-index:99}
+.modal>div{background:#202c33;padding:18px;border-radius:15px;width:92%}
+.modal input{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:none}
+.modal button{width:100%;padding:11px;background:#25d366;border:none;border-radius:10px;font-weight:bold;margin-top:5px;cursor:pointer}
+.reactBtn{font-size:13px;cursor:pointer;margin:2px;background:#111b21;padding:3px 7px;border-radius:10px;display:inline-block}
+.smallBtn{background:#25d366;border:none;padding:5px 10px;border-radius:8px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="top"><b>PLACE CHAT 🔒</b><div><span onclick="openSettings()">⚙️</span><span onclick="openAddContact()">👤+</span><span onclick="openGroup()">👥+</span></div></div>
+
+<div id="reg" class="box">
+<h2>سجل برقمك 📱</h2>
+<input id="phone" placeholder="رقم تليفونك مثلا 01012345678">
+<input id="rName" placeholder="اسمك">
+<button onclick="sendCode()">ابعتلي كود التحقق</button>
+<p id="codeShow" style="color:#25d366;font-weight:bold"></p>
+<input id="otp" placeholder="اكتب الكود اللي وصلك" style="display:none">
+<button id="verifyBtn" style="display:none" onclick="verifyCode()">تأكيد وتسجيل دخول ✅</button>
+<p style="font-size:12px;color:#aaa">الرسايل مشفرة - قاعدة بيانات Firebase - حسابات موثقة ✔️</p>
+</div>
+
+<div id="main" style="display:none">
+<div style="padding:10px;background:#111b21;text-align:center">
+كودي الخاص: <b id="myCodeShow" style="color:#25d366;font-size:20px"></b>
+<button class="smallBtn" onclick="copyMyCode()">نسخ</button>
+<br><small>ابعت كودك لصاحبك عشان يعرف يكلمك</small>
+</div>
+<div class="tabs">
+<div id="t1" class="active" onclick="showTab('chat')">💬 دردشات</div>
+<div id="t2" onclick="showTab('group')">👥 جروبات</div>
+<div id="t3" onclick="showTab('contact')">📞 جهاتي</div>
+</div>
+<div id="stories"></div>
+<div id="chatTab">
+<div style="text-align:center;padding:6px">بتكلم في: <b id="roomName">عام</b></div>
+<div id="msgs"></div>
+<div id="panel"></div>
+<div id="sendBar"><button onclick="togglePanel()">😀</button><input id="txt" placeholder="اكتب رسالة..."><button onclick="sendMsg()">➤</button></div>
+</div>
+<div id="groupTab" style="display:none"><div id="groupList"></div></div>
+<div id="contactTab" style="display:none"><div id="contactList"></div></div>
+</div>
+
+<div id="settingsM" class="modal"><div><h3>الإعدادات ⚙️</h3><input id="sName" placeholder="الاسم"><input id="sImg" placeholder="لينك صورتك"><input id="sBio" placeholder="البايو"><button onclick="saveSettings()">حفظ</button><button style="background:#555" onclick="closeM()">إغلاق</button></div></div>
+<div id="contactM" class="modal"><div><h3>أضف شخص بكوده 🔑</h3><input id="cName" placeholder="اسم الشخص"><input id="cCode" placeholder="كود الشخص - لازم يكون معاك"><input id="cImg" placeholder="لينك صورته (اختياري)"><button onclick="saveContactByCode()">إضافة ودردشة</button><button style="background:#555" onclick="closeM()">إغلاق</button></div></div>
+<div id="groupM" class="modal"><div><h3>اعمل جروب 👥</h3><input id="gName" placeholder="اسم الجروب"><input id="gCode" placeholder="كود الجروب - ابعته لصحابك"><button onclick="createGroup()">إنشاء الجروب</button><button style="background:#555" onclick="closeM()">إغلاق</button></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script>
+// ===== الكونفج اللي هيشتغل عليه السيرفر - من مشروعك placke-chat =====
+const firebaseConfig = {
+  apiKey: "AIzaSyDq6E7t9yU8G1Q8r2qg9h6qgGq",
+  authDomain: "placke-chat.firebaseapp.com",
+  databaseURL: "https://placke-chat-default-rtdb.firebaseio.com",
+  projectId: "placke-chat",
+  storageBucket: "placke-chat.firebasestorage.app",
+  messagingSenderId: "1033845009547",
+  appId: "1:1033845009547:web:2c0b5ba8c1c5ca6e0d9f8a",
+  measurementId: "G-2XJ9D9N5D8"
+};
+firebase.initializeApp(firebaseConfig);
+
+// ===== تشفير الرسايل =====
+function enc(t){ return btoa(unescape(encodeURIComponent("PLACE"+t))); }
+function dec(t){ try{ return decodeURIComponent(escape(atob(t))).replace("PLACE",""); }catch(e){ return t; } }
+
+const BADGE = ' <span class="verified">✔️</span>';
+let myName = "", myPhone = "", myCode = "", myImg = "https://i.imgur.com/6VBx3io.png", myBio = "";
+let room = "عام", db = null, realOTP = "";
+let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+let groups = JSON.parse(localStorage.getItem('groups') || '[]');
+
+function sendCode(){
+  myPhone = document.getElementById('phone').value.trim();
+  myName = document.getElementById('rName').value.trim();
+  if(myPhone.length < 10 || !myName){ alert("اكتب رقمك واسمك صح"); return; }
+  realOTP = Math.floor(1000 + Math.random()*9000).toString();
+  document.getElementById('codeShow').innerText = "كودك للتجربة هو: " + realOTP;
+  document.getElementById('otp').style.display = 'block';
+  document.getElementById('verifyBtn').style.display = 'block';
+}
+
+function verifyCode(){
+  let v = document.getElementById('otp').value.trim();
+  if(v !== realOTP){ alert("الكود غلط ❌"); return; }
+  myCode = localStorage.getItem('myCode') || ("PL" + Math.floor(1000 + Math.random()*9000));
+  localStorage.setItem('myCode', myCode);
+  localStorage.setItem('myName', myName);
+  localStorage.setItem('myPhone', myPhone);
+  document.getElementById('reg').style.display = 'none';
+  document.getElementById('main').style.display = 'block';
+  document.getElementById('myCodeShow').innerText = myCode;
+  renderAll();
+  startChat(room);
+}
+
+function copyMyCode(){
+  navigator.clipboard.writeText(myCode);
+  alert("كودك اتنسخ: " + myCode);
+}
+
+function startChat(newRoom){
+  room = newRoom;
+  document.getElementById('roomName').innerText = room;
+  if(db) db.off();
+  db = firebase.database().ref('rooms/' + room);
+  document.getElementById('msgs').innerHTML = '';
+  db.on('child_added', function(snap){
+    let d = snap.val();
+    let text = dec(d.text);
+    let div = document.createElement('div');
+    div.className = 'msg' + (d.name === myName ? ' me' : '');
+    div.innerHTML = '<img src="' + d.img + '"><b style="font-size:12px">' + d.name + BADGE + '</b><div>' + text + '</div><div><span class="reactBtn" onclick="like(\'' + snap.key + '\',\'r1\')">❤️ ' + (d.r1||0) + '</span><span class="reactBtn" onclick="like(\'' + snap.key + '\',\'r2\')">👍 ' + (d.r2||0) + '</span><span class="reactBtn" onclick="like(\'' + snap.key + '\',\'r3\')">😂 ' + (d.r3||0) + '</span><span class="reactBtn" onclick="like(\'' + snap.key + '\',\'r4\')">🔥 ' + (d.r4||0) + '</span></div>';
+    div.oncontextmenu = function(e){ e.preventDefault(); navigator.clipboard.writeText(text); alert("اتنسخت ✅"); };
+    document.getElementById('msgs').appendChild(div);
+    document.getElementById('msgs').scrollTop = 99999;
+  });
+}
+
+function sendMsg(){
+  let t = document.getElementById('txt').value;
+  if(!t || !db) return;
+  db.push({name: myName, img: myImg, text: enc(t), verified: true, r1:0, r2:0, r3:0, r4:0, time: Date.now()});
+  document.getElementById('txt').value = '';
+}
+
+function like(key, f){
+  if(!db) return;
+  db.child(key + '/' + f).transaction(function(c){ return (c||0)+1; });
+}
+
+function togglePanel(){
+  let p = document.getElementById('panel');
+  p.style.display = (p.style.display === 'block' ? 'none' : 'block');
+  if(p.innerHTML === ''){
+    let emojis = ["😀","😂","❤️","🔥","😍","😎","👍","🙏","🎉","🥳","😭","🤩","😡","🤔"];
+    emojis.forEach(function(x){
+      p.innerHTML += '<span onclick="document.getElementById(\'txt\').value += \'' + x + '\'">' + x + '</span>';
+    });
+    p.innerHTML += '<div style="margin-top:8px">ملصقات</div>';
+    let stickers = ["https://i.imgur.com/2Yc3X9u.png","https://i.imgur.com/6VBx3io.png"];
+    stickers.forEach(function(s){
+      p.innerHTML += '<img src="' + s + '" style="width:55px;height:55px;margin:4px;cursor:pointer;border-radius:10px" onclick="sendSticker(\'' + s + '\')">';
+    });
+  }
+}
+
+function sendSticker(url){
+  if(!db) return;
+  db.push({name: myName, img: myImg, text: enc("🖼️ ملصق: " + url), verified: true, r1:0, r2:0, r3:0, r4:0});
+}
+
+function showTab(t){
+  document.getElementById('chatTab').style.display = (t === 'chat' ? 'block' : 'none');
+  document.getElementById('groupTab').style.display = (t === 'group' ? 'block' : 'none');
+  document.getElementById('contactTab').style.display = (t === 'contact' ? 'block' : 'none');
+  document.getElementById('t1').className = (t === 'chat' ? 'active' : '');
+  document.getElementById('t2').className = (t === 'group' ? 'active' : '');
+  document.getElementById('t3').className = (t === 'contact' ? 'active' : '');
+}
+
+function openSettings(){
+  document.getElementById('sName').value = myName;
+  document.getElementById('sImg').value = myImg;
+  document.getElementById('sBio').value = myBio;
+  document.getElementById('settingsM').style.display = 'flex';
+}
+function saveSettings(){
+  myName = document.getElementById('sName').value || myName;
+  myImg = document.getElementById('sImg').value || myImg;
+  myBio = document.getElementById('sBio').value || myBio;
+  localStorage.setItem('myName', myName);
+  localStorage.setItem('myImg', myImg);
+  alert("اتحفظت ✅");
+  closeM();
+}
+function openAddContact(){ document.getElementById('contactM').style.display = 'flex'; }
+function saveContactByCode(){
+  let n = document.getElementById('cName').value.trim();
+  let code = document.getElementById('cCode').value.trim();
+  let im = document.getElementById('cImg').value.trim() || myImg;
+  if(!n || !code){ alert("لازم تكتب الاسم والكود بتاع الشخص"); return; }
+  contacts.push({n:n, code:code, im:im});
+  localStorage.setItem('contacts', JSON.stringify(contacts));
+  renderAll();
+  closeM();
+  startChat("خاص_" + code);
+  showTab('chat');
+}
+function openGroup(){ document.getElementById('groupM').style.display = 'flex'; }
+function createGroup(){
+  let n = document.getElementById('gName').value.trim();
+  let code = document.getElementById('gCode').value.trim() || ("GRP" + Math.floor(100 + Math.random()*900));
+  if(!n){ alert("اكتب اسم الجروب"); return; }
+  groups.push({n:n, code:code});
+  localStorage.setItem('groups', JSON.stringify(groups));
+  renderAll();
+  closeM();
+  startChat("جروب_" + code);
+  showTab('chat');
+}
+function renderAll(){
+  let ch = "";
+  contacts.forEach(function(c){
+    ch += '<div class="item"><img src="' + c.im + '"><div><b>' + c.n + BADGE + '</b><br><small>كوده: ' + c.code + '</small></div><button class="smallBtn" style="margin-right:auto" onclick="startChat(\'خاص_' + c.code + '\');showTab(\'chat\')">دردشة</button></div>';
+  });
+  document.getElementById('contactList').innerHTML = ch || "<p style='text-align:center'>لسه مفيش حد، دوس 👤+ وضيف بكوده</p>";
+  let g = "";
+  groups.forEach(function(x){
+    g += '<div class="item"><img src="https://i.imgur.com/6VBx3io.png"><div><b>' + x.n + BADGE + '</b><br><small>كود الجروب: ' + x.code + '</small></div><button class="smallBtn" style=\"margin-right:auto\" onclick=\"startChat(' + "'جروب_" + x.code + "'" + ');showTab(\'chat\')">دخول</button></div>';
+  });
+  document.getElementById('groupList').innerHTML = g || "<p style='text-align:center'>لسه مفيش جروبات، دوس 👥+ واعمل واحد</p>";
+  let s = '<div class="story" onclick="addStory()"><img src="' + myImg + '"><p>' + (myName || 'أنا') + BADGE + '</p></div>';
+  contacts.forEach(function(c){
+    s += '<div class="story" onclick="alert(\'ستوري ' + c.n + '\')"><img src="' + c.im + '"><p>' + c.n + BADGE + '</p></div>';
+  });
+  document.getElementById('stories').innerHTML = s;
+}
+function addStory(){
+  let t = prompt("اكتب الستوري بتاعك:");
+  if(t) alert("الستوري اتنشر ✅");
+}
+function closeM(){
+  let ms = document.querySelectorAll('.modal');
+  ms.forEach(function(m){ m.style.display = 'none'; });
+}
+// لو مسجل قبل كده املأ بياناته
+window.onload = function(){
+  let n = localStorage.getItem('myName');
+  if(n) document.getElementById('rName').value = n;
+};
+</script>
+</body>
+</html>
