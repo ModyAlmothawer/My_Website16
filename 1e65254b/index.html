@@ -1,0 +1,922 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07100c">
+<title>BLACK MATRIX | Cyber Security Center</title>
+<style>
+:root{
+--bg:#070c09;--panel:#101a14;--panel2:#142219;
+--green:#22e68b;--green2:#0ba765;--text:#e6f5eb;
+--muted:#82998b;--border:#263b2e;--red:#ff5366;
+--yellow:#e9c75a;--blue:#64b5f6
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Tahoma,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.top{height:65px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;border-bottom:1px solid var(--border);background:#0a120d;position:sticky;top:0;z-index:10}
+.brand{font-size:20px;font-weight:900;color:var(--green);letter-spacing:1px}
+.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:3px;margin-top:3px}
+.topright{display:flex;align-items:center;gap:12px}
+.online{font-size:11px;color:var(--green)}
+.menuBtn{background:var(--panel2);color:white;border:1px solid var(--border);padding:9px 13px;border-radius:9px}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+.sidebar{width:245px;flex-shrink:0;background:#0a120d;border-left:1px solid var(--border);padding:17px 12px}
+.side-title{font-size:10px;color:var(--muted);margin:15px 10px 9px;letter-spacing:2px}
+.nav{width:100%;padding:12px;border:1px solid transparent;background:transparent;color:#b5c8bb;text-align:right;border-radius:10px;font-size:12px;display:flex;gap:10px;align-items:center;margin:3px 0}
+.nav:hover,.nav.active{background:#14271c;border-color:#244b34;color:var(--green)}
+.nav .ico{width:22px;text-align:center;font-size:16px}
+.main{flex:1;min-width:0;padding:22px;max-width:1500px;margin:auto;width:100%}
+.page{display:none}.page.active{display:block}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+h1{font-size:23px;margin:0 0 7px}
+h2{font-size:18px;color:var(--green)}
+.sub{font-size:12px;color:var(--muted);line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.card{background:linear-gradient(145deg,#142219,#0d1711);border:1px solid var(--border);border-radius:14px;padding:17px;min-width:0}
+.stat-label{font-size:11px;color:var(--muted)}
+.stat{font-size:25px;color:var(--green);font-weight:bold;margin:12px 0 5px}
+.stat-note{font-size:10px;color:#80998a}
+.panel{margin-top:17px}
+.panel-title{font-weight:bold;font-size:14px;margin-bottom:15px;color:#d8f3e1}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #28553b;background:#153522;color:#bdf5d1;padding:10px 14px;border-radius:9px;font-size:12px}
+.btn:hover{background:#205035}
+.btn.primary{background:var(--green2);color:#fff;border-color:var(--green2)}
+.btn.danger{background:#451b23;border-color:#78303b;color:#ffb6bd}
+.btn.gray{background:#1b2720;border-color:#34453a;color:#d2e1d6}
+.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+.field label{font-size:12px;color:#a8bdb0}
+input,textarea,select{width:100%;padding:12px;background:#09120c;border:1px solid #2a4031;border-radius:9px;color:white;outline:none;min-width:0}
+textarea{min-height:100px;resize:vertical}
+input:focus,textarea:focus,select:focus{border-color:var(--green)}
+.result{padding:12px;background:#09120c;border:1px solid var(--border);border-radius:9px;font-size:12px;line-height:1.9;overflow-wrap:anywhere;margin-top:10px;white-space:pre-wrap}
+.tag{font-size:10px;color:var(--green);border:1px solid #28553b;padding:5px 8px;border-radius:20px}
+.notice{padding:12px;border-radius:9px;background:#17251b;border:1px solid #34513b;color:#b8eac7;font-size:12px;line-height:1.9}
+.warn{background:#302818;border-color:#75602b;color:#f4dfa0}
+.danger-notice{background:#30181c;border-color:#71343c;color:#ffb8bf}
+.success{color:var(--green)}.bad{color:var(--red)}.yellow{color:var(--yellow)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:11px;border-bottom:1px solid var(--border);text-align:right;overflow-wrap:anywhere}
+th{color:var(--green)}
+.terminal{background:#020604;border:1px solid #245237;border-radius:12px;padding:15px;height:340px;overflow:auto;font-family:monospace;direction:ltr;text-align:left;color:#6effa9;font-size:12px;white-space:pre-wrap;line-height:1.7}
+.terminal-input{display:flex;gap:8px;margin-top:10px;direction:ltr}
+.terminal-input input{font-family:monospace}
+.network{min-height:260px;background:#08110c;border:1px solid var(--border);border-radius:12px;padding:18px}
+.nodes{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:15px;min-height:220px}
+.node{background:#14291c;border:1px solid #328052;border-radius:12px;padding:14px;text-align:center;min-width:105px;color:#bfffd2;font-size:12px}
+.node span{display:block;font-size:23px;margin-bottom:7px}
+.node small{display:block;color:#80b394;margin-top:5px}
+.logitem{padding:10px;border-bottom:1px solid var(--border);font-size:11px;color:#a8c3b1;line-height:1.8}
+.admin-lock{max-width:390px;margin:45px auto}
+.admin-lock h2{text-align:center;color:var(--green)}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:12px}
+.toggle input{width:19px}
+.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.module{background:#0c1710;border:1px solid var(--border);border-radius:12px;padding:14px}
+.module strong{color:var(--green);display:block;margin-bottom:8px}
+.pill{display:inline-block;border:1px solid var(--border);border-radius:20px;padding:4px 8px;font-size:10px;margin:3px;color:var(--muted)}
+footer{text-align:center;color:#53695a;font-size:10px;padding:30px}
+@media(max-width:850px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sidebar{position:fixed;right:-260px;top:65px;bottom:0;z-index:20;transition:.25s;width:245px;overflow:auto}
+.sidebar.open{right:0}.main{padding:15px}
+}
+@media(max-width:480px){
+.grid{grid-template-columns:1fr 1fr;gap:8px}
+.module-grid{grid-template-columns:1fr 1fr}
+.card{padding:12px}.stat{font-size:21px}h1{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand" id="brandName">BLACK MATRIX<small>CYBER SECURITY OPERATIONS CENTER</small></div>
+ <div class="topright">
+  <span class="online" id="netStatus">● CHECKING...</span>
+  <button class="menuBtn" onclick="toggleMenu()">☰</button>
+ </div>
+</header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="side-title">COMMAND CENTER</div>
+ <button class="nav active" data-page="dashboard">▦ لوحة القيادة</button>
+ <button class="nav" data-page="network">⌘ مركز الشبكات</button>
+ <button class="nav" data-page="servers">▣ غرفة السيرفرات</button>
+ <button class="nav" data-page="threats">⚠ التهديدات المباشرة</button>
+ <button class="nav" data-page="cyber">◈ مختبر الأمن</button>
+ <button class="nav" data-page="websec">⌕ مختبر Web Security</button>
+ <button class="nav" data-page="forensics">⌬ الأدلة الرقمية</button>
+ <button class="nav" data-page="simulator">⌘ محاكاة الشبكات</button>
+ <button class="nav" data-page="academy">▤ أكاديمية الأمن</button>
+ <button class="nav" data-page="terminal">$_ MATRIX TERMINAL</button>
+ <div class="side-title">MANAGEMENT</div>
+ <button class="nav" data-page="admin">♛ ADMIN SECRET ROOM</button>
+ <div class="side-title">SYSTEM INFO</div>
+ <div class="notice" style="margin:8px;font-size:10px">
+  BLACK MATRIX V2.0<br>Cyber Security Edition<br>Browser Workspace
+ </div>
+</aside>
+
+<main class="main">
+<div id="maintenanceBanner" class="notice danger-notice" style="display:none;margin-bottom:15px">المنصة في وضع الصيانة التجريبي.</div>
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+ <div class="heading">
+  <div><h1>BLACK MATRIX CONTROL CENTER</h1><div class="sub">مركز عمليات الأمن السيبراني والشبكات</div></div>
+  <span class="tag">BROWSER ONLINE</span>
+ </div>
+ <div class="grid">
+  <div class="card"><div class="stat-label">حالة الاتصال</div><div class="stat" id="internetStat">...</div><div class="stat-note">حالة اتصال الجهاز</div></div>
+  <div class="card"><div class="stat-label">العمليات المسجلة</div><div class="stat" id="opsStat">0</div><div class="stat-note">محفوظة محلياً</div></div>
+  <div class="card"><div class="stat-label">السيرفرات المسجلة</div><div class="stat" id="serverCount">0</div><div class="stat-note">قائمة المراقبة</div></div>
+  <div class="card"><div class="stat-label">الأجهزة الافتراضية</div><div class="stat" id="nodeCount">3</div><div class="stat-note">Network Simulator</div></div>
+ </div>
+ <div class="card panel">
+  <div class="panel-title">مرحباً بك في BLACK MATRIX</div>
+  <p class="sub" id="welcomeText">منصة تعليمية وعملية للشبكات والأمن السيبراني والهكر الأخلاقي.</p>
+  <div class="actions">
+   <button class="btn primary" onclick="go('servers')">غرفة السيرفرات</button>
+   <button class="btn" onclick="go('threats')">التهديدات الأمنية</button>
+   <button class="btn" onclick="go('academy')">ابدأ التعلم</button>
+   <button class="btn" onclick="go('terminal')">Terminal</button>
+  </div>
+ </div>
+ <div class="card panel"><div class="panel-title">حالة وحدات المنصة</div><div class="module-grid" id="moduleStatus"></div></div>
+ <div class="card panel"><div class="panel-title">آخر الأحداث</div><div id="recentLogs" class="sub">لا توجد عمليات حتى الآن.</div></div>
+</section>
+
+<!-- NETWORK -->
+<section class="page" id="network">
+ <div class="heading"><div><h1>NETWORK CENTER</h1><div class="sub">أدوات تحليل الشبكات وحساب العناوين</div></div><span class="tag">NETWORK TOOLS</span></div>
+ <div class="grid">
+  <div class="card"><div class="stat-label">اتصال الجهاز</div><div class="stat" id="networkState">ONLINE</div></div>
+  <div class="card"><div class="stat-label">نوع الاتصال</div><div class="stat" id="connectionType">UNKNOWN</div></div>
+ </div>
+ <div class="card panel">
+  <div class="panel-title">IP SUBNET CALCULATOR</div>
+  <div class="field"><label>IP Address</label><input id="ipInput" value="192.168.1.10"></div>
+  <div class="field"><label>Prefix CIDR</label><input id="prefixInput" type="number" min="0" max="32" value="24"></div>
+  <button class="btn primary" onclick="calculateSubnet()">تحليل الشبكة</button>
+  <div class="result" id="subnetResult">النتيجة هتظهر هنا.</div>
+ </div>
+ <div class="card panel">
+  <div class="panel-title">DNS LOOKUP — استعلام DNS حقيقي</div>
+  <div class="field"><label>Domain</label><input id="dnsDomain" placeholder="example.com"></div>
+  <button class="btn primary" onclick="dnsLookup()">تنفيذ DNS Lookup</button>
+  <div class="result" id="dnsResult">أدخل النطاق لعرض سجلات DNS العامة.</div>
+ </div>
+ <div class="card panel">
+  <div class="panel-title">معلومات الاتصال</div>
+  <button class="btn" onclick="showConnection()">قراءة معلومات الاتصال</button>
+  <div class="result" id="connectionResult"></div>
+ </div>
+</section>
+
+<!-- SERVERS -->
+<section class="page" id="servers">
+ <div class="heading"><div><h1>SERVER ROOM</h1><div class="sub">غرفة مراقبة واختبار السيرفرات والخدمات</div></div><span class="tag">HTTP MONITOR</span></div>
+ <div class="notice warn">أضف فقط سيرفرات تملكها أو لديك تصريح بمراقبتها. فحص المتصفح يعتمد على دعم CORS؛ فشل CORS لا يعني أن السيرفر متوقف.</div>
+ <div class="card panel">
+  <div class="panel-title">إضافة سيرفر للمراقبة</div>
+  <div class="field"><label>اسم السيرفر</label><input id="serverName" placeholder="My Web Server"></div>
+  <div class="field"><label>رابط السيرفر الكامل</label><input id="serverUrl" placeholder="https://example.com"></div>
+  <div class="actions"><button class="btn primary" onclick="addServer()">إضافة السيرفر</button><button class="btn" onclick="checkAllServers()">اختبار كل السيرفرات</button></div>
+ </div>
+ <div class="card panel"><div class="panel-title">SERVER STATUS</div><div id="serverList" class="result">لا توجد سيرفرات مضافة.</div></div>
+ <div class="card panel">
+  <div class="panel-title">اختبار عنوان سريع</div>
+  <div class="field"><label>URL</label><input id="quickUrl" placeholder="https://example.com"></div>
+  <button class="btn primary" onclick="quickServerCheck()">اختبار الاتصال</button>
+  <div id="quickResult" class="result"></div>
+ </div>
+ <div class="notice panel">الاختبار يستخدم طلب HTTP من المتصفح. لا يمكنه إجراء فحص TCP أو مسح منافذ أو قياس موارد السيرفر الداخلية مثل CPU وRAM من دون وكيل مراقبة مثبت على السيرفر.</div>
+</section>
+
+<!-- THREATS -->
+<section class="page" id="threats">
+ <div class="heading"><div><h1>LIVE THREAT INTELLIGENCE</h1><div class="sub">معلومات تهديدات وثغرات من مصادر عامة</div></div><span class="tag">PUBLIC FEEDS</span></div>
+ <div class="notice">المحتوى التالي معلومات منشورة من قواعد بيانات عامة، وليس دليلاً على أن جهازك يتعرض لهجوم. يتم جلب البيانات عند الطلب.</div>
+ <div class="card panel">
+  <div class="panel-title">CISA — Known Exploited Vulnerabilities</div>
+  <p class="sub">قاعدة الثغرات المعروفة التي أُبلغ عن استغلالها فعلياً.</p>
+  <button class="btn primary" onclick="loadCisa()">تحديث بيانات CISA</button>
+  <div id="cisaResult" class="result">اضغط تحديث لجلب البيانات من المصدر العام.</div>
+ </div>
+ <div class="card panel">
+  <div class="panel-title">NVD — Vulnerability Search</div>
+  <div class="field"><label>بحث برقم CVE أو كلمة مفتاحية</label><input id="cveQuery" placeholder="مثال: CVE-2024-3400"></div>
+  <button class="btn primary" onclick="searchCve()">بحث في قاعدة NVD</button>
+  <div id="cveResult" class="result"></div>
+ </div>
+ <div class="card panel">
+  <div class="panel-title">مصادر أمنية مفيدة</div>
+  <div class="actions">
+   <a class="btn" href="https://nvd.nist.gov/" target="_blank" rel="noopener">NVD Database</a>
+   <a class="btn" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV</a>
+   <a class="btn" href="https://owasp.org/" target="_blank" rel="noopener">OWASP</a>
+   <a class="btn" href="https://www.cve.org/" target="_blank" rel="noopener">CVE</a>
+  </div>
+ </div>
+</section>
+
+<!-- CYBER LAB -->
+<section class="page" id="cyber">
+ <div class="heading"><div><h1>CYBER LAB</h1><div class="sub">التشفير وأدوات الأمن المحلية</div></div><span class="tag">LOCAL TOOLS</span></div>
+ <div class="card">
+  <div class="panel-title">PASSWORD GENERATOR</div>
+  <div class="field"><label>عدد الأحرف</label><input type="number" id="passLength" value="18" min="8" max="64"></div>
+  <div class="actions"><button class="btn primary" onclick="generatePassword()">إنشاء كلمة مرور</button><button class="btn" onclick="checkPassword()">تحليل القوة</button></div>
+  <div class="field"><label>كلمة المرور</label><input id="passwordOutput" placeholder="Generated password"></div>
+  <div class="result" id="passwordResult"></div>
+ </div>
+ <div class="card panel">
+  <div class="panel-title">TEXT ENCODER / DECODER</div>
+  <div class="field"><label>النص</label><textarea id="cryptoText" placeholder="اكتب النص هنا..."></textarea></div>
+  <div class="actions">
+   <button class="btn primary" onclick="encodeText()">Base64 Encode</button>
+   <button class="btn" onclick="decodeText()">Base64 Decode</button>
+   <button class="btn" onclick="caesarText(3)">Caesar +3</button>
+   <button class="btn" onclick="caesarText(-3)">Caesar -3</button>
+  </div>
+  <div class="result" id="cryptoResult"></div>
+ </div>
+ <div class="card panel">
+  <div class="panel-title">SHA-256 HASH</div>
+  <div class="field"><label>النص</label><input id="hashText" placeholder="Enter text"></div>
+  <button class="btn primary" onclick="makeHash()">Generate SHA-256</button>
+  <div class="result" id="hashResult"></div>
+ </div>
+</section>
+
+<!-- WEB SECURITY -->
+<section class="page" id="websec">
+ <div class="heading"><div><h1>WEB SECURITY LAB</h1><div class="sub">مختبر تعلم أمان تطبيقات الويب</div></div><span class="tag">OWASP LEARNING</span></div>
+ <div class="notice warn">التدريبات هنا تعليمية. استخدمها على تطبيقاتك أو مختبرات مصممة للتدريب فقط. لا تختبر مواقع الآخرين دون تصريح.</div>
+ <div class="card panel">
+  <div class="panel-title">OWASP TOP 10 — خريطة التعلم</div>
+  <div id="owaspList"></div>
+ </div>
+ <div class="card panel">
+  <div class="panel-title">HTTP SECURITY HEADERS CHECK</div>
+  <div class="field"><label>رابط موقع تملكه أو لديك تصريح بفحصه</label><input id="headerUrl" placeholder="https://your-domain.com"></div>
+  <button class="btn primary" onclick="checkHeaders()">فحص ترويسات الأمان</button>
+  <div id="headerResult" class="result"></div>
+  <p class="sub">قد يمنع CORS قراءة الترويسات من نطاق خارجي. عندها ستظهر نتيجة غير قابلة للتحقق، وليس حكماً بأن الموقع غير آمن.</p>
+ </div>
+ <div class="card panel">
+  <div class="panel-title">مفاهيم أساسية</div>
+  <div class="module-grid">
+   <div class="module"><strong>Authentication</strong><p class="sub">التحقق من هوية المستخدم.</p></div>
+   <div class="module"><strong>Authorization</strong><p class="sub">تحديد ما يُسمح للمستخدم بفعله.</p></div>
+   <div class="module"><strong>Encryption</strong><p class="sub">حماية سرية البيانات أثناء التخزين والنقل.</p></div>
+   <div class="module"><strong>Input Validation</strong><p class="sub">التحقق من المدخلات قبل معالجتها.</p></div>
+   <div class="module"><strong>Logging</strong><p class="sub">تسجيل الأحداث المهمة ومراجعتها.</p></div>
+   <div class="module"><strong>Patch Management</strong><p class="sub">تحديث الأنظمة وإغلاق الثغرات.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- FORENSICS -->
+<section class="page" id="forensics">
+ <div class="heading"><div><h1>DIGITAL FORENSICS</h1><div class="sub">تحليل الملفات والبصمات الرقمية</div></div><span class="tag">LOCAL ANALYSIS</span></div>
+ <div class="notice">التحليل يتم محلياً داخل المتصفح. لا يتم رفع الملف إلى أي خادم.</div>
+ <div class="card panel">
+  <div class="panel-title">FILE INSPECTOR</div>
+  <div class="field"><label>اختر ملفاً لتحليله</label><input type="file" id="forensicFile"></div>
+  <button class="btn primary" onclick="inspectFile()">تحليل الملف وإنشاء البصمة</button>
+  <div id="forensicResult" class="result"></div>
+ </div>
+ <div class="card panel">
+  <div class="panel-title">TEXT HASH ANALYZER</div>
+  <div class="field"><label>نص أو سجل لتحليل بصمته</label><textarea id="forensicText"></textarea></div>
+  <button class="btn primary" onclick="hashForensicText()">إنشاء SHA-256</button>
+  <div id="forensicHash" class="result"></div>
+ </div>
+</section>
+
+<!-- SIMULATOR -->
+<section class="page" id="simulator">
+ <div class="heading"><div><h1>NETWORK SIMULATOR</h1><div class="sub">مختبر شبكة افتراضية تفاعلي</div></div><span class="tag">SIMULATION ONLY</span></div>
+ <div class="notice">الشبكة المعروضة هنا افتراضية للتدريب وليست اكتشافاً لأجهزة حقيقية.</div>
+ <div class="card panel">
+  <div class="panel-title">أضف جهازاً إلى الشبكة</div>
+  <div class="field"><label>اسم الجهاز</label><input id="nodeName" placeholder="Laptop"></div>
+  <div class="field"><label>نوع الجهاز</label><select id="nodeType"><option value="💻">Computer</option><option value="📱">Mobile</option><option value="🖥️">Server</option><option value="📡">Router</option><option value="🔌">Switch</option></select></div>
+  <div class="actions"><button class="btn primary" onclick="addNode()">إضافة جهاز</button><button class="btn danger" onclick="resetNodes()">إعادة ضبط الشبكة</button></div>
+ </div>
+ <div class="network panel"><div class="nodes" id="nodes"></div></div>
+ <div class="card panel"><div class="panel-title">أحداث المحاكاة</div><div class="result" id="simLog"></div></div>
+</section>
+
+<!-- ACADEMY -->
+<section class="page" id="academy">
+ <div class="heading"><div><h1>BLACK MATRIX ACADEMY</h1><div class="sub">مسار تعليمي من الصفر إلى المستوى المتقدم</div></div><span class="tag">LEARNING CENTER</span></div>
+ <div class="notice">ابدأ بالأساسيات ثم انتقل إلى المختبرات العملية. لا تستخدم المهارات إلا في نطاق مصرح به.</div>
+ <div class="card panel">
+  <div class="panel-title">المسار التعليمي</div>
+  <div id="courses"></div>
+ </div>
+ <div class="card panel">
+  <div class="panel-title">اختبار معلوماتك</div>
+  <div id="quizQuestion" class="sub">ما وظيفة DNS؟</div>
+  <div class="field"><select id="quizAnswer"><option value="">اختر الإجابة</option><option value="a">تشفير الملفات</option><option value="b">تحويل أسماء النطاقات إلى عناوين IP</option><option value="c">إدارة كلمات المرور</option></select></div>
+  <button class="btn primary" onclick="checkQuiz()">تحقق من الإجابة</button>
+  <div id="quizResult" class="result"></div>
+ </div>
+</section>
+
+<!-- TERMINAL -->
+<section class="page" id="terminal">
+ <div class="heading"><div><h1>MATRIX TERMINAL</h1><div class="sub">طرفية تعليمية محلية — ليست Shell حقيقية</div></div><span class="tag">SAFE TERMINAL</span></div>
+ <div class="terminal" id="terminalOutput">BLACK MATRIX TERMINAL v2.0
+Educational local command simulator.
+Type help to see available commands.
+-------------------------------------
+</div>
+ <div class="terminal-input"><input id="terminalCommand" placeholder="matrix> type help"><button class="btn primary" onclick="runCommand()">RUN</button></div>
+ <div class="sub" style="margin-top:10px">help, status, time, ip, subnet, logs, servers, modules, about, clear</div>
+</section>
+
+<!-- ADMIN -->
+<section class="page" id="admin">
+ <div class="heading"><div><h1>ADMIN SECRET ROOM</h1><div class="sub">غرفة التحكم الخاصة بمالك النسخة</div></div><span class="tag">PRIVATE UI</span></div>
+ <div id="adminLogin" class="card admin-lock">
+  <h2>♛ RESTRICTED ACCESS</h2>
+  <p class="sub" style="text-align:center">أدخل مفتاح غرفة الإدارة</p>
+  <div class="field"><input id="adminPin" type="password" placeholder="ACCESS KEY" autocomplete="off"></div>
+  <button class="btn primary" style="width:100%" onclick="adminLogin()">دخول الغرفة</button>
+  <div id="adminError" class="sub" style="color:var(--red);text-align:center;margin-top:10px"></div>
+ </div>
+ <div id="adminPanel" style="display:none">
+  <div class="notice warn">تنبيه: قفل HTML محلي فقط. لا يخفي المفتاح عن شخص يستطيع فحص مصدر الصفحة، ولا يوفر صلاحيات خادم حقيقية.</div>
+  <div class="grid panel">
+   <div class="card"><div class="stat-label">سجل العمليات</div><div class="stat" id="adminOps">0</div></div>
+   <div class="card"><div class="stat-label">السيرفرات</div><div class="stat" id="adminServers">0</div></div>
+   <div class="card"><div class="stat-label">الأجهزة الافتراضية</div><div class="stat" id="adminNodes">3</div></div>
+  </div>
+  <div class="card panel">
+   <div class="panel-title">إعدادات المنصة</div>
+   <div class="field"><label>اسم المشروع</label><input id="settingName" value="BLACK MATRIX"></div>
+   <div class="field"><label>رسالة الترحيب</label><input id="settingWelcome"></div>
+   <button class="btn primary" onclick="saveSettings()">حفظ الإعدادات</button>
+  </div>
+  <div class="card panel">
+   <div class="panel-title">التحكم في الأقسام</div>
+   <div id="moduleControls"></div>
+  </div>
+  <div class="card panel">
+   <div class="panel-title">وضع الصيانة</div>
+   <div class="toggle"><span>تفعيل وضع الصيانة</span><input type="checkbox" id="maintenanceToggle" onchange="toggleMaintenance()"></div>
+  </div>
+  <div class="card panel">
+   <div class="panel-title">سجل العمليات</div>
+   <div id="adminLogs"></div>
+   <button class="btn danger" style="margin-top:12px" onclick="clearLogs()">مسح السجل</button>
+  </div>
+  <div class="card panel">
+   <div class="panel-title">إدارة الغرفة</div>
+   <div class="actions"><button class="btn gray" onclick="exportData()">تصدير نسخة الإعدادات</button><button class="btn danger" onclick="resetProject()">إعادة ضبط المشروع</button><button class="btn" onclick="adminLogout()">قفل الغرفة</button></div>
+  </div>
+ </div>
+</section>
+
+<footer>BLACK MATRIX © 2026 — CYBER SECURITY OPERATIONS CENTER</footer>
+</main>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const STORE="black_matrix_v2";
+const ADMIN_KEY="12266700";
+
+const defaults={
+ name:"BLACK MATRIX",
+ welcome:"منصة أدوات الشبكات والأنظمة ومختبر الأمن السيبراني.",
+ maintenance:false,logs:[],hidden:[],
+ servers:[],
+ nodes:[
+  {name:"Router",icon:"📡",ip:"192.168.1.1"},
+  {name:"Server",icon:"🖥️",ip:"192.168.1.2"},
+  {name:"Client",icon:"💻",ip:"192.168.1.10"}
+ ]
+};
+let data={...defaults};
+try{
+ const saved=JSON.parse(localStorage.getItem(STORE));
+ if(saved)data={...defaults,...saved};
+}catch(e){console.warn("Storage unavailable")}
+
+function persist(){
+ try{localStorage.setItem(STORE,JSON.stringify(data))}
+ catch(e){console.warn("Could not save local settings")}
+}
+function log(message){
+ data.logs.unshift({message,time:new Date().toLocaleString("ar-EG")});
+ data.logs=data.logs.slice(0,150);
+ persist();updateStats();
+}
+function safeText(el,value){if(el)el.textContent=String(value??"")}
+function updateStats(){
+ safeText($("opsStat"),data.logs.length);
+ safeText($("adminOps"),data.logs.length);
+ safeText($("serverCount"),data.servers.length);
+ safeText($("adminServers"),data.servers.length);
+ safeText($("nodeCount"),data.nodes.length);
+ safeText($("adminNodes"),data.nodes.length);
+ $("recentLogs").textContent=data.logs.length?
+ data.logs.slice(0,6).map(x=>x.message+" — "+x.time).join("\n"):"لا توجد عمليات حتى الآن.";
+ $("adminLogs").replaceChildren();
+ data.logs.slice(0,60).forEach(x=>{
+  const div=document.createElement("div");div.className="logitem";
+  div.textContent=x.time+" | "+x.message;$("adminLogs").appendChild(div);
+ });
+}
+function applySettings(){
+ $("brandName").replaceChildren();
+ const name=document.createElement("span");name.textContent=data.name;
+ const small=document.createElement("small");small.textContent="CYBER SECURITY OPERATIONS CENTER";
+ $("brandName").append(name,small);
+ safeText($("welcomeText"),data.welcome);
+ $("maintenanceBanner").style.display=data.maintenance?"block":"none";
+ if($("maintenanceToggle"))$("maintenanceToggle").checked=data.maintenance;
+ updateStats();updateModuleControls();renderModuleStatus();
+}
+function go(page){
+ const section=$(page);if(!section)return;
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+ section.classList.add("active");
+ const nav=document.querySelector('[data-page="'+page+'"]');
+ if(nav)nav.classList.add("active");
+ $("sidebar").classList.remove("open");
+ if(page==="admin")refreshAdmin();
+ if(page==="servers")renderServers();
+ log("فتح قسم "+page);
+}
+document.querySelectorAll(".nav").forEach(n=>n.addEventListener("click",()=>go(n.dataset.page)));
+function toggleMenu(){$("sidebar").classList.toggle("open")}
+
+function refreshNetwork(){
+ const online=navigator.onLine;
+ $("netStatus").textContent=online?"● DEVICE ONLINE":"● DEVICE OFFLINE";
+ $("netStatus").style.color=online?"var(--green)":"var(--red)";
+ $("internetStat").textContent=online?"ONLINE":"OFFLINE";
+ $("networkState").textContent=online?"ONLINE":"OFFLINE";
+ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ $("connectionType").textContent=c?(c.effectiveType||c.type||"UNKNOWN").toUpperCase():"UNKNOWN";
+}
+window.addEventListener("online",refreshNetwork);
+window.addEventListener("offline",refreshNetwork);
+
+function ipToNum(ip){
+ const a=ip.split(".");if(a.length!==4)return null;
+ let n=0;
+ for(const part of a){
+  if(!/^\d+$/.test(part))return null;
+  const v=Number(part);if(v<0||v>255)return null;
+  n=(n*256+v)>>>0;
+ }
+ return n>>>0;
+}
+function numToIp(n){return[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join(".")}
+function calculateSubnet(){
+ const ip=$("ipInput").value.trim(),prefix=Number($("prefixInput").value),num=ipToNum(ip);
+ if(num===null||!Number.isInteger(prefix)||prefix<0||prefix>32){$("subnetResult").textContent="عنوان IP أو Prefix غير صحيح.";return}
+ const mask=prefix===0?0:(0xffffffff<<(32-prefix))>>>0;
+ const network=(num&mask)>>>0,broadcast=(network|(~mask>>>0))>>>0;
+ const total=Math.pow(2,32-prefix),hosts=prefix>=31?total:total-2;
+ $("subnetResult").textContent=
+ "IP Address: "+ip+"\nSubnet Mask: "+numToIp(mask)+
+ "\nNetwork Address: "+numToIp(network)+
+ "\nBroadcast Address: "+numToIp(broadcast)+
+ "\nFirst Host: "+(prefix>=31?"غير متاح":numToIp(network+1))+
+ "\nLast Host: "+(prefix>=31?"غير متاح":numToIp(broadcast-1))+
+ "\nTotal Addresses: "+total+"\nUsable Hosts: "+hosts;
+ log("Subnet calculation "+ip+"/"+prefix);
+}
+function showConnection(){
+ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ $("connectionResult").textContent=
+ "Online: "+navigator.onLine+"\nConnection type: "+(c?.type||"غير متاح")+
+ "\nEffective type: "+(c?.effectiveType||"غير متاح")+
+ "\nDownlink: "+(c?.downlink??"غير متاح")+" Mbps"+
+ "\nRTT: "+(c?.rtt??"غير متاح")+" ms"+
+ "\nSave data: "+(c?.saveData??"غير متاح");
+ log("قراءة معلومات الاتصال");
+}
+async function dnsLookup(){
+ const domain=$("dnsDomain").value.trim();
+ if(!/^(?=.{1,253}$)([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,}$/.test(domain)){
+  $("dnsResult").textContent="اكتب اسم نطاق صحيح.";return;
+ }
+ $("dnsResult").textContent="جاري الاستعلام...";
+ try{
+  const r=await fetch("https://dns.google/resolve?name="+encodeURIComponent(domain)+"&type=A");
+  if(!r.ok)throw Error("HTTP "+r.status);
+  const j=await r.json(),answers=j.Answer||[];
+  $("dnsResult").textContent=answers.length?answers.map(a=>"Type "+a.type+": "+a.data).join("\n"):"لم يتم العثور على سجلات A.";
+  log("DNS lookup "+domain);
+ }catch(e){$("dnsResult").textContent="تعذر إجراء الطلب. تحقق من الإنترنت أو جرّب لاحقاً."}
+}
+
+/* SERVER ROOM */
+function validHttpUrl(value){
+ try{const u=new URL(value);return u.protocol==="https:"||u.protocol==="http:"?u:null}catch(e){return null}
+}
+function addServer(){
+ const name=$("serverName").value.trim(),url=$("serverUrl").value.trim(),parsed=validHttpUrl(url);
+ if(!name||!parsed){alert("أدخل اسماً ورابط HTTP أو HTTPS صحيحاً.");return}
+ if(data.servers.some(s=>s.url===parsed.href)){alert("هذا السيرفر موجود بالفعل.");return}
+ data.servers.push({id:Date.now()+Math.random(),name,url:parsed.href,status:"لم يتم الاختبار",checked:"—",latency:null});
+ persist();renderServers();$("serverName").value="";$("serverUrl").value="";
+ log("إضافة سيرفر "+name);
+}
+function renderServers(){
+ const box=$("serverList");box.replaceChildren();
+ if(!data.servers.length){box.textContent="لا توجد سيرفرات مضافة.";return}
+ data.servers.forEach(server=>{
+  const row=document.createElement("div");row.className="logitem";
+  const title=document.createElement("b");title.textContent=server.name+" — ";
+  const state=document.createElement("span");
+  state.textContent=server.status;state.className=server.status==="متاح (استجابة HTTP)"?"success":server.status==="تعذر التحقق بسبب CORS أو الشبكة"?"yellow":"bad";
+  const url=document.createElement("div");url.textContent=server.url;
+  const meta=document.createElement("div");meta.textContent="آخر اختبار: "+server.checked+" | زمن الطلب: "+(server.latency??"—")+" ms";
+  const check=document.createElement("button");check.className="btn";check.textContent="اختبار الآن";
+  check.onclick=()=>checkServer(server.id);
+  const remove=document.createElement("button");remove.className="btn danger";remove.textContent="حذف";
+  remove.onclick=()=>{data.servers=data.servers.filter(s=>s.id!==server.id);persist();renderServers();updateStats();log("حذف سيرفر "+server.name)};
+  row.append(title,state,url,meta,check,remove);box.appendChild(row);
+ });
+ updateStats();
+}
+async function probeServer(url){
+ const start=performance.now();
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),9000);
+ try{
+  const response=await fetch(url,{method:"HEAD",mode:"cors",cache:"no-store",signal:controller.signal});
+  clearTimeout(timer);
+  return{status:"متاح (استجابة HTTP)",detail:"HTTP "+response.status,latency:Math.round(performance.now()-start)};
+ }catch(e){
+  clearTimeout(timer);
+  return{status:"تعذر التحقق بسبب CORS أو الشبكة",detail:"المتصفح لم يسمح بقراءة استجابة موثوقة. قد يكون السيرفر يعمل.",latency:Math.round(performance.now()-start)};
+ }
+}
+async function checkServer(id){
+ const s=data.servers.find(x=>x.id===id);if(!s)return;
+ s.status="جاري الاختبار";s.checked=new Date().toLocaleString("ar-EG");renderServers();
+ const result=await probeServer(s.url);
+ s.status=result.status;s.latency=result.latency;s.detail=result.detail;
+ s.checked=new Date().toLocaleString("ar-EG");
+ persist();renderServers();log("اختبار سيرفر "+s.name+": "+s.status);
+}
+async function checkAllServers(){
+ if(!data.servers.length){alert("أضف سيرفراً أولاً.");return}
+ for(const s of [...data.servers]){
+  s.status="جاري الاختبار";renderServers();
+  const r=await probeServer(s.url);
+  s.status=r.status;s.detail=r.detail;s.latency=r.latency;s.checked=new Date().toLocaleString("ar-EG");
+  persist();renderServers();
+ }
+ log("اكتمل اختبار قائمة السيرفرات");
+}
+async function quickServerCheck(){
+ const u=validHttpUrl($("quickUrl").value.trim());
+ if(!u){$("quickResult").textContent="أدخل رابط HTTP أو HTTPS صحيحاً.";return}
+ $("quickResult").textContent="جاري الاختبار...";
+ const r=await probeServer(u.href);
+ $("quickResult").textContent="النتيجة: "+r.status+"\nالتفاصيل: "+r.detail+"\nزمن الطلب: "+r.latency+" ms";
+ log("اختبار رابط سيرفر سريع");
+}
+
+/* THREAT INTELLIGENCE */
+async function loadCisa(){
+ const box=$("cisaResult");box.textContent="جاري جلب قائمة CISA...";
+ try{
+  const url="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json";
+  const r=await fetch(url,{cache:"no-store"});
+  if(!r.ok)throw Error("HTTP "+r.status);
+  const j=await r.json(),items=(j.vulnerabilities||[]).slice(0,12);
+  box.replaceChildren();
+  const heading=document.createElement("div");
+  heading.textContent="عدد الثغرات في المصدر: "+(j.count??j.vulnerabilities?.length??"غير معروف")+
+  "\nتاريخ التحديث: "+(j.dateReleased||"غير متاح");
+  box.appendChild(heading);
+  items.forEach(v=>{
+   const div=document.createElement("div");div.className="logitem";
+   div.textContent=v.cveID+" | "+v.vendorProject+" "+v.product+
+   "\n"+v.vulnerabilityName+"\nتاريخ الإضافة: "+v.dateAdded+
+   "\nالمعالجة: "+(v.requiredAction||"راجع توصيات المصدر");
+   box.appendChild(div);
+  });
+  log("تحديث CISA KEV feed");
+ }catch(e){box.textContent="تعذر جلب مصدر CISA من المتصفح. قد يكون السبب CORS أو الاتصال. افتح رابط المصدر مباشرة:\nhttps://www.cisa.gov/known-exploited-vulnerabilities-catalog"}
+}
+async function searchCve(){
+ const q=$("cveQuery").value.trim();if(!q){$("cveResult").textContent="اكتب CVE أو كلمة بحث.";return}
+ const box=$("cveResult");box.textContent="جاري البحث في NVD...";
+ try{
+  const url="https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch="+encodeURIComponent(q)+"&resultsPerPage=8";
+  const r=await fetch(url);if(!r.ok)throw Error("HTTP "+r.status);
+  const j=await r.json(),items=j.vulnerabilities||[];
+  box.replaceChildren();
+  const summary=document.createElement("div");summary.textContent="نتائج البحث: "+(j.totalResults??items.length);box.appendChild(summary);
+  items.forEach(item=>{
+   const c=item.cve,desc=c.descriptions?.find(x=>x.lang==="en")?.value||"No description";
+   const score=c.metrics?.cvssMetricV31?.[0]?.cvssData?.baseScore||
+    c.metrics?.cvssMetricV30?.[0]?.cvssData?.baseScore||
+    c.metrics?.cvssMetricV2?.[0]?.cvssData?.baseScore||"غير متاح";
+   const div=document.createElement("div");div.className="logitem";
+   div.textContent=c.id+" | CVSS: "+score+"\n"+desc+"\nالحالة: "+(c.vulnStatus||"غير متاح");
+   box.appendChild(div);
+  });
+  if(!items.length)box.append("لا توجد نتائج مطابقة.");
+  log("NVD search "+q);
+ }catch(e){box.textContent="تعذر الاتصال بقاعدة NVD. جرّب لاحقاً أو افتح https://nvd.nist.gov/"}
+}
+
+/* SYSTEMS & SECURITY */
+function generatePassword(){
+ const length=Math.max(8,Math.min(64,Number($("passLength").value)||18));
+ const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?";
+ const bytes=new Uint32Array(length);crypto.getRandomValues(bytes);
+ let out="";for(let i=0;i<length;i++)out+=chars[bytes[i]%chars.length];
+ $("passwordOutput").value=out;$("passwordResult").textContent="تم إنشاء كلمة مرور عشوائية محلياً.";
+ log("إنشاء كلمة مرور");
+}
+function checkPassword(){
+ const p=$("passwordOutput").value;if(!p){$("passwordResult").textContent="اكتب كلمة مرور أولاً.";return}
+ let score=0;if(p.length>=12)score++;if(/[a-z]/.test(p))score++;if(/[A-Z]/.test(p))score++;if(/[0-9]/.test(p))score++;if(/[^a-zA-Z0-9]/.test(p))score++;
+ const levels=["ضعيفة جداً","ضعيفة","متوسطة","جيدة","قوية","قوية جداً"];
+ $("passwordResult").textContent="التقييم: "+levels[score]+"\nالطول: "+p.length+" حرف\nهذا تقدير مبسط وليس اختباراً لقواعد بيانات كلمات المرور المسربة.";
+ log("تحليل قوة كلمة مرور");
+}
+function encodeText(){
+ try{
+  const bytes=new TextEncoder().encode($("cryptoText").value);let binary="";
+  bytes.forEach(b=>binary+=String.fromCharCode(b));
+  $("cryptoResult").textContent=btoa(binary);log("Base64 encode");
+ }catch(e){$("cryptoResult").textContent="تعذر الترميز."}
+}
+function decodeText(){
+ try{
+  const binary=atob($("cryptoText").value.trim());
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  $("cryptoResult").textContent=new TextDecoder().decode(bytes);log("Base64 decode");
+ }catch(e){$("cryptoResult").textContent="النص ليس Base64 صالحاً."}
+}
+function caesarText(shift){
+ $("cryptoResult").textContent=[...$("cryptoText").value].map(ch=>{
+  const c=ch.charCodeAt(0);
+  if(c>=65&&c<=90)return String.fromCharCode(65+(c-65+shift+26)%26);
+  if(c>=97&&c<=122)return String.fromCharCode(97+(c-97+shift+26)%26);
+  return ch;
+ }).join("");log("Caesar cipher "+shift);
+}
+async function makeHash(){
+ if(!crypto.subtle){$("hashResult").textContent="Web Crypto غير متاح. افتح الموقع عبر HTTPS أو localhost.";return}
+ try{
+  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode($("hashText").value));
+  $("hashResult").textContent=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  log("SHA-256 hash");
+ }catch(e){$("hashResult").textContent="تعذر إنشاء البصمة."}
+}
+async function inspectFile(){
+ const file=$("forensicFile").files[0];if(!file){$("forensicResult").textContent="اختر ملفاً أولاً.";return}
+ $("forensicResult").textContent="جاري قراءة الملف محلياً...";
+ try{
+  const buffer=await file.arrayBuffer();
+  const digest=await crypto.subtle.digest("SHA-256",buffer);
+  const hash=[...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,"0")).join("");
+  $("forensicResult").textContent="اسم الملف: "+file.name+"\nالحجم: "+file.size+" bytes"+
+   "\nالنوع المعلن: "+(file.type||"غير معروف")+
+   "\nآخر تعديل: "+new Date(file.lastModified).toLocaleString()+
+   "\nSHA-256: "+hash+"\nتم التحليل محلياً ولم يتم رفع الملف.";
+  log("تحليل ملف "+file.name);
+ }catch(e){$("forensicResult").textContent="تعذر التحليل. تأكد من دعم Web Crypto وHTTPS."}
+}
+async function hashForensicText(){
+ try{
+  const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode($("forensicText").value));
+  $("forensicHash").textContent=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("");
+ }catch(e){$("forensicHash").textContent="Web Crypto غير متاح."}
+}
+
+/* WEB SECURITY */
+const owasp=[
+["A01","Broken Access Control","خلل التحكم في الوصول: تحقق من صلاحيات كل طلب على الخادم."],
+["A02","Cryptographic Failures","أخطاء التشفير: استخدم HTTPS وتشفيراً حديثاً وإدارة مفاتيح صحيحة."],
+["A03","Injection","حقن الأوامر أو الاستعلامات: استخدم الاستعلامات المجهزة والتحقق من المدخلات."],
+["A04","Insecure Design","التصميم غير الآمن: ضع التهديدات والضوابط الأمنية في مرحلة التصميم."],
+["A05","Security Misconfiguration","إعدادات أمنية خاطئة: أغلق الخدمات غير اللازمة وحدّث الإعدادات."],
+["A06","Vulnerable Components","مكونات قديمة أو معرضة: راقب التبعيات وحدّثها."],
+["A07","Authentication Failures","أخطاء المصادقة: استخدم سياسات جلسات آمنة ومصادقة متعددة العوامل."],
+["A08","Software and Data Integrity Failures","سلامة البرمجيات والبيانات: تحقق من مصادر التحديثات والتوقيعات."],
+["A09","Security Logging and Monitoring Failures","قصور التسجيل والمراقبة: احتفظ بسجلات قابلة للمراجعة والتنبيه."],
+["A10","Server-Side Request Forgery","تزوير طلبات الخادم: قيّد الوجهات التي يستطيع الخادم الاتصال بها."]
+];
+function renderOwasp(){
+ const box=$("owaspList");box.replaceChildren();
+ owasp.forEach(item=>{
+  const d=document.createElement("div");d.className="logitem";
+  const b=document.createElement("b");b.textContent=item[0]+" — "+item[1];
+  const p=document.createElement("div");p.textContent=item[2];
+  d.append(b,p);box.appendChild(d);
+ });
+}
+async function checkHeaders(){
+ const u=validHttpUrl($("headerUrl").value.trim());
+ if(!u){$("headerResult").textContent="أدخل رابطاً صحيحاً.";return}
+ $("headerResult").textContent="جاري محاولة قراءة الترويسات...";
+ try{
+  const r=await fetch(u.href,{method:"GET",mode:"cors",cache:"no-store"});
+  const names=["content-security-policy","strict-transport-security","x-content-type-options","x-frame-options","referrer-policy","permissions-policy"];
+  let out="HTTP Status: "+r.status+"\n";
+  names.forEach(n=>out+=n+": "+(r.headers.get(n)||"غير ظاهر أو غير موجود")+"\n");
+  $("headerResult").textContent=out;
+  log("قراءة Security Headers "+u.hostname);
+ }catch(e){
+  $("headerResult").textContent="تعذر قراءة الترويسات بسبب CORS أو الشبكة.\nهذا لا يثبت غياب الترويسات أو وجود ثغرة.\nاختبر الموقع من بيئة تملكها باستخدام أدوات الخادم.";
+ }
+}
+
+/* SIMULATOR */
+function renderNodes(){
+ const box=$("nodes");box.replaceChildren();
+ data.nodes.forEach(n=>{
+  const d=document.createElement("div");d.className="node";
+  const icon=document.createElement("span");icon.textContent=n.icon;
+  const name=document.createElement("b");name.textContent=n.name;
+  const ip=document.createElement("small");ip.textContent=n.ip;
+  d.append(icon,name,ip);box.appendChild(d);
+ });
+ $("simLog").textContent="عدد الأجهزة الافتراضية: "+data.nodes.length+"\nآخر تحديث: "+new Date().toLocaleTimeString();
+ updateStats();
+}
+function addNode(){
+ const name=$("nodeName").value.trim();
+ if(!name){alert("اكتب اسم الجهاز");return}
+ if(data.nodes.length>=12){alert("الحد الأقصى 12 جهازاً");return}
+ const n=data.nodes.length+1;
+ data.nodes.push({name,icon:$("nodeType").value,ip:"192.168.1."+(10+n)});
+ $("nodeName").value="";renderNodes();persist();log("إضافة جهاز افتراضي "+name);
+}
+function resetNodes(){
+ if(!confirm("إعادة ضبط الشبكة الافتراضية؟"))return;
+ data.nodes=[
+ {name:"Router",icon:"📡",ip:"192.168.1.1"},
+ {name:"Server",icon:"🖥️",ip:"192.168.1.2"},
+ {name:"Client",icon:"💻",ip:"192.168.1.10"}
+ ];
+ renderNodes();persist();log("إعادة ضبط المحاكاة");
+}
+
+/* ACADEMY */
+const courses=[
+["المستوى 1 — أساسيات الكمبيوتر","أنظمة التشغيل، الملفات، العمليات، الذاكرة، وسطر الأوامر."],
+["المستوى 2 — أساسيات الشبكات","IPv4 وIPv6 وSubnetting وDNS وDHCP وTCP وUDP وHTTP."],
+["المستوى 3 — Linux","المجلدات والصلاحيات والخدمات والسجلات وإدارة الحزم."],
+["المستوى 4 — أساسيات الأمن","CIA Triad، التهديدات، إدارة المخاطر، والتشفير."],
+["المستوى 5 — Web Security","HTTP وCookies وSessions وOWASP Top 10 وطرق المعالجة."],
+["المستوى 6 — الدفاع والمراقبة","تحليل السجلات، SIEM، مؤشرات الاختراق، والاستجابة للحوادث."],
+["المستوى 7 — الاختبار الأخلاقي","نطاق الاختبار، التوثيق، مختبرات قانونية، وكتابة التقارير."]
+];
+function renderCourses(){
+ const box=$("courses");box.replaceChildren();
+ courses.forEach((c,i)=>{
+  const d=document.createElement("div");d.className="logitem";
+  const title=document.createElement("b");title.textContent=c[0];
+  const p=document.createElement("div");p.textContent=c[1];
+  const badge=document.createElement("span");badge.className="pill";badge.textContent="LEARNING MODULE";
+  d.append(title,p,badge);box.appendChild(d);
+ });
+}
+function checkQuiz(){
+ const answer=$("quizAnswer").value;
+ $("quizResult").textContent=answer==="b"?"إجابة صحيحة! DNS يحول أسماء النطاقات إلى عناوين IP.":"إجابة غير صحيحة. حاول مرة أخرى.";
+ if(answer==="b")log("اجتياز سؤال DNS في الأكاديمية");
+}
+
+/* TERMINAL */
+function terminalPrint(text){
+ const out=$("terminalOutput");out.textContent+="\n"+text;out.scrollTop=out.scrollHeight;
+}
+function runCommand(){
+ const input=$("terminalCommand"),cmd=input.value.trim().toLowerCase();
+ if(!cmd)return;terminalPrint("matrix> "+cmd);input.value="";
+ switch(cmd){
+  case"help":terminalPrint("help | status | time | ip | subnet | logs | servers | modules | about | clear");break;
+  case"status":terminalPrint("Platform: ONLINE\nBrowser: ACTIVE\nNetwork: "+(navigator.onLine?"ONLINE":"OFFLINE"));break;
+  case"time":terminalPrint(new Date().toString());break;
+  case"ip":terminalPrint("المتصفح لا يكشف عنوان IP العام أو المحلي مباشرة.");break;
+  case"subnet":terminalPrint("استخدم NETWORK CENTER > IP SUBNET CALCULATOR");break;
+  case"logs":terminalPrint(data.logs.slice(0,10).map(x=>x.time+" | "+x.message).join("\n")||"No logs");break;
+  case"servers":terminalPrint(data.servers.map(s=>s.name+" | "+s.url+" | "+s.status).join("\n")||"No servers");break;
+  case"modules":terminalPrint("Dashboard, Network, Servers, Threat Intel, Cyber Lab, Web Security, Forensics, Simulator, Academy, Admin");break;
+  case"about":terminalPrint("BLACK MATRIX v2.0\nBrowser based cybersecurity learning and monitoring platform.");break;
+  case"clear":$("terminalOutput").textContent="BLACK MATRIX TERMINAL v2.0\n";break;
+  default:terminalPrint("Unknown command. Type help.");
+ }
+}
+$("terminalCommand").addEventListener("keydown",e=>{if(e.key==="Enter")runCommand()});
+
+/* ADMIN */
+function adminLogin(){
+ const entered=$("adminPin").value;
+ if(entered===ADMIN_KEY){
+  $("adminLogin").style.display="none";$("adminPanel").style.display="block";
+  $("adminPin").value="";$("adminError").textContent="";
+  refreshAdmin();log("فتح غرفة الإدارة");
+ }else{
+  $("adminPin").value="";$("adminError").textContent="تعذر فتح الغرفة.";
+ }
+}
+function adminLogout(){
+ $("adminPanel").style.display="none";$("adminLogin").style.display="block";
+ $("adminPin").value="";$("adminError").textContent="";
+}
+function refreshAdmin(){
+ $("settingName").value=data.name;$("settingWelcome").value=data.welcome;
+ $("maintenanceToggle").checked=data.maintenance;
+ updateModuleControls();updateStats();
+}
+function saveSettings(){
+ const name=$("settingName").value.trim();
+ if(!name){alert("اسم المشروع مطلوب");return}
+ data.name=name;data.welcome=$("settingWelcome").value.trim();
+ persist();applySettings();log("تحديث إعدادات المنصة");alert("تم حفظ الإعدادات على هذا الجهاز.");
+}
+const moduleNames={
+ network:"مركز الشبكات",servers:"غرفة السيرفرات",threats:"التهديدات الأمنية",
+ cyber:"مختبر الأمن",websec:"مختبر أمان الويب",forensics:"الأدلة الرقمية",
+ simulator:"محاكاة الشبكات",academy:"أكاديمية الأمن",terminal:"Matrix Terminal"
+};
+function updateModuleControls(){
+ const box=$("moduleControls");if(!box)return;box.replaceChildren();
+ Object.keys(moduleNames).forEach(id=>{
+  const row=document.createElement("div");row.className="toggle";
+  const label=document.createElement("span");label.textContent=moduleNames[id];
+  const check=document.createElement("input");check.type="checkbox";check.checked=!data.hidden.includes(id);
+  check.addEventListener("change",()=>{
+   if(check.checked)data.hidden=data.hidden.filter(x=>x!==id);
+   else if(!data.hidden.includes(id))data.hidden.push(id);
+   applyModuleVisibility();persist();renderModuleStatus();log("تغيير ظهور القسم "+id);
+  });
+  row.append(label,check);box.appendChild(row);
+ });
+ applyModuleVisibility();
+}
+function applyModuleVisibility(){
+ document.querySelectorAll(".nav[data-page]").forEach(n=>{
+  const id=n.dataset.page;if(id==="admin"||id==="dashboard")return;
+  n.style.display=data.hidden.includes(id)?"none":"flex";
+ });
+}
+function renderModuleStatus(){
+ const box=$("moduleStatus");if(!box)return;box.replaceChildren();
+ Object.keys(moduleNames).forEach(id=>{
+  const d=document.createElement("div");d.className="module";
+  const b=document.createElement("strong");b.textContent=moduleNames[id];
+  const p=document.createElement("span");p.className="pill";
+  p.textContent=data.hidden.includes(id)?"HIDDEN":"ACTIVE";
+  d.append(b,p);box.appendChild(d);
+ });
+}
+function toggleMaintenance(){
+ data.maintenance=$("maintenanceToggle").checked;persist();
+ $("maintenanceBanner").style.display=data.maintenance?"block":"none";
+ log("تغيير وضع الصيانة");
+}
+function clearLogs(){
+ if(!confirm("مسح سجل العمليات؟"))return;
+ data.logs=[];persist();updateStats();log("تم مسح السجل");
+}
+function exportData(){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="black-matrix-backup.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);log("تصدير إعدادات المشروع");
+}
+function resetProject(){
+ if(!confirm("سيتم حذف الإعدادات والسجلات والسيرفرات. هل أنت متأكد؟"))return;
+ localStorage.removeItem(STORE);location.reload();
+}
+
+/* INITIALIZE */
+renderOwasp();
+renderCourses();
+applySettings();
+refreshNetwork();
+renderNodes();
+renderServers();
+updateStats();
+</script>
+</body>
+</html>
