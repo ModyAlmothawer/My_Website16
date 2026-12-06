@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b0a">
+<title>MALAK AI</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b0a;color:white;
+ font-family:Tahoma,Arial,sans-serif;
+ min-height:100vh;
+}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:17px 20px;
+ border-bottom:1px solid #1b3028;
+}
+.logo{font-size:23px;font-weight:bold;color:#51e6a0}
+.status{font-size:12px;color:#70dca5}
+main{max-width:600px;margin:auto;padding:15px}
+.screen{
+ height:440px;position:relative;overflow:hidden;
+ border-radius:24px;background:
+ radial-gradient(ellipse at 50% 40%,#314b3d,#111c17 60%,#070b09);
+ display:flex;align-items:center;justify-content:center;
+ border:1px solid #284637;
+}
+.avatar{
+ width:270px;height:390px;position:relative;
+ display:flex;justify-content:center;align-items:flex-start;
+}
+.body{
+ position:absolute;bottom:-100px;width:290px;height:190px;
+ border-radius:48% 48% 0 0;
+ background:linear-gradient(90deg,#141b19,#33463c,#18221d);
+}
+.neck{
+ position:absolute;top:265px;width:65px;height:80px;
+ background:linear-gradient(90deg,#9c654d,#e8b49a,#a56e56);
+ border-radius:15px;z-index:2;
+}
+.hair-back{
+ position:absolute;top:20px;width:230px;height:310px;
+ background:linear-gradient(90deg,#17100e,#4a3027,#170f0d);
+ border-radius:48% 48% 35% 35%;
+ z-index:2;
+}
+.face{
+ position:absolute;top:55px;width:177px;height:225px;
+ border-radius:48% 48% 46% 46%;
+ background:linear-gradient(100deg,#b97f64,#f1c5a9 48%,#c18b70);
+ z-index:3;overflow:hidden;
+ box-shadow:inset -10px -5px 20px #8e5c4c55;
+}
+.hair-top{
+ position:absolute;top:23px;width:210px;height:105px;
+ background:linear-gradient(120deg,#160f0d,#50372c,#211511);
+ border-radius:55% 55% 35% 25%;
+ z-index:5;
+}
+.hair-top:after{
+ content:"";position:absolute;left:40px;top:25px;
+ width:55px;height:100px;background:#211410;
+ border-radius:50%;
+ transform:rotate(15deg);
+}
+.eyebrows{
+ position:absolute;top:83px;width:100%;
+ display:flex;justify-content:space-evenly;
+ z-index:4;
+}
+.brow{width:42px;height:5px;border-radius:50%;background:#493027}
+.eyes{
+ position:absolute;top:96px;width:100%;
+ display:flex;justify-content:space-evenly;z-index:4;
+}
+.eye{
+ width:39px;height:19px;background:#fff;
+ border-radius:50%;position:relative;
+}
+.eye:after{
+ content:"";position:absolute;top:1px;left:12px;
+ width:15px;height:16px;border-radius:50%;
+ background:#38231a;
+}
+.eye:before{
+ content:"";position:absolute;top:4px;left:16px;
+ width:5px;height:5px;background:white;
+ border-radius:50%;z-index:1;
+}
+.nose{
+ position:absolute;top:117px;left:78px;
+ width:20px;height:39px;
+ border-bottom:2px solid #a46c59;
+ border-radius:50%;z-index:4;
+}
+.mouth{
+ position:absolute;top:177px;left:66px;
+ width:44px;height:12px;
+ border-radius:50%;
+ background:#8e3947;
+ border-bottom:3px solid #6b2434;
+ z-index:6;transition:height .1s;
+}
+.speaking .mouth{
+ animation:talk .23s infinite alternate;
+}
+@keyframes talk{
+ from{height:5px;width:35px;left:70px}
+ to{height:27px;width:43px;left:66px}
+}
+.blush{
+ position:absolute;top:143px;left:12px;
+ width:30px;height:15px;background:#df8d83;
+ filter:blur(9px);border-radius:50%;
+ z-index:4;
+}
+.blush.right{left:auto;right:12px}
+.hair-side{
+ position:absolute;top:95px;width:220px;height:230px;
+ border-left:25px solid #251611;
+ border-right:25px solid #251611;
+ border-radius:45%;z-index:4;
+ pointer-events:none;
+}
+.name{
+ position:absolute;bottom:18px;left:0;right:0;
+ text-align:center;font-size:21px;font-weight:bold;
+ text-shadow:0 2px 10px black;z-index:8;
+}
+.name small{display:block;font-size:12px;color:#a5d7b9;margin-top:5px}
+.chat{
+ height:180px;overflow-y:auto;padding:12px;
+ background:#101713;border:1px solid #24372c;
+ border-radius:15px;margin-top:15px;
+}
+.msg{padding:10px 13px;margin:7px 0;
+ border-radius:14px;max-width:85%;font-size:14px;
+ line-height:1.7;overflow-wrap:anywhere}
+.me{background:#244c39;margin-right:auto}
+.her{background:#202923;margin-left:auto}
+.controls{
+ display:flex;justify-content:center;gap:12px;
+ margin:17px 0;flex-wrap:wrap;
+}
+button{
+ border:0;border-radius:30px;padding:13px 19px;
+ color:white;background:#1d3328;font-size:14px;
+ cursor:pointer;
+}
+button:active{transform:scale(.96)}
+.call{background:#21a86d}
+.end{background:#a93643}
+.mic{background:#334c3d}
+.input-area{display:flex;gap:8px;margin-bottom:20px}
+input{
+ min-width:0;flex:1;border:1px solid #294434;
+ border-radius:25px;padding:13px;
+ background:#111b15;color:white;outline:none;
+}
+footer{text-align:center;color:#64786b;font-size:11px;padding:15px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">MALAK AI ♡</div>
+ <div class="status" id="status">● جاهزة للتحدث</div>
+</header>
+
+<main>
+
+ <section class="screen">
+  <div class="avatar" id="avatar">
+   <div class="body"></div>
+   <div class="hair-back"></div>
+   <div class="neck"></div>
+   <div class="face">
+    <div class="blush"></div>
+    <div class="blush right"></div>
+    <div class="eyebrows">
+     <div class="brow"></div>
+     <div class="brow"></div>
+    </div>
+    <div class="eyes">
+     <div class="eye"></div>
+     <div class="eye"></div>
+    </div>
+    <div class="nose"></div>
+    <div class="mouth"></div>
+   </div>
+   <div class="hair-top"></div>
+   <div class="hair-side"></div>
+  </div>
+  <div class="name">
+   مَلَك
+   <small>مساعدتك الافتراضية</small>
+  </div>
+ </section>
+
+ <div class="chat" id="chat">
+  <div class="msg her">
+   أهلاً بيك ❤️ أنا ملك، مبسوطة إني اتعرفت عليك! تحب نتكلم في إيه؟
+  </div>
+ </div>
+
+ <div class="controls">
+  <button class="call" onclick="startCall()">📞 بدء المكالمة</button>
+  <button class="mic" onclick="toggleMic()">🎙️ الميكروفون</button>
+  <button class="end" onclick="endCall()">إنهاء المكالمة</button>
+ </div>
+
+ <div class="input-area">
+  <input id="message" placeholder="اكتب رسالة لملك..." />
+  <button class="call" onclick="sendMessage()">إرسال</button>
+ </div>
+
+</main>
+
+<footer>
+ MALAK AI — Free Browser Prototype
+</footer>
+
+<script>
+const chat = document.getElementById("chat");
+const statusText = document.getElementById("status");
+const avatar = document.getElementById("avatar");
+const input = document.getElementById("message");
+
+let recognition = null;
+let listening = false;
+let inCall = false;
+
+function addMessage(text, who){
+ const div = document.createElement("div");
+ div.className = "msg " + who;
+ div.textContent = text;
+ chat.appendChild(div);
+ chat.scrollTop = chat.scrollHeight;
+}
+
+function setStatus(text){
+ statusText.textContent = "● " + text;
+}
+
+function speak(text){
+ if(!("speechSynthesis" in window)){
+  setStatus("الصوت غير مدعوم في المتصفح");
+  return;
+ }
+
+ speechSynthesis.cancel();
+
+ const utterance = new SpeechSynthesisUtterance(text);
+ utterance.lang = "ar-EG";
+ utterance.rate = 0.93;
+ utterance.pitch = 1.08;
+ utterance.volume = 1;
+
+ const voices = speechSynthesis.getVoices();
+ const arabicVoice = voices.find(v =>
+  v.lang.toLowerCase().startsWith("ar-eg")
+ ) || voices.find(v =>
+  v.lang.toLowerCase().startsWith("ar")
+ );
+
+ if(arabicVoice) utterance.voice = arabicVoice;
+
+ utterance.onstart = () => {
+  avatar.classList.add("speaking");
+  setStatus("ملك بتتكلم...");
+ };
+
+ utterance.onend = () => {
+  avatar.classList.remove("speaking");
+  setStatus(inCall ? "المكالمة شغالة" : "جاهزة للتحدث");
+ };
+
+ utterance.onerror = () => {
+  avatar.classList.remove("speaking");
+  setStatus("جاهزة");
+ };
+
+ speechSynthesis.speak(utterance);
+}
+
+function getReply(message){
+ const m = message.toLowerCase();
+
+ if(/سلام|ازيك|إزيك|اهلا|أهلا|هاي|hello/.test(m))
+  return "أهلاً بيك يا جميل، أنا كويسة الحمد لله. إنت عامل إيه؟";
+
+ if(/اسمك|اسم/.test(m))
+  return "اسمي ملك، ودي أول حاجة لازم تعرفها عني!";
+
+ if(/بتعملي|بتعملى|بتعملي ايه/.test(m))
+  return "أنا هنا عشان أسمعك ونتكلم سوا. قولي إنت بتعمل إيه؟";
+
+ if(/بحبك|بحب/.test(m))
+  return "كلامك جميل أوي، إنت ذوق ❤️";
+
+ if(/زعلان|مضايق|حزين|تعبان/.test(m))
+  return "مالك بس؟ احكيلي إيه اللي مضايقك، أنا سامعاك.";
+
+ if(/ضحك|نكتة|نكت/.test(m))
+  return "مرة واحد راح للدكتور قاله كل ما أشرب شاي عيني بتوجعني، قاله شيل المعلقة من الكوباية! 😂";
+
+ if(/شكرا|متشكر/.test(m))
+  return "العفو، أنا مبسوطة إني قدرت أساعدك.";
+
+ if(/تصبحي|تصبح|باي|سلام/.test(m))
+  return "مع السلامة، هستناك تيجي نتكلم تاني ❤️";
+
+ if(/عمرك|سنك|عندك كام/.test(m))
+  return "أنا شخصية افتراضية، معنديش عمر حقيقي، بس نقدر نتكلم ونتعرف على بعض.";
+
+ return "احكيلي أكتر، أنا سامعاك. ممكن توضحلي قصدك عشان أفهمك كويس؟";
+}
+
+function sendMessage(){
+ const text = input.value.trim();
+ if(!text) return;
+
+ addMessage(text,"me");
+ input.value = "";
+
+ const reply = getReply(text);
+
+ setTimeout(()=>{
+  addMessage(reply,"her");
+  speak(reply);
+ },500);
+}
+
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter") sendMessage();
+});
+
+function setupRecognition(){
+ const SpeechRecognition =
+  window.SpeechRecognition ||
+  window.webkitSpeechRecognition;
+
+ if(!SpeechRecognition){
+  addMessage(
+   "المتصفح مش بيدعم التعرف على الصوت. جرب Google Chrome.",
+   "her"
+  );
+  return false;
+ }
+
+ recognition = new SpeechRecognition();
+ recognition.lang = "ar-EG";
+ recognition.continuous = true;
+ recognition.interimResults = false;
+
+ recognition.onresult = event =>{
+  const result = event.results[event.results.length-1];
+  if(!result.isFinal) return;
+
+  const text = result[0].transcript.trim();
+  if(!text) return;
+
+  addMessage(text,"me");
+
+  const reply = getReply(text);
+  setTimeout(()=>{
+   addMessage(reply,"her");
+   speak(reply);
+  },400);
+ };
+
+ recognition.onerror = event =>{
+  setStatus("مشكلة في الميكروفون: "+event.error);
+  if(event.error==="not-allowed"){
+   listening = false;
+  }
+ };
+
+ recognition.onend = ()=>{
+  if(listening && inCall){
+   try{recognition.start();}catch(e){}
+  }
+ };
+
+ return true;
+}
+
+function startCall(){
+ inCall = true;
+ setStatus("جاري بدء المكالمة");
+
+ if(!recognition && !setupRecognition()) return;
+
+ startListening();
+}
+
+function startListening(){
+ if(!recognition) return;
+
+ listening = true;
+ try{
+  recognition.start();
+  setStatus("المكالمة شغالة - اتكلم");
+ }catch(e){
+  setStatus("الميكروفون قيد التشغيل بالفعل");
+ }
+}
+
+function toggleMic(){
+ if(!recognition && !setupRecognition()) return;
+
+ if(listening){
+  listening = false;
+  try{recognition.stop()}catch(e){}
+  setStatus("الميكروفون مكتوم");
+ }else{
+  if(!inCall) inCall = true;
+  startListening();
+ }
+}
+
+function endCall(){
+ inCall = false;
+ listening = false;
+
+ if(recognition){
+  try{recognition.stop()}catch(e){}
+ }
+
+ if("speechSynthesis" in window){
+  speechSynthesis.cancel();
+ }
+
+ avatar.classList.remove("speaking");
+ setStatus("انتهت المكالمة");
+}
+
+if("speechSynthesis" in window){
+ speechSynthesis.onvoiceschanged = ()=>{};
+}
+</script>
+
+</body>
+</html>
