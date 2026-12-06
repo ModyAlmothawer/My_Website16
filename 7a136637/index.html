@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050807">
+<title>BLACK MATRIX | Cyber Security Center</title>
+
+<style>
+:root{
+  --bg:#050807;
+  --panel:#0a1210;
+  --panel2:#0e1915;
+  --green:#00ff88;
+  --green2:#00c96b;
+  --text:#e4fff1;
+  --muted:#83a997;
+  --border:rgba(0,255,136,.17);
+  --red:#ff4565;
+  --yellow:#ffc857;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  background:
+    radial-gradient(circle at 15% 10%,rgba(0,255,136,.09),transparent 30%),
+    radial-gradient(circle at 90% 90%,rgba(0,160,90,.07),transparent 35%),
+    var(--bg);
+  color:var(--text);
+  font-family:Arial,Tahoma,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+button,input,textarea,select{
+  font:inherit;
+}
+
+button{
+  cursor:pointer;
+}
+
+.app{
+  min-height:100vh;
+}
+
+.topbar{
+  height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 25px;
+  background:rgba(5,12,9,.94);
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(15px);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.brand-logo{
+  width:43px;
+  height:43px;
+  border:1px solid var(--green);
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:var(--green);
+  font-size:23px;
+  font-weight:900;
+  box-shadow:0 0 20px rgba(0,255,136,.15);
+}
+
+.brand-name{
+  font-size:19px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.brand-name span{
+  color:var(--green);
+}
+
+.top-status{
+  color:var(--green);
+  font-size:12px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.status-dot{
+  width:8px;
+  height:8px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--green);
+}
+
+.layout{
+  display:flex;
+  min-height:calc(100vh - 75px);
+}
+
+.sidebar{
+  width:250px;
+  flex-shrink:0;
+  background:rgba(7,15,11,.96);
+  border-left:1px solid var(--border);
+  padding:22px 14px;
+}
+
+.side-title{
+  color:#547b67;
+  font-size:11px;
+  letter-spacing:2px;
+  margin:12px 12px 15px;
+}
+
+.nav-btn{
+  width:100%;
+  border:1px solid transparent;
+  background:transparent;
+  color:#9bb9a9;
+  padding:14px 13px;
+  border-radius:10px;
+  text-align:right;
+  margin-bottom:6px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  transition:.2s;
+  font-size:14px;
+}
+
+.nav-btn:hover,
+.nav-btn.active{
+  color:var(--green);
+  background:rgba(0,255,136,.08);
+  border-color:var(--border);
+  box-shadow:inset -3px 0 var(--green);
+}
+
+.nav-icon{
+  width:23px;
+  text-align:center;
+  font-size:17px;
+}
+
+.main{
+  flex:1;
+  min-width:0;
+  padding:30px;
+}
+
+.page{
+  display:none;
+  animation:appear .25s ease;
+}
+
+.page.active{
+  display:block;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.page-heading{
+  margin-bottom:25px;
+}
+
+.page-heading h1{
+  font-size:28px;
+  margin-bottom:9px;
+  color:var(--text);
+}
+
+.page-heading h1 span{
+  color:var(--green);
+}
+
+.page-heading p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.hero{
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:30px;
+  background:
+    linear-gradient(120deg,rgba(0,255,136,.09),transparent 55%),
+    var(--panel);
+  margin-bottom:22px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  border:1px solid rgba(0,255,136,.12);
+  border-radius:50%;
+  left:-70px;
+  top:-100px;
+  box-shadow:0 0 0 25px rgba(0,255,136,.025),
+             0 0 0 50px rgba(0,255,136,.02);
+}
+
+.hero h2{
+  font-size:25px;
+  margin-bottom:12px;
+}
+
+.hero h2 span{
+  color:var(--green);
+}
+
+.hero p{
+  color:var(--muted);
+  line-height:1.9;
+  max-width:650px;
+  font-size:14px;
+}
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.card{
+  background:linear-gradient(145deg,var(--panel2),var(--panel));
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  min-width:0;
+}
+
+.stat-card{
+  min-height:125px;
+}
+
+.stat-label{
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:16px;
+}
+
+.stat-value{
+  font-size:25px;
+  font-weight:900;
+  color:var(--green);
+}
+
+.stat-note{
+  font-size:11px;
+  color:#668c77;
+  margin-top:8px;
+}
+
+.section-title{
+  font-size:17px;
+  margin:25px 0 15px;
+}
+
+.section-title span{
+  color:var(--green);
+}
+
+.tool-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+}
+
+.tool-card{
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:14px;
+  padding:20px;
+  transition:.2s;
+}
+
+.tool-card:hover{
+  border-color:var(--green);
+  transform:translateY(-3px);
+  box-shadow:0 8px 25px rgba(0,255,136,.07);
+}
+
+.tool-card h3{
+  font-size:15px;
+  margin-bottom:9px;
+}
+
+.tool-card p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.tool-card .tool-icon{
+  font-size:24px;
+  margin-bottom:13px;
+}
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px;
+  margin-bottom:18px;
+}
+
+.panel h3{
+  font-size:16px;
+  margin-bottom:17px;
+}
+
+.field{
+  margin-bottom:15px;
+}
+
+.field label{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:8px;
+}
+
+.field input,
+.field textarea,
+.field select{
+  width:100%;
+  background:#050b08;
+  border:1px solid #1c3b2b;
+  color:var(--text);
+  border-radius:9px;
+  padding:13px;
+  outline:none;
+  direction:ltr;
+  text-align:left;
+}
+
+.field textarea{
+  min-height:100px;
+  resize:vertical;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 2px rgba(0,255,136,.08);
+}
+
+.action-btn{
+  background:var(--green);
+  color:#001b0d;
+  border:0;
+  border-radius:9px;
+  padding:12px 20px;
+  font-weight:900;
+  transition:.2s;
+}
+
+.action-btn:hover{
+  background:#72ffb8;
+  box-shadow:0 0 18px rgba(0,255,136,.2);
+}
+
+.secondary-btn{
+  background:#102219;
+  color:var(--green);
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:11px 17px;
+}
+
+.result{
+  background:#030906;
+  border:1px solid #173525;
+  border-radius:10px;
+  padding:15px;
+  margin-top:15px;
+  color:#a9ffcf;
+  font-size:13px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  min-height:45px;
+}
+
+.badge{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:20px;
+  font-size:10px;
+  color:var(--green);
+  background:rgba(0,255,136,.08);
+  border:1px solid var(--border);
+}
+
+.table-wrap{
+  overflow-x:auto;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+}
+
+th,td{
+  padding:13px;
+  border-bottom:1px solid var(--border);
+  text-align:right;
+  white-space:nowrap;
+}
+
+th{
+  color:var(--green);
+  background:#0b1710;
+}
+
+td{
+  color:#b4cdbf;
+}
+
+.mobile-menu{
+  display:none;
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--green);
+  border-radius:8px;
+  padding:8px 12px;
+  font-size:20px;
+}
+
+.footer{
+  border-top:1px solid var(--border);
+  margin-top:35px;
+  padding:20px 0;
+  text-align:center;
+  color:#547b67;
+  font-size:11px;
+}
+
+@media(max-width:1000px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:700px){
+  .topbar{height:65px;padding:0 13px}
+  .brand-name{font-size:15px}
+  .top-status{font-size:10px}
+  .mobile-menu{display:block}
+  .layout{display:block}
+  .sidebar{
+    display:none;
+    width:100%;
+    border-left:0;
+    border-bottom:1px solid var(--border);
+  }
+  .sidebar.open{display:block}
+  .main{padding:18px 13px}
+  .hero{padding:22px}
+  .hero h2{font-size:21px}
+  .page-heading h1{font-size:23px}
+  .tool-grid{grid-template-columns:1fr}
+  .cards{gap:9px}
+  .card{padding:14px}
+  .stat-value{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+  <div class="brand">
+    <button class="mobile-menu" onclick="toggleMenu()">☰</button>
+    <div class="brand-logo">B</div>
+    <div class="brand-name">BLACK <span>MATRIX</span></div>
+  </div>
+
+  <div class="top-status">
+    <span class="status-dot"></span>
+    SYSTEM ONLINE
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+  <div class="side-title">MAIN CONTROL</div>
+
+  <button class="nav-btn active" onclick="showPage('dashboard',this)">
+    <span class="nav-icon">⌂</span> لوحة التحكم
+  </button>
+
+  <button class="nav-btn" onclick="showPage('network',this)">
+    <span class="nav-icon">⌘</span> أدوات الشبكات
+  </button>
+
+  <button class="nav-btn" onclick="showPage('servers',this)">
+    <span class="nav-icon">▣</span> فاحص السيرفرات
+  </button>
+
+  <button class="nav-btn" onclick="showPage('websecurity',this)">
+    <span class="nav-icon">◈</span> أمان المواقع
+  </button>
+
+  <button class="nav-btn" onclick="showPage('cryptography',this)">
+    <span class="nav-icon">⌁</span> التشفير والتحليل
+  </button>
+
+  <button class="nav-btn" onclick="showPage('qr',this)">
+    <span class="nav-icon">▦</span> مولد QR
+  </button>
+
+  <div class="side-title">SECURITY CENTER</div>
+
+  <button class="nav-btn" onclick="showPage('threats',this)">
+    <span class="nav-icon">⚠</span> التهديدات والثغرات
+  </button>
+
+  <button class="nav-btn" onclick="showPage('forensics',this)">
+    <span class="nav-icon">⌕</span> تحليل الملفات
+  </button>
+
+  <button class="nav-btn" onclick="showPage('lab',this)">
+    <span class="nav-icon">⚗</span> المختبر العملي
+  </button>
+
+  <button class="nav-btn" onclick="showPage('academy',this)">
+    <span class="nav-icon">▤</span> أكاديمية الأمن
+  </button>
+
+  <button class="nav-btn" onclick="showPage('terminal',this)">
+    <span class="nav-icon">$_</span> Terminal
+  </button>
+
+  <div class="side-title">SYSTEM</div>
+
+  <button class="nav-btn" onclick="showPage('developer',this)">
+    <span class="nav-icon">♙</span> المطور
+  </button>
+</aside>
+
+<main class="main">
+
+<section class="page active" id="dashboard">
+  <div class="page-heading">
+    <h1>لوحة <span>التحكم الرئيسية</span></h1>
+    <p>مرحباً بك في مركز BLACK MATRIX للأمن السيبراني والتحليل الرقمي.</p>
+  </div>
+
+  <div class="hero">
+    <span class="badge">CYBER SECURITY CENTER</span>
+    <h2>WELCOME TO <span>BLACK MATRIX</span></h2>
+    <p>
+      منصة أدوات أمن سيبراني تعليمية ودفاعية.
+      اختبر إعدادات الشبكات، افحص استجابة المواقع،
+      حلل الملفات، وتعلم أساسيات الحماية الرقمية.
+    </p>
+  </div>
+
+  <div class="cards">
+    <div class="card stat-card">
+      <div class="stat-label">TOOLS CENTER</div>
+      <div class="stat-value">12+</div>
+      <div class="stat-note">أدوات تحليل وحماية</div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-label">SYSTEM STATUS</div>
+      <div class="stat-value">READY</div>
+      <div class="stat-note">الواجهة جاهزة للعمل</div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-label">SECURITY MODE</div>
+      <div class="stat-value">DEFENSE</div>
+      <div class="stat-note">اختبارات دفاعية آمنة</div>
+    </div>
+
+    <div class="card stat-card">
+      <div class="stat-label">VERSION</div>
+      <div class="stat-value">2.0</div>
+      <div class="stat-note">BLACK MATRIX CORE</div>
+    </div>
+  </div>
+
+  <h3 class="section-title">أقسام <span>المركز</span></h3>
+
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-icon">🌐</div>
+      <h3>Network Analysis</h3>
+      <p>أدوات تحليل الشبكات وحسابات عناوين IP.</p>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🖥️</div>
+      <h3>Server Monitor</h3>
+      <p>اختبار استجابة روابط السيرفرات ومتابعة نتائج الفحص.</p>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🔐</div>
+      <h3>Cryptography</h3>
+      <p>أدوات التشفير والتحويل والبصمات الرقمية.</p>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🛡️</div>
+      <h3>Web Security</h3>
+      <p>مراجعة إعدادات أمان المواقع وفهم ترويسات الحماية.</p>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📁</div>
+      <h3>File Forensics</h3>
+      <p>تحليل معلومات الملفات وإنشاء البصمات الرقمية.</p>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📚</div>
+      <h3>Cyber Academy</h3>
+      <p>تعلم أساسيات الأمن السيبراني والاختبارات العملية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- باقي الشاشات والوظائف هتضاف في الأجزاء التالية --><section class="page" id="network">
+  <div class="page-heading">
+    <h1>NETWORK <span>ANALYSIS</span></h1>
+    <p>أدوات تحليل الشبكات وحساب عناوين IP.</p>
+  </div>
+
+  <div class="panel">
+    <h3>IP SUBNET CALCULATOR</h3>
+    <div class="field">
+      <label>IP ADDRESS / CIDR</label>
+      <input id="ipInput" placeholder="192.168.1.10/24">
+    </div>
+    <button class="action-btn" onclick="calculateIP()">تحليل العنوان</button>
+    <div class="result" id="ipResult">نتيجة التحليل هتظهر هنا...</div>
+  </div>
+
+  <div class="panel">
+    <h3>DNS LOOKUP</h3>
+    <div class="field">
+      <label>DOMAIN NAME</label>
+      <input id="dnsInput" placeholder="example.com">
+    </div>
+    <button class="action-btn" onclick="dnsLookup()">فحص DNS</button>
+    <div class="result" id="dnsResult">في انتظار البحث...</div>
+  </div>
+</section>
+
+<section class="page" id="servers">
+  <div class="page-heading">
+    <h1>SERVER <span>ROOM</span></h1>
+    <p>اختبر استجابة روابط السيرفرات باستخدام طلبات HTTP من المتصفح.</p>
+  </div>
+
+  <div class="panel">
+    <h3>SERVER RESPONSE TEST</h3>
+    <div class="field">
+      <label>SERVER URL</label>
+      <input id="serverInput" placeholder="https://example.com">
+    </div>
+    <button class="action-btn" onclick="checkServer()">بدء الفحص</button>
+    <div class="result" id="serverResult">جاهز لاختبار الرابط...</div>
+    <p style="color:var(--muted);font-size:11px;margin-top:12px;line-height:1.8">
+      ملاحظة: بعض المواقع تمنع طلبات المتصفح عبر CORS. فشل الطلب لا يعني بالضرورة أن السيرفر متوقف.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h3>SERVER HISTORY</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الرابط</th>
+            <th>النتيجة</th>
+            <th>الوقت</th>
+          </tr>
+        </thead>
+        <tbody id="serverHistory">
+          <tr><td colspan="3">لا توجد عمليات فحص بعد.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="websecurity">
+  <div class="page-heading">
+    <h1>WEB <span>SECURITY</span></h1>
+    <p>أدوات مراجعة إعدادات حماية المواقع.</p>
+  </div>
+
+  <div class="panel">
+    <h3>SECURITY HEADERS CHECK</h3>
+    <div class="field">
+      <label>WEBSITE URL</label>
+      <input id="headerUrl" placeholder="https://example.com">
+    </div>
+    <button class="action-btn" onclick="checkHeaders()">فحص الترويسات</button>
+    <div class="result" id="headerResult">نتيجة الفحص هتظهر هنا...</div>
+  </div>
+
+  <div class="panel">
+    <h3>URL ANALYZER</h3>
+    <div class="field">
+      <label>ENTER URL</label>
+      <input id="urlInput" placeholder="https://example.com/path">
+    </div>
+    <button class="action-btn" onclick="analyzeURL()">تحليل الرابط</button>
+    <div class="result" id="urlResult">أدخل رابط لتحليله...</div>
+  </div>
+</section>
+
+<section class="page" id="cryptography">
+  <div class="page-heading">
+    <h1>CRYPTOGRAPHY <span>LAB</span></h1>
+    <p>أدوات تحويل النصوص والتشفير والبصمات الرقمية.</p>
+  </div>
+
+  <div class="panel">
+    <h3>BASE64 ENCODER / DECODER</h3>
+    <div class="field">
+      <label>TEXT</label>
+      <textarea id="baseInput" placeholder="اكتب النص هنا..."></textarea>
+    </div>
+    <button class="action-btn" onclick="base64Encode()">ENCODE</button>
+    <button class="secondary-btn" onclick="base64Decode()">DECODE</button>
+    <div class="result" id="baseResult">النتيجة...</div>
+  </div>
+
+  <div class="panel">
+    <h3>SHA-256 HASH</h3>
+    <div class="field">
+      <label>TEXT TO HASH</label>
+      <textarea id="hashInput" placeholder="اكتب النص هنا..."></textarea>
+    </div>
+    <button class="action-btn" onclick="makeHash()">GENERATE HASH</button>
+    <div class="result" id="hashResult">SHA-256...</div>
+  </div>
+
+  <div class="panel">
+    <h3>CAESAR CIPHER</h3>
+    <div class="field">
+      <label>TEXT</label>
+      <input id="caesarInput" placeholder="HELLO WORLD">
+    </div>
+    <div class="field">
+      <label>SHIFT NUMBER</label>
+      <input id="caesarShift" type="number" value="3">
+    </div>
+    <button class="action-btn" onclick="caesarCipher()">تحويل النص</button>
+    <div class="result" id="caesarResult">النتيجة...</div>
+  </div>
+
+  <div class="panel">
+    <h3>PASSWORD GENERATOR</h3>
+    <div class="field">
+      <label>PASSWORD LENGTH</label>
+      <input id="passLength" type="number" min="8" max="128" value="20">
+    </div>
+    <button class="action-btn" onclick="generatePassword()">GENERATE PASSWORD</button>
+    <div class="result" id="passwordResult">كلمة المرور هتظهر هنا...</div>
+  </div>
+</section>
+
+<section class="page" id="qr">
+  <div class="page-heading">
+    <h1>QR <span>GENERATOR</span></h1>
+    <p>حوّل أي رابط أو نص إلى QR Code.</p>
+  </div>
+
+  <div class="panel">
+    <h3>CREATE QR CODE</h3>
+    <div class="field">
+      <label>TEXT OR URL</label>
+      <textarea id="qrInput" placeholder="https://example.com"></textarea>
+    </div>
+    <button class="action-btn" onclick="generateQR()">GENERATE QR</button>
+    <div class="result" id="qrResult">صورة QR هتظهر هنا...</div>
+  </div>
+</section>
+
+<section class="page" id="threats">
+  <div class="page-heading">
+    <h1>THREATS <span>& VULNERABILITIES</span></h1>
+    <p>مصادر عامة لمتابعة الثغرات والتنبيهات الأمنية.</p>
+  </div>
+
+  <div class="panel">
+    <h3>CVE DATABASE SEARCH</h3>
+    <div class="field">
+      <label>SEARCH KEYWORD</label>
+      <input id="cveInput" placeholder="Apache, WordPress, Windows...">
+    </div>
+    <button class="action-btn" onclick="searchCVE()">SEARCH CVE</button>
+    <div class="result" id="cveResult">نتائج الثغرات هتظهر هنا...</div>
+  </div>
+
+  <div class="panel">
+    <h3>CISA KNOWN EXPLOITED VULNERABILITIES</h3>
+    <button class="action-btn" onclick="loadCISA()">تحميل التنبيهات</button>
+    <div class="result" id="cisaResult">اضغط لتحميل البيانات العامة...</div>
+  </div>
+</section>
+
+<section class="page" id="forensics">
+  <div class="page-heading">
+    <h1>FILE <span>FORENSICS</span></h1>
+    <p>قراءة بيانات الملف وحساب بصمته الرقمية محليًا.</p>
+  </div>
+
+  <div class="panel">
+    <h3>FILE HASH ANALYZER</h3>
+    <div class="field">
+      <label>CHOOSE FILE</label>
+      <input id="fileInput" type="file">
+    </div>
+    <button class="action-btn" onclick="inspectFile()">ANALYZE FILE</button>
+    <div class="result" id="fileResult">اختار ملف لبدء التحليل...</div>
+  </div>
+</section>
+
+<section class="page" id="lab">
+  <div class="page-heading">
+    <h1>CYBER <span>LAB</span></h1>
+    <p>اختبارات تعليمية دفاعية لفهم أساسيات الأمن السيبراني.</p>
+  </div>
+
+  <div class="panel">
+    <h3>PASSWORD STRENGTH TEST</h3>
+    <div class="field">
+      <label>ENTER PASSWORD</label>
+      <input id="strengthInput" type="password" placeholder="اكتب كلمة المرور">
+    </div>
+    <button class="action-btn" onclick="testPassword()">اختبار القوة</button>
+    <div class="result" id="strengthResult">نتيجة التقييم...</div>
+  </div>
+
+  <div class="panel">
+    <h3>SECURITY CHECKLIST</h3>
+    <div id="securityChecklist" style="line-height:2.5;color:var(--muted)">
+      <label><input type="checkbox"> تفعيل المصادقة الثنائية</label><br>
+      <label><input type="checkbox"> تحديث النظام والبرامج</label><br>
+      <label><input type="checkbox"> استخدام كلمات مرور مختلفة</label><br>
+      <label><input type="checkbox"> مراجعة صلاحيات التطبيقات</label><br>
+      <label><input type="checkbox"> تفعيل النسخ الاحتياطي</label>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="academy">
+  <div class="page-heading">
+    <h1>CYBER <span>ACADEMY</span></h1>
+    <p>اختبر معلوماتك في أساسيات الأمن السيبراني.</p>
+  </div>
+
+  <div class="panel">
+    <h3>SECURITY QUIZ</h3>
+    <p id="quizQuestion" style="line-height:2;margin-bottom:15px">
+      ما وظيفة جدار الحماية Firewall؟
+    </p>
+    <div id="quizOptions"></div>
+    <div class="result" id="quizResult">اختر إجابة للبدء...</div>
+    <button class="action-btn" style="margin-top:15px" onclick="nextQuestion()">السؤال التالي</button>
+  </div>
+</section>
+
+<section class="page" id="terminal">
+  <div class="page-heading">
+    <h1>BLACK <span>TERMINAL</span></h1>
+    <p>طرفية تعليمية محلية بأوامر محدودة وآمنة.</p>
+  </div>
+
+  <div class="panel" style="background:#020604">
+    <div id="terminalOutput" style="color:var(--green);font-family:monospace;line-height:2;min-height:220px;white-space:pre-wrap">
+BLACK MATRIX TERMINAL
+Local educational terminal.
+Type help to see available commands.
+    </div>
+    <div class="field">
+      <input id="terminalInput" placeholder="اكتب help ثم Enter">
+    </div>
+    <button class="action-btn" onclick="runTerminal()">EXECUTE</button>
+  </div>
+</section>
+
+<section class="page" id="developer">
+  <div class="page-heading">
+    <h1>DEVELOPER <span>PROFILE</span></h1>
+    <p>معلومات التواصل مع مطور BLACK MATRIX.</p>
+  </div>
+
+  <div class="hero">
+    <span class="badge">SYSTEM DEVELOPER</span>
+    <h2>BLACK <span>MATRIX</span></h2>
+    <p>للتواصل والاستفسارات، استخدم وسائل الاتصال التالية.</p>
+  </div>
+
+  <div class="tool-grid">
+    <div class="tool-card">
+      <div class="tool-icon">📞</div>
+      <h3>PHONE ONE</h3>
+      <p>01225933468</p>
+      <br>
+      <a href="tel:01225933468" class="action-btn" style="display:inline-block;text-decoration:none">اتصال</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📞</div>
+      <h3>PHONE TWO</h3>
+      <p>01145951274</p>
+      <br>
+      <a href="tel:01145951274" class="action-btn" style="display:inline-block;text-decoration:none">اتصال</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">✈️</div>
+      <h3>TELEGRAM</h3>
+      <p>@blaakZxx</p>
+      <br>
+      <a href="https://t.me/blaakZxx" target="_blank" class="action-btn" style="display:inline-block;text-decoration:none">فتح تيليجرام</a>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">📷</div>
+      <h3>INSTAGRAM</h3>
+      <p>Developer Instagram</p>
+      <br>
+      <a href="https://www.instagram.com/niv_o7?dmpr=MXcybnBxY2owdDYwcg==" target="_blank" class="action-btn" style="display:inline-block;text-decoration:none">فتح إنستجرام</a>
+    </div>
+  </div>
+</section>
+
+<div class="footer">
+  BLACK MATRIX CYBER SECURITY CENTER — EDUCATIONAL & DEFENSIVE TOOLS
+</div>
+
+</main>
+</div>
+</div>
+
+<script>
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("open");
+}
+
+function showPage(id,btn){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+
+  const page=document.getElementById(id);
+  if(page) page.classList.add("active");
+  if(btn) btn.classList.add("active");
+
+  document.getElementById("sidebar").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+<script>
+// =====================================
+// BLACK MATRIX CORE ENGINE
+// =====================================
+
+function setResult(id,text){
+  const el=document.getElementById(id);
+  if(el) el.textContent=text;
+}
+
+function validURL(value){
+  try{
+    const u=new URL(value);
+    return u.protocol==="http:" || u.protocol==="https:";
+  }catch(e){
+    return false;
+  }
+}
+
+// =====================================
+// IP SUBNET CALCULATOR
+// =====================================
+
+function calculateIP(){
+  const value=document.getElementById("ipInput").value.trim();
+  const parts=value.split("/");
+  const ip=parts[0];
+  const prefix=Number(parts[1]);
+
+  const octets=ip.split(".").map(Number);
+
+  if(
+    octets.length!==4 ||
+    octets.some(n=>!Number.isInteger(n)||n<0||n>255) ||
+    !Number.isInteger(prefix) ||
+    prefix<0 || prefix>32
+  ){
+    setResult("ipResult","عنوان IP أو CIDR غير صحيح.");
+    return;
+  }
+
+  const ipNum=(
+    ((octets[0]<<24)>>>0) +
+    (octets[1]<<16) +
+    (octets[2]<<8) +
+    octets[3]
+  )>>>0;
+
+  const mask=prefix===0?0:(0xffffffff<<(32-prefix))>>>0;
+  const network=(ipNum&mask)>>>0;
+  const broadcast=(network|(~mask>>>0))>>>0;
+
+  function toIP(n){
+    return [
+      n>>>24,
+      (n>>>16)&255,
+      (n>>>8)&255,
+      n&255
+    ].join(".");
+  }
+
+  const hosts=prefix===32?1:
+    prefix===31?2:
+    Math.pow(2,32-prefix)-2;
+
+  setResult("ipResult",
+    "IP: "+ip+
+    "\nCIDR: /"+prefix+
+    "\nSubnet Mask: "+toIP(mask)+
+    "\nNetwork: "+toIP(network)+
+    "\nBroadcast: "+toIP(broadcast)+
+    "\nعدد العناوين المتاحة تقريباً: "+hosts
+  );
+}
+
+// =====================================
+// DNS LOOKUP
+// =====================================
+
+async function dnsLookup(){
+  const domain=document.getElementById("dnsInput").value.trim();
+
+  if(!domain){
+    setResult("dnsResult","اكتب اسم النطاق أولاً.");
+    return;
+  }
+
+  if(domain.includes("/") || domain.includes(" ")){
+    setResult("dnsResult","اكتب اسم النطاق فقط بدون مسار.");
+    return;
+  }
+
+  setResult("dnsResult","جاري الاستعلام عن DNS...");
+
+  try{
+    const url="https://dns.google/resolve?name="+
+      encodeURIComponent(domain)+"&type=A";
+
+    const response=await fetch(url);
+    if(!response.ok) throw new Error("HTTP "+response.status);
+
+    const data=await response.json();
+
+    if(!data.Answer){
+      setResult("dnsResult","لم يتم العثور على سجلات A.");
+      return;
+    }
+
+    const records=data.Answer
+      .map(x=>"IP: "+x.data+" | TTL: "+x.TTL)
+      .join("\n");
+
+    setResult("dnsResult","DNS RECORDS\n"+records);
+
+  }catch(error){
+    setResult("dnsResult","تعذر إجراء الاستعلام: "+error.message);
+  }
+}
+
+// =====================================
+// SERVER CHECKER
+// =====================================
+
+function saveServerHistory(url,status,time){
+  let history=[];
+
+  try{
+    history=JSON.parse(localStorage.getItem("bm_servers")||"[]");
+  }catch(e){}
+
+  history.unshift({url,status,time});
+  history=history.slice(0,15);
+
+  localStorage.setItem("bm_servers",JSON.stringify(history));
+  renderServerHistory();
+}
+
+function renderServerHistory(){
+  let history=[];
+
+  try{
+    history=JSON.parse(localStorage.getItem("bm_servers")||"[]");
+  }catch(e){}
+
+  const tbody=document.getElementById("serverHistory");
+
+  if(!tbody)return;
+
+  if(!history.length){
+    tbody.innerHTML="<tr><td colspan='3'>لا توجد عمليات فحص بعد.</td></tr>";
+    return;
+  }
+
+  tbody.replaceChildren();
+
+  history.forEach(item=>{
+    const tr=document.createElement("tr");
+
+    [item.url,item.status,item.time].forEach(value=>{
+      const td=document.createElement("td");
+      td.textContent=value;
+      tr.appendChild(td);
+    });
+
+    tbody.appendChild(tr);
+  });
+}
+
+async function checkServer(){
+  const input=document.getElementById("serverInput");
+  const url=input.value.trim();
+
+  if(!validURL(url)){
+    setResult("serverResult","اكتب رابط HTTP أو HTTPS صحيح.");
+    return;
+  }
+
+  setResult("serverResult","جاري اختبار استجابة الرابط...");
+
+  const start=performance.now();
+  const controller=new AbortController();
+  const timer=setTimeout(()=>controller.abort(),9000);
+
+  try{
+    const response=await fetch(url,{
+      method:"GET",
+      mode:"cors",
+      cache:"no-store",
+      signal:controller.signal
+    });
+
+    const elapsed=Math.round(performance.now()-start);
+
+    const result=
+      "HTTP STATUS: "+response.status+
+      "\nHTTP STATUS TEXT: "+response.statusText+
+      "\nRESPONSE TIME: "+elapsed+" ms"+
+      "\nRESULT: تم استلام استجابة HTTP.";
+
+    setResult("serverResult",result);
+
+    saveServerHistory(url,"HTTP "+response.status,elapsed+" ms");
+
+  }catch(error){
+    const elapsed=Math.round(performance.now()-start);
+
+    let message=error.name==="AbortError"
+      ?"انتهت مهلة الطلب بعد 9 ثوانٍ."
+      :"تعذر قراءة الاستجابة بسبب CORS أو الشبكة أو رفض الاتصال.";
+
+    setResult("serverResult",
+      message+
+      "\nالوقت: "+elapsed+" ms"+
+      "\nملاحظة: النتيجة لا تثبت أن السيرفر متوقف."
+    );
+
+    saveServerHistory(url,"UNVERIFIED",elapsed+" ms");
+
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+renderServerHistory();
+
+// =====================================
+// URL ANALYZER
+// =====================================
+
+function analyzeURL(){
+  const value=document.getElementById("urlInput").value.trim();
+
+  try{
+    const u=new URL(value);
+
+    if(!["http:","https:"].includes(u.protocol)){
+      throw new Error("Unsupported protocol");
+    }
+
+    setResult("urlResult",
+      "HOST: "+u.hostname+
+      "\nPROTOCOL: "+u.protocol+
+      "\nPORT: "+(u.port||"Default")+
+      "\nPATH: "+u.pathname+
+      "\nQUERY: "+(u.search||"None")+
+      "\nHTTPS: "+(u.protocol==="https:"?"Yes":"No")+
+      "\nUSERNAME IN URL: "+(u.username?"Present":"None")+
+      "\nPASSWORD IN URL: "+(u.password?"Present":"None")
+    );
+
+  }catch(e){
+    setResult("urlResult","الرابط غير صحيح.");
+  }
+}
+
+// =====================================
+// SECURITY HEADERS
+// =====================================
+
+async function checkHeaders(){
+  const url=document.getElementById("headerUrl").value.trim();
+
+  if(!validURL(url)){
+    setResult("headerResult","اكتب رابط صحيح.");
+    return;
+  }
+
+  setResult("headerResult","جاري محاولة قراءة الترويسات...");
+
+  try{
+    const response=await fetch(url,{
+      method:"GET",
+      mode:"cors",
+      cache:"no-store"
+    });
+
+    const names=[
+      "content-security-policy",
+      "strict-transport-security",
+      "x-content-type-options",
+      "x-frame-options",
+      "referrer-policy",
+      "permissions-policy"
+    ];
+
+    let output="HTTP STATUS: "+response.status+"\n\n";
+
+    names.forEach(name=>{
+      const value=response.headers.get(name);
+      output+=name+": "+(value||"غير ظاهر للمتصفح")+"\n";
+    });
+
+    output+="\nقد تمنع CORS قراءة بعض الترويسات.";
+
+    setResult("headerResult",output);
+
+  }catch(error){
+    setResult("headerResult",
+      "تعذرت قراءة الترويسات.\nقد يكون السبب CORS أو الشبكة أو إعدادات الموقع."
+    );
+  }
+}
+
+// =====================================
+// QR CODE GENERATOR
+// =====================================
+
+function generateQR(){
+  const value=document.getElementById("qrInput").value.trim();
+
+  if(!value){
+    setResult("qrResult","اكتب الرابط أو النص أولاً.");
+    return;
+  }
+
+  const result=document.getElementById("qrResult");
+  result.replaceChildren();
+
+  const img=document.createElement("img");
+  img.alt="Generated QR Code";
+  img.width=240;
+  img.height=240;
+  img.style.display="block";
+  img.style.margin="15px auto";
+  img.style.background="#fff";
+  img.style.padding="10px";
+
+  img.src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&data="+
+    encodeURIComponent(value);
+
+  const note=document.createElement("p");
+  note.textContent="يتم إنشاء QR عبر خدمة خارجية؛ النص أو الرابط يُرسل إليها.";
+
+  result.appendChild(img);
+  result.appendChild(note);
+
+  const link=document.createElement("a");
+  link.href=img.src;
+  link.target="_blank";
+  link.textContent="فتح صورة QR";
+  link.style.color="#00ff88";
+
+  result.appendChild(link);
+}
+
+// =====================================
+// BASE64
+// =====================================
+
+function base64Encode(){
+  const value=document.getElementById("baseInput").value;
+
+  try{
+    const bytes=new TextEncoder().encode(value);
+    let binary="";
+
+    bytes.forEach(b=>binary+=String.fromCharCode(b));
+
+    setResult("baseResult",btoa(binary));
+
+  }catch(e){
+    setResult("baseResult","حدث خطأ أثناء التحويل.");
+  }
+}
+
+function base64Decode(){
+  const value=document.getElementById("baseInput").value.trim();
+
+  try{
+    const binary=atob(value);
+    const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+
+    setResult("baseResult",new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+
+  }catch(e){
+    setResult("baseResult","Base64 غير صحيح أو لا يحتوي على نص UTF-8 صالح.");
+  }
+}
+
+// =====================================
+// SHA-256
+// =====================================
+
+async function makeHash(){
+  const value=document.getElementById("hashInput").value;
+
+  try{
+    const data=new TextEncoder().encode(value);
+    const hash=await crypto.subtle.digest("SHA-256",data);
+
+    const output=Array.from(new Uint8Array(hash))
+      .map(b=>b.toString(16).padStart(2,"0"))
+      .join("");
+
+    setResult("hashResult",output);
+
+  }catch(e){
+    setResult("hashResult","تعذر إنشاء البصمة. استخدم HTTPS أو بيئة آمنة.");
+  }
+}
+
+// =====================================
+// CAESAR CIPHER
+// =====================================
+
+function caesarCipher(){
+  const text=document.getElementById("caesarInput").value;
+  const shift=Number(document.getElementById("caesarShift").value);
+
+  if(!Number.isInteger(shift)){
+    setResult("caesarResult","أدخل رقم إزاحة صحيح.");
+    return;
+  }
+
+  const result=text.replace(/[a-z]/gi,char=>{
+    const base=char===char.toUpperCase()?65:97;
+    return String.fromCharCode(
+      ((char.charCodeAt(0)-base+shift%26+26)%26)+base
+    );
+  });
+
+  setResult("caesarResult",result);
+}
+
+// =====================================
+// PASSWORD GENERATOR
+// =====================================
+
+function generatePassword(){
+  const length=Number(document.getElementById("passLength").value);
+
+  if(!Number.isInteger(length)||length<8||length>128){
+    setResult("passwordResult","الطول يجب أن يكون من 8 إلى 128.");
+    return;
+  }
+
+  const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
+  const random=new Uint32Array(length);
+  crypto.getRandomValues(random);
+
+  let password="";
+
+  random.forEach(n=>{
+    password+=chars[n%chars.length];
+  });
+
+  setResult("passwordResult",password);
+}
+
+// =====================================
+// PASSWORD STRENGTH
+// =====================================
+
+function testPassword(){
+  const value=document.getElementById("strengthInput").value;
+
+  let score=0;
+
+  if(value.length>=8)score++;
+  if(value.length>=12)score++;
+  if(/[A-Z]/.test(value))score++;
+  if(/[a-z]/.test(value))score++;
+  if(/[0-9]/.test(value))score++;
+  if(/[^A-Za-z0-9]/.test(value))score++;
+
+  const levels=[
+    "ضعيفة جداً",
+    "ضعيفة",
+    "متوسطة",
+    "جيدة",
+    "قوية",
+    "قوية جداً",
+    "ممتازة"
+  ];
+
+  setResult("strengthResult",
+    "التقييم: "+levels[score]+
+    "\nالنقاط: "+score+"/6"+
+    "\nطول كلمة المرور: "+value.length
+  );
+}
+</script>
+<script>
+// =====================================
+// CVE DATABASE SEARCH
+// =====================================
+
+async function searchCVE(){
+  const keyword=document.getElementById("cveInput").value.trim();
+
+  if(!keyword){
+    setResult("cveResult","اكتب اسم البرنامج أو التقنية أولاً.");
+    return;
+  }
+
+  setResult("cveResult","جاري البحث في قاعدة بيانات NVD...");
+
+  try{
+    const url="https://services.nvd.nist.gov/rest/json/cves/2.0?keywordSearch="+
+      encodeURIComponent(keyword)+"&resultsPerPage=10";
+
+    const response=await fetch(url);
+
+    if(!response.ok){
+      throw new Error("HTTP "+response.status);
+    }
+
+    const data=await response.json();
+    const vulnerabilities=data.vulnerabilities||[];
+
+    if(!vulnerabilities.length){
+      setResult("cveResult","لم يتم العثور على نتائج.");
+      return;
+    }
+
+    const output=vulnerabilities.map(item=>{
+      const cve=item.cve;
+      const id=cve.id;
+      const description=
+        cve.descriptions?.find(x=>x.lang==="en")?.value||
+        "No description";
+
+      const metrics=cve.metrics||{};
+      let score="غير متاح";
+
+      const metric=metrics.cvssMetricV31?.[0]||
+        metrics.cvssMetricV30?.[0]||
+        metrics.cvssMetricV2?.[0];
+
+      if(metric){
+        score=metric.cvssData.baseScore;
+      }
+
+      return id+
+        "\nCVSS: "+score+
+        "\n"+description.substring(0,350)+
+        "\n----------------------";
+    }).join("\n");
+
+    setResult("cveResult",
+      "RESULTS: "+vulnerabilities.length+"\n\n"+output
+    );
+
+  }catch(error){
+    setResult("cveResult",
+      "تعذر تحميل بيانات NVD.\n"+error.message
+    );
+  }
+}
+
+// =====================================
+// CISA KEV DATABASE
+// =====================================
+
+async function loadCISA(){
+  setResult("cisaResult","جاري تحميل قاعدة بيانات CISA...");
+
+  try{
+    const response=await fetch(
+      "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+    );
+
+    if(!response.ok){
+      throw new Error("HTTP "+response.status);
+    }
+
+    const data=await response.json();
+    const items=(data.vulnerabilities||[]).slice(0,12);
+
+    if(!items.length){
+      setResult("cisaResult","لا توجد بيانات متاحة.");
+      return;
+    }
+
+    const output=items.map(item=>
+      item.cveID+
+      "\nVendor: "+item.vendorProject+
+      "\nProduct: "+item.product+
+      "\nDate Added: "+item.dateAdded+
+      "\nDescription: "+item.shortDescription+
+      "\n----------------------"
+    ).join("\n");
+
+    setResult("cisaResult",
+      "CISA KNOWN EXPLOITED VULNERABILITIES\n\n"+output
+    );
+
+  }catch(error){
+    setResult("cisaResult",
+      "تعذر تحميل بيانات CISA.\n"+error.message
+    );
+  }
+}
+
+// =====================================
+// FILE FORENSICS
+// =====================================
+
+async function inspectFile(){
+  const input=document.getElementById("fileInput");
+  const file=input.files[0];
+
+  if(!file){
+    setResult("fileResult","اختار ملف أولاً.");
+    return;
+  }
+
+  setResult("fileResult","جاري تحليل الملف...");
+
+  try{
+    const buffer=await file.arrayBuffer();
+    const hash=await crypto.subtle.digest("SHA-256",buffer);
+
+    const hashHex=Array.from(new Uint8Array(hash))
+      .map(b=>b.toString(16).padStart(2,"0"))
+      .join("");
+
+    const size=file.size;
+    const readableSize=size<1024?
+      size+" Bytes":
+      size<1048576?
+      (size/1024).toFixed(2)+" KB":
+      (size/1048576).toFixed(2)+" MB";
+
+    setResult("fileResult",
+      "FILE NAME: "+file.name+
+      "\nFILE TYPE: "+(file.type||"Unknown")+
+      "\nFILE SIZE: "+readableSize+
+      "\nLAST MODIFIED: "+new Date(file.lastModified).toLocaleString()+
+      "\nSHA-256:\n"+hashHex+
+      "\n\nملاحظة: البصمة الرقمية لا تثبت أن الملف آمن."
+    );
+
+  }catch(error){
+    setResult("fileResult","تعذر تحليل الملف: "+error.message);
+  }
+}
+
+// =====================================
+// CYBER ACADEMY QUIZ
+// =====================================
+
+const quizData=[
+  {
+    question:"ما وظيفة جدار الحماية Firewall؟",
+    options:[
+      "حذف جميع الملفات",
+      "التحكم في حركة الشبكة",
+      "زيادة سرعة الإنترنت",
+      "تشفير الصور فقط"
+    ],
+    answer:1
+  },
+  {
+    question:"ما معنى HTTPS؟",
+    options:[
+      "اتصال ويب مشفر",
+      "برنامج مضاد فيروسات",
+      "نوع من قواعد البيانات",
+      "لغة برمجة"
+    ],
+    answer:0
+  },
+  {
+    question:"ما وظيفة المصادقة الثنائية؟",
+    options:[
+      "تغيير عنوان IP",
+      "إضافة طبقة تحقق إضافية",
+      "حذف كلمة المرور",
+      "تسريع الهاتف"
+    ],
+    answer:1
+  },
+  {
+    question:"ما هو SHA-256؟",
+    options:[
+      "محرك بحث",
+      "بروتوكول شبكة",
+      "خوارزمية بصمة رقمية",
+      "نظام تشغيل"
+    ],
+    answer:2
+  },
+  {
+    question:"ما أفضل تصرف عند وصول رابط مشبوه؟",
+    options:[
+      "فتحه فوراً",
+      "إرساله للجميع",
+      "إدخال كلمة المرور",
+      "التحقق منه قبل فتحه"
+    ],
+    answer:3
+  }
+];
+
+let currentQuestion=0;
+let quizAnswered=false;
+let quizScore=0;
+
+function renderQuestion(){
+  const q=quizData[currentQuestion];
+
+  setResult("quizResult","اختر إجابة صحيحة.");
+  document.getElementById("quizQuestion").textContent=
+    "السؤال "+(currentQuestion+1)+" من "+quizData.length+
+    "\n"+q.question;
+
+  const options=document.getElementById("quizOptions");
+  options.replaceChildren();
+
+  quizAnswered=false;
+
+  q.options.forEach((option,index)=>{
+    const button=document.createElement("button");
+
+    button.className="secondary-btn";
+    button.textContent=option;
+    button.style.display="block";
+    button.style.width="100%";
+    button.style.marginBottom="10px";
+    button.style.textAlign="right";
+
+    button.onclick=()=>answerQuestion(index);
+
+    options.appendChild(button);
+  });
+}
+
+function answerQuestion(index){
+  if(quizAnswered)return;
+
+  quizAnswered=true;
+
+  const correct=quizData[currentQuestion].answer===index;
+
+  if(correct)quizScore++;
+
+  setResult("quizResult",
+    correct?
+    "إجابة صحيحة! ممتاز 👏":
+    "إجابة غير صحيحة. حاول تتعلم من السؤال."
+  );
+}
+
+function nextQuestion(){
+  if(currentQuestion<quizData.length-1){
+    currentQuestion++;
+    renderQuestion();
+  }else{
+    setResult("quizResult",
+      "انتهى الاختبار!\nنتيجتك: "+quizScore+" من "+quizData.length
+    );
+
+    currentQuestion=0;
+    quizScore=0;
+
+    document.getElementById("quizQuestion").textContent=
+      "اضغط السؤال التالي لبدء اختبار جديد.";
+
+    document.getElementById("quizOptions").replaceChildren();
+  }
+}
+
+renderQuestion();
+
+// =====================================
+// LOCAL EDUCATIONAL TERMINAL
+// =====================================
+
+function runTerminal(){
+  const input=document.getElementById("terminalInput");
+  const output=document.getElementById("terminalOutput");
+
+  const command=input.value.trim().toLowerCase();
+
+  if(!command)return;
+
+  let result="";
+
+  switch(command){
+
+    case "help":
+      result=
+        "AVAILABLE COMMANDS\n"+
+        "help       - عرض الأوامر\n"+
+        "about      - معلومات النظام\n"+
+        "date       - التاريخ والوقت\n"+
+        "clear      - مسح الشاشة\n"+
+        "status     - حالة الواجهة\n"+
+        "security   - نصائح الحماية\n";
+      break;
+
+    case "about":
+      result="BLACK MATRIX EDUCATIONAL TERMINAL\nVersion 2.0";
+      break;
+
+    case "date":
+      result=new Date().toString();
+      break;
+
+    case "status":
+      result="INTERFACE: ONLINE\nMODE: LOCAL\nSECURITY: DEFENSIVE";
+      break;
+
+    case "security":
+      result=
+        "SECURITY RECOMMENDATIONS\n"+
+        "1. Use strong passwords.\n"+
+        "2. Enable two-factor authentication.\n"+
+        "3. Update your software.\n"+
+        "4. Avoid suspicious links.\n"+
+        "5. Backup your data.";
+      break;
+
+    case "clear":
+      output.textContent="BLACK MATRIX TERMINAL\n";
+      input.value="";
+      return;
+
+    default:
+      result="Unknown command. Type help.";
+  }
+
+  output.textContent+="\n> "+command+"\n"+result+"\n";
+  input.value="";
+  output.scrollTop=output.scrollHeight;
+}
+
+document.getElementById("terminalInput")
+.addEventListener("keydown",function(event){
+  if(event.key==="Enter"){
+    runTerminal();
+  }
+});
+
+// =====================================
+// STARTUP
+// =====================================
+
+console.log("BLACK MATRIX CORE INITIALIZED");
+
+</script>
+
+</body>
+</html>
