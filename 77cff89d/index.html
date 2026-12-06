@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>BLACK CHAT</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">B</span><div><b>BLACK CHAT</b><small>AHMED Emad</small></div></div>
+      <div id="myPresence" class="presence">غير متصل</div>
+    </header>
+
+    <section id="loginView" class="login-view">
+      <div class="login-card">
+        <div class="big-logo">B</div>
+        <h1>أهلاً بيك في BLACK CHAT</h1>
+        <p>سجّل برقم موبايلك عشان تبدأ المحادثة</p>
+        <label>الاسم</label>
+        <input id="displayName" placeholder="اسمك" maxlength="40">
+        <label>رقم الهاتف بكود الدولة</label>
+        <input id="phoneNumber" type="tel" placeholder="+201xxxxxxxxx" dir="ltr">
+        <div id="recaptcha-container"></div>
+        <button id="sendOtpBtn" class="primary">إرسال كود التحقق</button>
+        <div id="otpArea" class="hidden">
+          <label>كود التحقق</label>
+          <input id="otpCode" inputmode="numeric" placeholder="اكتب الكود المرسل">
+          <button id="verifyOtpBtn" class="primary">تأكيد الدخول</button>
+        </div>
+        <p id="loginStatus" class="status"></p>
+      </div>
+    </section>
+
+    <section id="appView" class="app-view hidden">
+      <aside id="sidebar" class="sidebar">
+        <div class="profile-row">
+          <div id="myAvatar" class="avatar">A</div>
+          <div class="profile-text"><b id="myName">مستخدم</b><small id="myPhone"></small></div>
+          <button id="logoutBtn" class="icon-btn" title="خروج">↪</button>
+        </div>
+        <div class="search-row"><input id="searchPhone" placeholder="ابحث برقم الهاتف"><button id="searchBtn">بحث</button></div>
+        <div id="searchResult" class="search-result"></div>
+        <div class="section-title">المحادثات</div>
+        <div id="chatList" class="chat-list"><p class="empty">لسه مفيش محادثات</p></div>
+      </aside>
+
+      <section id="chat-panel" class="chat-panel">
+        <div id="emptyChat" class="empty-chat"><div class="big-logo">B</div><h2>BLACK CHAT</h2><p>اختار محادثة أو ابحث عن شخص برقم هاتفه</p></div>
+        <div id="activeChat" class="active-chat hidden">
+          <header class="chat-head">
+            <button id="backBtn" class="icon-btn back-btn">‹</button>
+            <div id="peerAvatar" class="avatar">?</div>
+            <div class="peer-info"><b id="peerName">المحادثة</b><small id="peerStatus">...</small></div>
+            <button id="callBtn" class="icon-btn" title="مكالمة صوتية">☎</button>
+          </header>
+          <div id="messages" class="messages"></div>
+          <div class="composer">
+            <label class="attach-btn" title="إرسال صورة أو ملف">＋<input id="fileInput" type="file" hidden accept="image/*,video/*,audio/*,.pdf,.doc,.docx"></label>
+            <input id="messageInput" placeholder="اكتب رسالة..." maxlength="4000">
+            <button id="sendBtn" class="send-btn">➤</button>
+          </div>
+          <div id="chatStatus" class="chat-status"></div>
+        </div>
+      </section>
+    </section>
+    <footer>BLACK CHAT <span>•</span> AHMED Emad</footer>
+  </main>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
