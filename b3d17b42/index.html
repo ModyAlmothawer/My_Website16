@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<title>BLACK CHAT | AHMED Emad</title>
+<style>
+:root{--bg:#080808;--panel:#121212;--gold:#d9b45f;--gold2:#f3d993;--muted:#a39b89;--line:#30291d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#211a0c,#080808 55%);color:#f7f2e7;font:15px system-ui,Tahoma,Arial;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+header{height:64px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#0b0b0bf2;position:sticky;top:0;z-index:4}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#ffe6a2,#a87924);color:#100d07;font-size:27px;font-weight:1000}
+.brand b{letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:10px}.gold{color:var(--gold2)}
+main{max-width:1180px;margin:auto;padding:14px}.authbox{max-width:430px;margin:8vh auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 20px 60px #0009}
+.authbox h2{text-align:center}.authbox p,.muted{color:var(--muted);font-size:13px}.field{margin:13px 0}.field label{display:block;color:var(--gold2);font-size:13px;margin-bottom:6px}
+input{background:#090909;color:#fff;border:1px solid #403725;border-radius:11px;padding:12px;width:100%;outline:none}input:focus{border-color:var(--gold)}
+.btn{background:linear-gradient(110deg,#a77825,#efd18a);border:0;color:#130f07;font-weight:800;border-radius:11px;padding:12px 15px}.btn:disabled{opacity:.5}.btn.full{width:100%}.btn.secondary{background:#211a0d;color:var(--gold2);border:1px solid #59451e}
+.app{display:grid;grid-template-columns:340px minmax(0,1fr);gap:12px;min-height:calc(100vh - 105px)}.side,.chat{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;min-height:600px}
+.myrow{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid var(--line)}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#392c12;color:var(--gold2);font-weight:900;flex:none}
+.myinfo{flex:1;min-width:0}.myinfo b,.myinfo small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.myinfo small{color:var(--muted);font-size:11px}
+.icon{background:transparent;border:0;color:var(--gold2);font-size:20px;padding:8px}.search{display:flex;gap:7px;padding:12px}.search input{min-width:0}.search button{border:1px solid var(--gold);background:#211a0d;color:var(--gold2);border-radius:10px;padding:0 12px}
+.section{padding:10px 14px;color:var(--gold2);font-size:13px;border-top:1px solid var(--line)}.items{max-height:calc(100vh - 260px);overflow:auto}
+.item{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #29251e;cursor:pointer}.item:hover,.item.active{background:#241c0d}.item .info{flex:1;min-width:0}.item b,.item small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item small{font-size:11px;color:var(--muted);margin-top:4px}
+.stories{display:flex;gap:9px;overflow:auto;padding:10px 12px}.story{border:1px solid #8a692b;border-radius:13px;min-width:76px;padding:7px;text-align:center;background:#1b160c;cursor:pointer}.story .avatar{margin:auto}.story small{display:block;font-size:10px;color:var(--muted);margin-top:5px}
+.chat{display:flex;flex-direction:column;position:relative}.empty{margin:auto;text-align:center;color:var(--muted);padding:25px}.empty .logo{margin:auto;width:75px;height:75px;font-size:48px}
+.chathead{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);min-height:65px}.peer{flex:1}.peer b,.peer small{display:block}.peer small{font-size:11px;color:var(--muted);margin-top:3px}
+.messages{flex:1;overflow:auto;padding:15px;display:flex;flex-direction:column;gap:8px;overscroll-behavior:contain;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:20px 20px}
+.bubble{max-width:78%;align-self:flex-start;padding:10px 12px;background:#202020;border:1px solid #373127;border-radius:14px;overflow-wrap:anywhere}.bubble.mine{align-self:flex-end;background:#382b13;border-color:#6b5124}
+.bubble img,.bubble video{max-width:230px;max-height:230px;border-radius:9px;display:block}.bubble audio{max-width:230px}.time{display:block;font-size:10px;color:#b4a98f;margin-top:5px;text-align:left}
+.composer{display:flex;align-items:center;gap:8px;padding:11px;border-top:1px solid var(--line);background:#141414}.composer input{flex:1}.send{border:0;background:var(--gold);border-radius:11px;width:44px;height:43px;color:#160f04;font-size:20px}
+.attach{font-size:24px;color:var(--gold2);cursor:pointer;padding:5px}.status{padding:2px 13px 7px;color:var(--gold2);font-size:11px;min-height:18px}
+.storyview{position:fixed;inset:0;background:#000e;z-index:10;display:grid;place-items:center;padding:15px}.storycard{width:min(450px,100%);background:#171717;border:1px solid var(--gold);border-radius:16px;padding:12px}
+.storycard img,.storycard video{width:100%;max-height:70vh;object-fit:contain}.storycard p{color:var(--gold2)}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#29210f;border:1px solid var(--gold);border-radius:10px;padding:10px 15px;z-index:20;max-width:90%;text-align:center}
+@media(max-width:760px){main{padding:8px}.app{display:block;min-height:calc(100vh - 90px)}.side{min-height:calc(100vh - 105px)}.chat{display:none;min-height:calc(100vh - 105px)}.chat.mobile{display:flex}.side.mobilehide{display:none}.items{max-height:calc(100vh - 250px)}.bubble{max-width:88%}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">B</div><div><b>BLACK CHAT</b><small>AHMED Emad</small></div></div><span id="globalState" class="gold">● جاري التحميل</span></header>
+<main>
+<section id="authView" class="authbox">
+<div class="logo" style="width:70px;height:70px;font-size:46px;margin:auto">B</div><h2>أهلاً بيك في BLACK CHAT</h2><p>دردش مع أصحابك برقم الموبايل</p>
+<div class="field"><label>اسمك</label><input id="name" maxlength="40" placeholder="اكتب اسمك"></div>
+<div class="field"><label>رقم الهاتف بكود الدولة</label><input id="phone" dir="ltr" type="tel" autocomplete="tel" placeholder="+201xxxxxxxxx"></div>
+<div id="recaptcha-container"></div>
+<button id="sendCode" class="btn full">إرسال كود التحقق</button>
+<div id="otpBox" class="hidden"><div class="field"><label>كود التحقق</label><input id="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="الكود اللي وصلك SMS"></div><button id="verify" class="btn full">تأكيد ودخول</button></div>
+<p id="authMsg" class="muted" role="status">جاري تجهيز التطبيق...</p>
+</section>
+<section id="appView" class="app hidden">
+<aside id="side" class="side">
+<div class="myrow"><div id="myAvatar" class="avatar">A</div><div class="myinfo"><b id="myName">مستخدم</b><small id="myPhone"></small></div><button id="logout" class="icon" title="تسجيل خروج">↪</button></div>
+<div class="search"><input id="findPhone" dir="ltr" placeholder="رقم الشخص +20..."><button id="findBtn">بحث</button></div><div id="findResult" style="padding:0 12px"></div>
+<div class="section">القصص <button id="addStory" class="icon" style="float:left">＋</button></div><div id="stories" class="stories"><span class="muted">لا توجد قصص حالياً</span></div>
+<div class="section">المحادثات</div><div id="chatList" class="items"><p class="muted" style="text-align:center">ابحث عن شخص لبدء محادثة</p></div>
+</aside>
+<section id="chatPanel" class="chat"><div id="emptyChat" class="empty"><div class="logo">B</div><h2 class="gold">BLACK CHAT</h2><p>اختار محادثة من القائمة أو ابحث عن رقم</p></div>
+<div id="chatContent" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0">
+<div class="chathead"><button id="back" class="icon">‹</button><div id="peerAvatar" class="avatar">?</div><div class="peer"><b id="peerName">محادثة</b><small id="peerStatus">...</small></div><button id="call" class="icon" title="اتصال صوتي">☎</button><button id="hangup" class="icon hidden" title="إنهاء المكالمة">📴</button></div>
+<div id="messages" class="messages"></div><div class="composer"><label class="attach">＋<input id="file" type="file" hidden accept="image/*,video/*,audio/*,.pdf"></label><input id="message" maxlength="4000" placeholder="اكتب رسالة..."><button id="send" class="send">➤</button></div><div id="chatMsg" class="status"></div></div></section>
+</section></main>
+<div id="storyModal" class="storyview hidden"><div class="storycard"><button id="closeStory" class="icon" style="float:left">✕</button><div id="storyBody"></div><p id="storyCaption"></p></div></div>
+<div id="toast" class="toast hidden"></div><audio id="remoteAudio" autoplay playsinline></audio>
+<!-- Firebase compat SDK: load order is important -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script>
+"use strict";
+/* ضع بيانات Firebase Web App الصحيحة من Project settings > Your apps */
+const firebaseConfig = {
+  apiKey: "AIzaSyDq6E7t9yU8G1Q8r2qg9h6qgGq",
+  authDomain: "placke-chat.firebaseapp.com",
+  databaseURL: "https://placke-chat-default-rtdb.firebaseio.com",
+  projectId: "placke-chat",
+  storageBucket: "placke-chat.firebasestorage.app",
+  messagingSenderId: "1033845009547",
+  appId: "1:1033845009547:web:2c0b5ba8c1c5ca6e0d9f8a"
+};
+const $ = id => document.getElementById(id);
+const S = {user:null,profile:null,peer:null,room:null,confirm:null,recaptcha:null,recaptchaRendered:false,msgRef:null,msgCb:null,statusRef:null,statusCb:null,chatRef:null,chatCb:null,storiesRef:null,storiesCb:null,presenceRef:null,connectedRef:null,visibilityHandler:null,seen:new Set(),call:null,incomingRef:null,incomingCb:null,callWatchers:[]};
+const ICE_SERVERS = [{urls:"stun:stun.l.google.com:19302"}]; // للصوت عبر شبكات مختلفة يفضّل إضافة TURN موثوق
+const digits = v => String(v||"").replace(/\D/g,"");
+const roomFor = (a,b) => [a,b].sort().join("_");
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const time = t => new Date(Number(t)||Date.now()).toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"});
+function toast(m){$("toast").textContent=m;$("toast").classList.remove("hidden");clearTimeout(toast.timer);toast.timer=setTimeout(()=>$("toast").classList.add("hidden"),3500)}
+function showAuthError(e){
+ const code=e&&e.code||"", map={
+ "auth/invalid-phone-number":"رقم الهاتف غير صحيح. استخدم الصيغة الدولية مثل +201xxxxxxxxx",
+ "auth/missing-phone-number":"اكتب رقم الهاتف أولاً",
+ "auth/invalid-verification-code":"كود التحقق غير صحيح",
+ "auth/code-expired":"انتهت صلاحية الكود. اطلب كوداً جديداً",
+ "auth/too-many-requests":"محاولات كثيرة. انتظر قليلاً ثم حاول",
+ "auth/quota-exceeded":"حصة رسائل SMS في Firebase انتهت",
+ "auth/captcha-check-failed":"فشل reCAPTCHA. حدّث الصفحة وحاول مجدداً",
+ "auth/unauthorized-domain":"دومين الموقع غير مضاف في Firebase Authentication > Settings > Authorized domains",
+ "auth/operation-not-allowed":"تسجيل الدخول برقم الهاتف غير مفعّل في Firebase",
+ "auth/network-request-failed":"تعذر الاتصال بخدمات Firebase. تحقق من الإنترنت أو مانع الإعلانات",
+ "auth/app-not-authorized":"التطبيق أو الدومين غير مصرح له في Firebase"
+ };
+ return (map[code]||e?.message||"حدث خطأ غير معروف")+(code?" ("+code+")":"");
+}
+function firebaseReady(){
+ if(typeof firebase==="undefined") throw new Error("لم يتم تحميل Firebase SDK. تأكد من الإنترنت وعدم حجب gstatic.com");
+ if(!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+ if(!firebase.auth || !firebase.database || !firebase.storage) throw new Error("بعض مكتبات Firebase لم يتم تحميلها");
+}
+try{firebaseReady();window.auth=firebase.auth();window.db=firebase.database();window.storage=firebase.storage();$("authMsg").textContent="تم تحميل Firebase. اكتب اسمك ورقمك الدولي."}
+catch(e){$("authMsg").textContent=e.message;$("sendCode").disabled=true;console.error(e)}
+const auth=window.auth, db=window.db, storage=window.storage;
+
+async function resetRecaptcha(){
+ if(S.recaptcha){try{S.recaptcha.clear()}catch(e){}}
+ S.recaptcha=null;S.recaptchaRendered=false;$("recaptcha-container").replaceChildren();
+}
+async function ensureRecaptcha(){
+ if(S.recaptcha && S.recaptchaRendered) return;
+ if(!auth) throw new Error("Firebase Authentication غير جاهز");
+ if(!S.recaptcha){
+  S.recaptcha=new firebase.auth.RecaptchaVerifier("recaptcha-container",{size:"normal",callback:()=>{$("authMsg").textContent="تم التحقق من reCAPTCHA. اضغط إرسال الكود إذا لم يبدأ الإرسال."},"expired-callback":()=>{$("authMsg").textContent="انتهى التحقق. أعد المحاولة."}});
+ }
+ await S.recaptcha.render();
+ S.recaptchaRendered=true;
+}
+$("sendCode").onclick=async()=>{
+ const name=$("name").value.trim(),phone=$("phone").value.trim().replace(/[^\d+]/g,"");
+ if(!name){$("authMsg").textContent="اكتب اسمك";return}
+ if(!/^\+[1-9]\d{7,14}$/.test(phone)){$("authMsg").textContent="اكتب رقم دولي صحيح مثل +201xxxxxxxxx";return}
+ if(!auth){$("authMsg").textContent="Firebase غير جاهز. راجع تحميل المكتبات وبيانات المشروع.";return}
+ $("sendCode").disabled=true;$("authMsg").textContent="جاري تجهيز التحقق...";
+ try{
+  await ensureRecaptcha();
+  $("authMsg").textContent="حل اختبار reCAPTCHA ثم انتظر إرسال رسالة SMS...";
+  S.confirm=await auth.signInWithPhoneNumber(phone,S.recaptcha);
+  S.pendingName=name;$("otpBox").classList.remove("hidden");$("authMsg").textContent="تم إرسال الكود. افحص رسائل SMS.";
+ }catch(e){console.error(e);$("authMsg").textContent=showAuthError(e);await resetRecaptcha()}
+ finally{$("sendCode").disabled=false}
+};
+$("verify").onclick=async()=>{
+ const code=$("otp").value.trim();if(!S.confirm||!code){$("authMsg").textContent="اكتب كود التحقق";return}
+ $("verify").disabled=true;
+ try{
+  const result=await S.confirm.confirm(code),u=result.user;
+  const old=(await db.ref("users/"+u.uid).once("value")).val()||{};
+  const profile={uid:u.uid,phone:u.phoneNumber||old.phone||"",name:S.pendingName||old.name||u.phoneNumber||"مستخدم",createdAt:old.createdAt||Date.now()};
+  await db.ref("users/"+u.uid).update(profile);
+  await db.ref("usersPublic/"+u.uid).set({uid:u.uid,name:profile.name});
+  if(profile.phone) await db.ref("phoneIndex/"+digits(profile.phone)).set(u.uid);
+  $("authMsg").textContent="تم التحقق بنجاح";
+ }catch(e){$("authMsg").textContent=showAuthError(e);console.error(e)}
+ finally{$("verify").disabled=false}
+};
+auth?.onAuthStateChanged(async user=>{
+ if(!user){stopAppListeners();$("authView").classList.remove("hidden");$("appView").classList.add("hidden");$("globalState").textContent="● غير متصل";return}
+ try{
+  S.user=user;const snap=await db.ref("users/"+user.uid).once("value"),saved=snap.val()||{};
+  S.profile={uid:user.uid,name:saved.name||S.pendingName||user.phoneNumber||"مستخدم",phone:user.phoneNumber||saved.phone||""};
+  await db.ref("users/"+user.uid).update(S.profile);
+  await db.ref("usersPublic/"+user.uid).update({uid:user.uid,name:S.profile.name});
+  if(S.profile.phone) await db.ref("phoneIndex/"+digits(S.profile.phone)).set(user.uid);
+  $("authView").classList.add("hidden");$("appView").classList.remove("hidden");
+  $("myName").textContent=S.profile.name;$("myPhone").textContent=S.profile.phone;$("myAvatar").textContent=S.profile.name.charAt(0)||"A";
+  startAppListeners();
+ }catch(e){toast("تعذر تحميل الحساب: "+showAuthError(e));console.error(e)}
+});
+$("logout").onclick=async()=>{await endCall(true);await auth.signOut()};
+function startAppListeners(){stopAppListeners();setupPresence();loadChats();loadStories();listenIncomingCalls()}
+function stopAppListeners(){
+ cleanupChat();
+ if(S.chatRef&&S.chatCb)S.chatRef.off("value",S.chatCb);
+ if(S.storiesRef&&S.storiesCb)S.storiesRef.off("value",S.storiesCb);
+ if(S.connectedRef)S.connectedRef.off();
+ if(S.incomingRef&&S.incomingCb)S.incomingRef.off("child_added",S.incomingCb);
+ (S.callWatchers||[]).forEach(w=>w.ref.off("value",w.handler));S.callWatchers=[];
+ if(S.visibilityHandler)document.removeEventListener("visibilitychange",S.visibilityHandler);
+ if(S.presenceRef)S.presenceRef.off();
+ S.chatRef=S.chatCb=S.storiesRef=S.storiesCb=S.connectedRef=S.incomingRef=S.incomingCb=S.presenceRef=null;
+}
+function setupPresence(){
+ const ref=db.ref("status/"+S.user.uid);S.presenceRef=ref;S.connectedRef=db.ref(".info/connected");
+ S.connectedRef.on("value",async snap=>{
+  if(snap.val()!==true){$("globalState").textContent="● جاري الاتصال...";return}
+  try{
+   await ref.onDisconnect().set({state:"offline",lastChanged:firebase.database.ServerValue.TIMESTAMP});
+   await ref.set({state:document.visibilityState==="visible"?"online":"away",lastChanged:firebase.database.ServerValue.TIMESTAMP});
+   $("globalState").textContent=document.visibilityState==="visible"?"● متصل الآن":"● غير متصل";
+  }catch(e){$("globalState").textContent="● مشكلة في قاعدة البيانات";console.error("Presence:",e)}
+ });
+ S.visibilityHandler=()=>{const online=document.visibilityState==="visible";ref.set({state:online?"online":"away",lastChanged:firebase.database.ServerValue.TIMESTAMP}).catch(console.error);$("globalState").textContent=online?"● متصل الآن":"● غير متصل"};
+ document.addEventListener("visibilitychange",S.visibilityHandler);
+}
+$("findBtn").onclick=async()=>{
+ if(!S.user)return;const n=digits($("findPhone").value);if(n.length<8){$("findResult").textContent="اكتب رقم كامل بكود الدولة";return}
+ $("findBtn").disabled=true;$("findResult").textContent="جاري البحث...";
+ try{
+  const uid=(await db.ref("phoneIndex/"+n).once("value")).val();
+  if(!uid){$("findResult").textContent="مش لاقيين حساب بالرقم ده";return}
+  if(uid===S.user.uid){$("findResult").textContent="ده رقم حسابك";return}
+  const p=(await db.ref("usersPublic/"+uid).once("value")).val();if(!p){$("findResult").textContent="بيانات الحساب غير متاحة";return}
+  const b=document.createElement("button");b.className="btn secondary full";b.textContent="ابدأ محادثة مع "+(p.name||"مستخدم");b.onclick=()=>openChat({uid,name:p.name||"مستخدم"});$("findResult").replaceChildren(b);
+ }catch(e){$("findResult").textContent="فشل البحث: "+showAuthError(e)}finally{$("findBtn").disabled=false}
+};
+function loadChats(){
+ const ref=db.ref("userChats/"+S.user.uid);S.chatRef=ref;
+ S.chatCb=ref.on("value",async snap=>{
+  const rows=Object.entries(snap.val()||{}).sort((a,b)=>(b[1].updatedAt||0)-(a[1].updatedAt||0)),box=$("chatList");box.replaceChildren();
+  if(!rows.length){box.textContent="ابحث عن شخص لبدء محادثة";return}
+  for(const [uid,data] of rows){
+   let p={name:"مستخدم"};try{p=(await db.ref("usersPublic/"+uid).once("value")).val()||p}catch(e){}
+   const item=document.createElement("div");item.className="item"+(S.peer?.uid===uid?" active":"");
+   const av=document.createElement("div");av.className="avatar";av.textContent=(p.name||"?").charAt(0);
+   const info=document.createElement("div");info.className="info";const b=document.createElement("b");b.textContent=p.name||"مستخدم";const sm=document.createElement("small");sm.textContent=data.lastMessage||"ابدأ المحادثة";info.append(b,sm);item.append(av,info);item.onclick=()=>openChat({uid,name:p.name||"مستخدم"});box.append(item);
+  }
+ });
+}
+async function openChat(p){
+ if(!p?.uid||p.uid===S.user.uid)return;cleanupChat();S.peer=p;S.room=roomFor(S.user.uid,p.uid);S.seen.clear();
+ $("emptyChat").classList.add("hidden");$("chatContent").classList.remove("hidden");$("peerName").textContent=p.name;$("peerAvatar").textContent=(p.name||"?").charAt(0);$("messages").replaceChildren();$("chatMsg").textContent="";
+ if(matchMedia("(max-width:760px)").matches){$("side").classList.add("mobilehide");$("chatPanel").classList.add("mobile")}
+ S.statusRef=db.ref("status/"+p.uid);S.statusCb=S.statusRef.on("value",snap=>{const v=snap.val();$("peerStatus").textContent=v?.state==="online"?"متصل الآن":v?.lastChanged?"آخر ظهور "+new Date(v.lastChanged).toLocaleString("ar-EG"):"غير متصل"});
+ try{
+  await db.ref("rooms/"+S.room+"/members/"+S.user.uid).set(true);await db.ref("rooms/"+S.room+"/members/"+p.uid).set(true);
+  const now=Date.now();await db.ref("userChats/"+S.user.uid+"/"+p.uid).update({updatedAt:now});await db.ref("userChats/"+p.uid+"/"+S.user.uid).update({updatedAt:now});
+  S.msgRef=db.ref("rooms/"+S.room+"/messages").limitToLast(100);S.msgCb=S.msgRef.on("child_added",s=>drawMessage(s.key,s.val()));$("message").focus();
+ }catch(e){$("chatMsg").textContent="تعذر فتح المحادثة: "+showAuthError(e)}
+}
+function cleanupChat(){if(S.msgRef&&S.msgCb)S.msgRef.off("child_added",S.msgCb);if(S.statusRef&&S.statusCb)S.statusRef.off("value",S.statusCb);S.msgRef=S.msgCb=S.statusRef=S.statusCb=null}
+function drawMessage(id,m){
+ if(!m||S.seen.has(id)||!S.peer||!S.room)return;S.seen.add(id);const box=$("messages"),bottom=box.scrollHeight-box.scrollTop-box.clientHeight<110,b=document.createElement("div");b.className="bubble"+(m.sender===S.user.uid?" mine":"");
+ if(m.type==="text"){b.innerHTML=esc(m.text||"").replace(/\n/g,"<br>")}
+ else if(m.type==="image"){const a=document.createElement("a");a.href=m.url;a.target="_blank";a.rel="noopener";const im=document.createElement("img");im.src=m.url;im.alt="صورة";a.append(im);b.append(a)}
+ else if(m.type==="video"){const v=document.createElement("video");v.controls=true;v.playsInline=true;v.src=m.url;b.append(v)}
+ else if(m.type==="audio"){const a=document.createElement("audio");a.controls=true;a.src=m.url;b.append(a)}
+ else{const a=document.createElement("a");a.href=m.url;a.target="_blank";a.rel="noopener";a.textContent="فتح الملف: "+(m.fileName||"مرفق");b.append(a)}
+ const t=document.createElement("span");t.className="time";t.textContent=time(m.createdAt);b.append(t);box.append(b);if(bottom)box.scrollTop=box.scrollHeight;
+ if(m.sender!==S.user.uid)db.ref("rooms/"+S.room+"/messages/"+id+"/seen").set(true).catch(()=>{});
+ const preview=m.type==="text"?String(m.text||"").slice(0,60):"📎 مرفق",ts=m.createdAt||Date.now();
+ db.ref("userChats/"+S.user.uid+"/"+S.peer.uid).update({lastMessage:preview,updatedAt:ts}).catch(()=>{});
+ db.ref("userChats/"+S.peer.uid+"/"+S.user.uid).update({lastMessage:preview,updatedAt:ts}).catch(()=>{});
+}
+async function sendText(){
+ const value=$("message").value.trim();if(!value||!S.room||!S.peer)return;
+ $("send").disabled=true;try{await db.ref("rooms/"+S.room+"/messages").push({sender:S.user.uid,type:"text",text:value,createdAt:firebase.database.ServerValue.TIMESTAMP,seen:false});$("message").value="";$("chatMsg").textContent=""}
+ catch(e){$("chatMsg").textContent="فشل الإرسال: "+showAuthError(e)}finally{$("send").disabled=false}
+}
+$("send").onclick=sendText;$("message").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendText()}});
+$("file").onchange=async e=>{
+ const f=e.target.files?.[0];if(!f||!S.room||!S.peer)return;
+ if(f.size>20*1024*1024){toast("أقصى حجم للمرفق 20 ميجابايت");e.target.value="";return}
+ try{
+  $("chatMsg").textContent="جاري رفع المرفق...";const safe=f.name.replace(/[^\w.-]/g,"_"),path="chatMedia/"+S.room+"/"+Date.now()+"_"+safe,ref=storage.ref(path);
+  await ref.put(f);const url=await ref.getDownloadURL(),type=f.type.startsWith("image/")?"image":f.type.startsWith("video/")?"video":f.type.startsWith("audio/")?"audio":"file";
+  await db.ref("rooms/"+S.room+"/messages").push({sender:S.user.uid,type,url,fileName:f.name,createdAt:firebase.database.ServerValue.TIMESTAMP,seen:false});$("chatMsg").textContent="تم إرسال المرفق";
+ }catch(err){$("chatMsg").textContent="تعذر رفع الملف: "+showAuthError(err)}finally{e.target.value=""}
+};
+$("back").onclick=()=>{$("chatPanel").classList.remove("mobile");$("side").classList.remove("mobilehide");$("chatContent").classList.add("hidden");$("emptyChat").classList.remove("hidden");cleanupChat();S.peer=null;S.room=null};
+function loadStories(){
+ const ref=db.ref("stories").orderByChild("createdAt").limitToLast(100);S.storiesRef=ref;
+ S.storiesCb=ref.on("value",snap=>{
+  const box=$("stories");box.replaceChildren();const now=Date.now(),list=Object.entries(snap.val()||{}).filter(([,v])=>v&&now-Number(v.createdAt||0)<86400000).sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  if(!list.length){box.textContent="لا توجد قصص حالياً";return}
+  list.forEach(([id,st])=>{const item=document.createElement("div");item.className="story";const av=document.createElement("div");av.className="avatar";av.textContent=(st.name||"?").charAt(0);const sm=document.createElement("small");sm.textContent=st.name||"مستخدم";item.append(av,sm);item.onclick=()=>showStory(st);box.append(item)})
+ });
+}
+$("addStory").onclick=()=>{
+ const inp=document.createElement("input");inp.type="file";inp.accept="image/*,video/*";inp.onchange=async()=>{
+  const f=inp.files?.[0];if(!f)return;if(f.size>15*1024*1024){toast("أقصى حجم للقصة 15 ميجابايت");return}
+  try{toast("جاري رفع القصة...");const ref=storage.ref("stories/"+S.user.uid+"/"+Date.now()+"_"+f.name.replace(/[^\w.-]/g,"_"));await ref.put(f);const url=await ref.getDownloadURL(),caption=prompt("اكتب تعليق للقصة (اختياري)")||"";await db.ref("stories").push({uid:S.user.uid,name:S.profile.name,url,type:f.type.startsWith("video/")?"video":"image",caption,createdAt:firebase.database.ServerValue.TIMESTAMP});toast("تم نشر القصة")}
+  catch(e){toast("فشل نشر القصة: "+showAuthError(e))}
+ };inp.click();
+};
+function showStory(st){
+ const body=$("storyBody");body.replaceChildren();if(st.type==="video"){const v=document.createElement("video");v.controls=true;v.autoplay=true;v.playsInline=true;v.src=st.url;body.append(v)}else{const im=document.createElement("img");im.src=st.url;im.alt="قصة";body.append(im)}
+ $("storyCaption").textContent=(st.name||"")+": "+(st.caption||"");$("storyModal").classList.remove("hidden");
+}
+$("closeStory").onclick=()=>{$("storyModal").classList.add("hidden");$("storyBody").replaceChildren()};
+/* WebRTC audio calls. STUN-only may fail on restrictive networks; TURN is recommended. */
+function makePeerConnection(c){
+ const pc=new RTCPeerConnection({iceServers:ICE_SERVERS});c.pc=pc;
+ pc.ontrack=e=>{if(e.streams?.[0]){$("remoteAudio").srcObject=e.streams[0];$("remoteAudio").play().catch(()=>toast("اضغط لتشغيل صوت المكالمة"))}};
+ pc.onicecandidate=e=>{if(e.candidate&&c.ref){const branch=c.role==="caller"?"callerCandidates":"calleeCandidates";c.ref.child(branch).push(e.candidate.toJSON()).catch(()=>{})}};
+ pc.onconnectionstatechange=()=>{if(S.call!==c)return;if(pc.connectionState==="connected")toast("المكالمة متصلة");if(pc.connectionState==="failed")toast("فشل الاتصال. قد تحتاج TURN Server")};
+ return pc;
+}
+async function addRemoteCandidates(c,branch){
+ const ref=c.ref.child(branch),cb=s=>{const candidate=s.val();if(!candidate||!c.pc)return;if(!c.pc.remoteDescription)c.pendingCandidates.push(candidate);else c.pc.addIceCandidate(new RTCIceCandidate(candidate)).catch(console.warn)};
+ ref.on("child_added",cb);c.candidateListeners.push({ref,callback:cb});
+}
+async function flushCandidates(c){for(const x of c.pendingCandidates.splice(0)){try{await c.pc.addIceCandidate(new RTCIceCandidate(x))}catch(e){console.warn(e)}}}
+function callButtons(active){$("call").classList.toggle("hidden",active);$("hangup").classList.toggle("hidden",!active)}
+async function beginCall(){
+ if(!S.peer||!S.room||S.call)return;if(!navigator.mediaDevices?.getUserMedia){toast("المكالمات تحتاج HTTPS ومتصفح يدعم الميكروفون");return}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true}),ref=db.ref("calls").push(),c={id:ref.key,ref,role:"caller",stream,pc:null,pendingCandidates:[],candidateListeners:[]};S.call=c;callButtons(true);makePeerConnection(c);stream.getTracks().forEach(t=>c.pc.addTrack(t,stream));
+  await ref.set({from:S.user.uid,to:S.peer.uid,room:S.room,state:"preparing",createdAt:Date.now()});await addRemoteCandidates(c,"calleeCandidates");
+  const offer=await c.pc.createOffer();await c.pc.setLocalDescription(offer);await ref.update({offer:{type:offer.type,sdp:offer.sdp},state:"ringing"});
+  c.stateCb=ref.on("value",async s=>{const d=s.val();if(!d||S.call!==c)return;if(d.answer&&!c.pc.remoteDescription){try{await c.pc.setRemoteDescription(new RTCSessionDescription(d.answer));await flushCandidates(c)}catch(e){toast("تعذر بدء المكالمة: "+e.message)}}if(["declined","ended","busy"].includes(d.state)){toast(d.state==="declined"?"تم رفض المكالمة":d.state==="busy"?"الطرف الآخر مشغول":"انتهت المكالمة");endCall(false)}});
+  toast("جاري الاتصال بالطرف الآخر...");
+ }catch(e){toast("تعذر بدء المكالمة: "+e.message);await endCall(false)}
+}
+$("call").onclick=beginCall;
+async function acceptIncomingCall(ref,d){
+ if(S.call||!navigator.mediaDevices?.getUserMedia){await ref.update({state:"busy"});return}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true}),c={id:ref.key,ref,role:"callee",stream,pc:null,pendingCandidates:[],candidateListeners:[]};S.call=c;callButtons(true);makePeerConnection(c);stream.getTracks().forEach(t=>c.pc.addTrack(t,stream));
+  await c.pc.setRemoteDescription(new RTCSessionDescription(d.offer));await addRemoteCandidates(c,"callerCandidates");await flushCandidates(c);
+  const answer=await c.pc.createAnswer();await c.pc.setLocalDescription(answer);await ref.update({answer:{type:answer.type,sdp:answer.sdp},state:"answered"});
+  c.stateCb=ref.on("value",s=>{const v=s.val();if(v&&S.call===c&&["ended","declined"].includes(v.state)){toast("انتهت المكالمة");endCall(false)}});toast("تم قبول المكالمة");
+ }catch(e){toast("فشل قبول المكالمة: "+e.message);await ref.update({state:"ended"}).catch(()=>{});await endCall(false)}
+}
+function listenIncomingCalls(){
+ const q=db.ref("calls").orderByChild("to").equalTo(S.user.uid);S.incomingRef=q;
+ S.incomingCb=q.on("child_added",snap=>{
+  const ref=snap.ref;let handled=false;const handler=async ss=>{
+   const d=ss.val();if(!d||d.from===S.user.uid||d.state!=="ringing"||handled||Date.now()-Number(d.createdAt||0)>120000)return;
+   handled=true;ref.off("value",handler);if(S.call){await ref.update({state:"busy"});return}
+   if(confirm("مكالمة صوتية واردة. قبول المكالمة؟"))await acceptIncomingCall(ref,d);else await ref.update({state:"declined"});
+  };ref.on("value",handler);S.callWatchers.push({ref,handler});
+ });
+}
+async function endCall(updateRemote=true){
+ const c=S.call;if(!c)return;S.call=null;if(updateRemote&&c.ref)await c.ref.update({state:"ended",endedAt:Date.now()}).catch(()=>{});
+ if(c.stateCb)c.ref.off("value",c.stateCb);(c.candidateListeners||[]).forEach(x=>x.ref.off("child_added",x.callback));
+ try{if(c.pc)c.pc.close()}catch(e){}if(c.stream)c.stream.getTracks().forEach(t=>t.stop());
+ $("remoteAudio").pause();$("remoteAudio").srcObject=null;callButtons(false);
+}
+$("hangup").onclick=()=>endCall(true);
+window.addEventListener("beforeunload",()=>{if(S.call?.ref)S.call.ref.update({state:"ended",endedAt:Date.now()});if(S.presenceRef)S.presenceRef.set({state:"offline",lastChanged:firebase.database.ServerValue.TIMESTAMP})});
+window.addEventListener("error",e=>{console.error(e.error||e.message);if($("authView")&&!$("authView").classList.contains("hidden"))$("authMsg").textContent="خطأ في الصفحة: "+(e.message||"راجع اتصال Firebase")});
+window.addEventListener("unhandledrejection",e=>{console.error(e.reason);if($("authView")&&!$("authView").classList.contains("hidden"))$("authMsg").textContent="خطأ: "+(e.reason?.message||String(e.reason))});
+</script>
+</body></html>
