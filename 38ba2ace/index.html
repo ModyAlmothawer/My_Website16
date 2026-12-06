@@ -1,0 +1,1811 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#020806">
+<title>BLACK MATRIX PRO</title>
+
+<style>
+:root{
+  --bg:#020806;--panel:#07130f;--panel2:#0a1c14;
+  --green:#00ff88;--cyan:#00eaff;--text:#d8ffeb;
+  --muted:#7ba891;--line:rgba(0,255,136,.22);
+  --glow:0 0 12px rgba(0,255,136,.35),0 0 30px rgba(0,255,136,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Consolas,"Courier New",monospace;
+  min-height:100vh;overflow-x:hidden;
+}
+#matrix{
+  position:fixed;inset:0;width:100%;height:100%;
+  opacity:.13;z-index:-2;pointer-events:none;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse at 50% 0%,#06351d55,transparent 55%),
+  linear-gradient(180deg,#020806 0%,#03100b 100%);
+}
+*{scrollbar-width:thin;scrollbar-color:#087b48 #031009}
+.topbar{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;padding:14px 4%;
+  background:rgba(2,10,7,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{
+  width:42px;height:42px;border:1px solid var(--green);
+  display:grid;place-items:center;color:var(--green);
+  font-size:23px;box-shadow:var(--glow);border-radius:10px;
+}
+.brand h1{font-size:18px;margin:0;color:var(--green);letter-spacing:2px}
+.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{
+  border:1px solid var(--green);color:var(--green);
+  background:#042013;padding:9px 13px;border-radius:7px;
+  cursor:pointer;font:inherit;font-size:12px;
+  transition:.2s;box-shadow:0 0 8px #00ff8820;
+}
+.btn:hover,.tool-card:hover{
+  background:#06351f;box-shadow:var(--glow);
+  transform:translateY(-2px);
+}
+.btn.primary{background:var(--green);color:#001b0e;font-weight:bold}
+.wrap{width:min(1400px,94%);margin:auto}
+.hero{
+  margin:28px 0 20px;padding:28px 22px;
+  border:1px solid var(--line);border-radius:14px;
+  background:linear-gradient(110deg,#061b11ee,#03100bee);
+  position:relative;overflow:hidden;
+}
+.hero:after{
+  content:"";position:absolute;width:220px;height:220px;
+  border:1px solid #00ff8828;border-radius:50%;
+  left:-70px;top:-100px;box-shadow:0 0 0 25px #00ff8808,0 0 0 55px #00ff8805;
+}
+.hero-tag{color:var(--cyan);font-size:11px;letter-spacing:3px}
+.hero h2{font-size:clamp(25px,5vw,43px);margin:12px 0;color:var(--green)}
+.hero p{color:var(--muted);max-width:720px;line-height:1.8;font-size:13px}
+.status-line{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:11px;color:var(--muted)}
+.status-line span:before{content:"●";color:var(--green);margin-inline-end:7px;text-shadow:var(--glow)}
+.section-title{
+  display:flex;align-items:center;gap:10px;
+  margin:28px 0 14px;color:var(--green);font-size:17px;
+}
+.section-title:after{content:"";height:1px;background:var(--line);flex:1}
+.stats{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+}
+.stat,.panel,.tool-card{
+  border:1px solid var(--line);border-radius:11px;
+  background:linear-gradient(145deg,#0a1c14,#04100b);
+  box-shadow:inset 0 0 18px #00ff8808;
+}
+.stat{padding:16px}
+.stat label{font-size:11px;color:var(--muted)}
+.stat strong{display:block;color:var(--green);font-size:25px;margin-top:8px}
+.tools-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;
+}
+.tool-card{
+  padding:16px;text-align:start;cursor:pointer;color:var(--text);
+  transition:.22s;min-height:132px;position:relative;overflow:hidden;
+}
+.tool-card:before{
+  content:"";position:absolute;inset:auto -35px -55px auto;
+  width:100px;height:100px;border:1px solid #00ff8825;border-radius:50%;
+}
+.tool-icon{font-size:25px;color:var(--green);margin-bottom:12px}
+.tool-card h3{font-size:14px;margin:0 0 8px;color:#dffff0}
+.tool-card p{font-size:11px;line-height:1.6;color:var(--muted);margin:0}
+.tool-card .tag{font-size:9px;color:var(--cyan);display:block;margin-top:10px}
+.workspace{
+  display:grid;grid-template-columns:1.3fr .7fr;gap:14px;margin-top:18px;
+}
+.panel{padding:17px;min-width:0}
+.panel h3{margin:0 0 14px;color:var(--green);font-size:14px}
+.terminal{
+  min-height:210px;max-height:300px;overflow:auto;
+  background:#010503;border:1px solid #0a4228;border-radius:8px;
+  padding:13px;color:#00ff88;font-size:11px;line-height:1.9;
+  white-space:pre-wrap;word-break:break-word;
+}
+.terminal .dim{color:#6a9b7e}
+.terminal .cyan{color:var(--cyan)}
+.field{margin:12px 0}
+.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+input,textarea,select{
+  width:100%;padding:11px;border-radius:7px;
+  border:1px solid #145333;background:#020b07;
+  color:var(--green);font:inherit;font-size:12px;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--green);box-shadow:var(--glow)}
+textarea{min-height:100px;resize:vertical}
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.result{
+  margin-top:12px;padding:12px;border:1px dashed #17623b;
+  border-radius:7px;color:var(--text);font-size:12px;
+  min-height:42px;white-space:pre-wrap;word-break:break-word;
+}
+.page-section{scroll-margin-top:85px;margin-top:25px}
+.hidden{display:none!important}
+.footer{
+  text-align:center;padding:30px 10px;color:#527d66;
+  font-size:10px;border-top:1px solid var(--line);margin-top:35px;
+}
+.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{text-shadow:0 0 5px #00ff88}50%{text-shadow:0 0 18px #00ff88,0 0 30px #00ff8866}}
+@keyframes blink{50%{opacity:.35}}
+@media(max-width:900px){
+  .tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .workspace{grid-template-columns:1fr}
+  .topbar{padding:11px 3%}
+  .brand h1{font-size:14px}
+  .hero{padding:20px 15px}
+  .tool-card{padding:12px;min-height:125px}
+}
+</style>
+</head>
+
+<body>
+<canvas id="matrix"></canvas>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-icon pulse">⌘</div>
+    <div>
+      <h1>BLACK MATRIX PRO</h1>
+      <small>CYBER SECURITY TOOLKIT</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn" id="langBtn" onclick="toggleLanguage()">EN / AR</button>
+    <button class="btn" onclick="scrollToTools()">الأدوات</button>
+    <button class="btn primary" onclick="clearTerminal()">مسح الشاشة</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-tag">[ SYSTEM ONLINE ] — DEFENSIVE SECURITY LAB</div>
+    <h2 class="pulse">WELCOME TO BLACK MATRIX</h2>
+    <p id="heroText">
+      منصة أدوات أمن سيبراني تعليمية وتحليلية. اختبر المدخلات،
+      حلّل البيانات، وتابع النتائج من لوحة واحدة.
+    </p>
+    <div class="status-line">
+      <span id="systemStatus">واجهة النظام جاهزة</span>
+      <span>LOCAL DASHBOARD</span>
+      <span>VERSION 3.0 PRO</span>
+    </div>
+  </section>
+
+  <h2 class="section-title">لوحة التحكم / DASHBOARD</h2>
+  <section class="stats">
+    <div class="stat"><label>الأدوات المتاحة</label><strong id="toolCount">20+</strong></div>
+    <div class="stat"><label>العمليات المنفذة</label><strong id="operationCount">0</strong></div>
+    <div class="stat"><label>حالة الواجهة</label><strong style="font-size:17px">ONLINE</strong></div>
+    <div class="stat"><label>وضع التشغيل</label><strong style="font-size:17px">DEFENSE</strong></div>
+  </section>
+
+  <h2 class="section-title" id="toolsHeading">مركز الأدوات / TOOL CENTER</h2>
+  <section class="tools-grid" id="toolsGrid">
+    <button class="tool-card" onclick="openTool('ipintel')">
+      <div class="tool-icon">⌖</div><h3>IP Intelligence</h3>
+      <p>تحليل عنوان IP ومعلومات الشبكة العامة</p><span class="tag">NETWORK</span>
+    </button>
+    <button class="tool-card" onclick="openTool('ssl')">
+      <div class="tool-icon">◈</div><h3>SSL Inspector</h3>
+      <p>التحقق من بيانات شهادة النطاق المتاحة</p><span class="tag">WEB SECURITY</span>
+    </button>
+    <button class="tool-card" onclick="openTool('phishing')">
+      <div class="tool-icon">⚠</div><h3>Phishing Detector</h3>
+      <p>تحليل مؤشرات الروابط المشبوهة</p><span class="tag">THREAT ANALYSIS</span>
+    </button>
+    <button class="tool-card" onclick="openTool('dns')">
+      <div class="tool-icon">⌘</div><h3>DNS Lookup</h3>
+      <p>عرض سجلات DNS العامة للنطاق</p><span class="tag">DNS</span>
+    </button>
+    <button class="tool-card" onclick="openTool('network')">
+      <div class="tool-icon">⌁</div><h3>Network Tools</h3>
+      <p>أدوات الشبكات وحسابات Subnet</p><span class="tag">NETWORK</span>
+    </button>
+    <button class="tool-card" onclick="openTool('websecurity')">
+      <div class="tool-icon">▣</div><h3>Web Security</h3>
+      <p>فحص ترويسات الحماية المتاحة</p><span class="tag">HTTP HEADERS</span>
+    </button>
+    <button class="tool-card" onclick="openTool('crypto')">
+      <div class="tool-icon">⌬</div><h3>Crypto Lab</h3>
+      <p>Base64 و SHA-256 و Caesar Cipher</p><span class="tag">CRYPTOGRAPHY</span>
+    </button>
+    <button class="tool-card" onclick="openTool('qr')">
+      <div class="tool-icon">▦</div><h3>QR Generator</h3>
+      <p>إنشاء رمز QR من نص أو رابط</p><span class="tag">UTILITY</span>
+    </button>
+    <button class="tool-card" onclick="openTool('history')">
+      <div class="tool-icon">◷</div><h3>Scan History</h3>
+      <p>سجل العمليات والنتائج المحفوظة</p><span class="tag">LOCAL STORAGE</span>
+    </button>
+    <button class="tool-card" onclick="openTool('threats')">
+      <div class="tool-icon">☣</div><h3>Threat Intel</h3>
+      <p>مؤشرات تهديدات ومصادر عامة</p><span class="tag">INTELLIGENCE</span>
+    </button>
+    <button class="tool-card" onclick="openTool('forensics')">
+      <div class="tool-icon">⌕</div><h3>Digital Forensics</h3>
+      <p>تحليل ملفات وبصمات رقمية محليًا</p><span class="tag">FORENSICS</span>
+    </button>
+    <button class="tool-card" onclick="openTool('lab')">
+      <div class="tool-icon">⚗</div><h3>Security Lab</h3>
+      <p>مساحة تجارب تعليمية آمنة</p><span class="tag">LEARNING</span>
+    </button>
+    <button class="tool-card" onclick="openTool('ctf')">
+      <div class="tool-icon">♜</div><h3>CTF Challenges</h3>
+      <p>تحديات تشفير وتحليل للمبتدئين</p><span class="tag">CHALLENGES</span>
+    </button>
+    <button class="tool-card" onclick="openTool('academy')">
+      <div class="tool-icon">▤</div><h3>Cyber Academy</h3>
+      <p>دروس ومفاهيم الأمن السيبراني</p><span class="tag">EDUCATION</span>
+    </button>
+    <button class="tool-card" onclick="openTool('terminal')">
+      <div class="tool-icon">>_</div><h3>Live Terminal</h3>
+      <p>شاشة أوامر تفاعلية تعليمية</p><span class="tag">TERMINAL</span>
+    </button>
+    <button class="tool-card" onclick="openTool('password')">
+      <div class="tool-icon">⛨</div><h3>Password Lab</h3>
+      <p>إنشاء كلمات مرور قوية وتقييمها</p><span class="tag">PASSWORDS</span>
+    </button>
+    <button class="tool-card" onclick="openTool('url')">
+      <div class="tool-icon">↗</div><h3>URL Analyzer</h3>
+      <p>تحليل مكونات الرابط ومؤشرات الخطر</p><span class="tag">URL ANALYSIS</span>
+    </button>
+    <button class="tool-card" onclick="openTool('settings')">
+      <div class="tool-icon">⚙</div><h3>System Settings</h3>
+      <p>إعدادات اللغة والواجهة والبيانات</p><span class="tag">CONFIG</span>
+    </button>
+  </section>
+
+  <section class="workspace">
+    <div class="panel">
+      <h3>▸ LIVE SYSTEM TERMINAL</h3>
+      <div class="terminal" id="terminalOutput"><span class="dim">BLACK MATRIX PRO [Version 3.0]</span>
+<span class="dim">Initializing interface...</span>
+<span> [OK] Dashboard loaded</span>
+<span> [OK] Defensive tools ready</span>
+<span class="cyan">Type help in the terminal section to view commands.</span>
+<span class="pulse">█</span></div>
+    </div>
+    <div class="panel">
+      <h3>▸ QUICK STATUS</h3>
+      <div class="result" id="quickStatus">
+        النظام جاهز لاستقبال العمليات.
+        <br>لم يتم إجراء أي فحص بعد.
+      </div>
+      <div class="action-row">
+        <button class="btn" onclick="writeTerminal('System status: READY')">فحص حالة النظام</button>
+        <button class="btn" onclick="scrollToTools()">عرض الأدوات</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toolWorkspace"></div>
+
+  <footer class="footer">
+    BLACK MATRIX PRO © 2026 — EDUCATIONAL DEFENSIVE SECURITY TOOLKIT
+  </footer>
+</main>
+
+<!-- ================= PART 2 / 4 ================= -->
+
+<style>
+.tool-screen{
+  display:none;
+  margin-top:25px;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:linear-gradient(145deg,#071910,#020906);
+  animation:screenIn .35s ease;
+}
+.tool-screen.active{display:block}
+@keyframes screenIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.screen-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);
+  padding-bottom:14px;margin-bottom:18px;
+}
+.screen-head h2{color:var(--green);font-size:19px;margin:0}
+.screen-head span{color:var(--cyan);font-size:10px}
+.screen-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.screen-box{
+  padding:15px;border:1px solid #145333;
+  border-radius:9px;background:#031009;min-width:0;
+}
+.screen-box h3{color:var(--green);font-size:13px;margin:0 0 13px}
+.screen-note{color:var(--muted);font-size:11px;line-height:1.8}
+.screen-result{
+  min-height:45px;margin-top:12px;padding:12px;
+  background:#010604;border:1px solid #16452d;
+  border-radius:7px;color:#aaffcc;font-size:12px;
+  white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;
+}
+.screen-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.screen-actions .btn{flex:0 0 auto}
+.screen-title{
+  color:var(--cyan);font-size:11px;
+  margin:18px 0 9px;letter-spacing:1px;
+}
+.screen-back{margin-bottom:15px}
+.qr-preview{display:block;max-width:220px;width:100%;margin:12px auto;border-radius:8px;background:white}
+.data-list{display:grid;gap:8px}
+.data-item{
+  padding:10px;border:1px solid #16452d;border-radius:7px;
+  display:flex;justify-content:space-between;gap:10px;
+  color:var(--muted);font-size:11px;overflow-wrap:anywhere
+}
+.data-item strong{color:var(--green)}
+.code-output{
+  font-family:Consolas,monospace;direction:ltr;text-align:left;
+}
+@media(max-width:650px){
+  .screen-grid{grid-template-columns:1fr}
+  .tool-screen{padding:13px}
+  .screen-head h2{font-size:16px}
+}
+</style>
+
+<section class="tool-screen" id="screen-ipintel">
+  <div class="screen-head">
+    <h2>⌖ IP INTELLIGENCE</h2><span>NETWORK ANALYSIS</span>
+  </div>
+  <p class="screen-note">تحليل عنوان IP باستخدام خدمة معلومات عامة عبر الإنترنت. لا يكشف ذلك هوية صاحب العنوان أو موقعه الدقيق.</p>
+  <div class="screen-box">
+    <h3>IP ADDRESS SCANNER</h3>
+    <div class="field">
+      <label>عنوان IP — اتركه فارغًا لمعرفة عنوان اتصالك العام</label>
+      <input id="ipInput" placeholder="مثال: 8.8.8.8">
+    </div>
+    <div class="screen-actions">
+      <button class="btn primary" onclick="runIPIntel()">بدء التحليل</button>
+      <button class="btn" onclick="document.getElementById('ipInput').value=''">مسح</button>
+    </div>
+    <div class="screen-result" id="ipResult">في انتظار عنوان IP...</div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-ssl">
+  <div class="screen-head">
+    <h2>◈ SSL INSPECTOR</h2><span>CERTIFICATE INTELLIGENCE</span>
+  </div>
+  <p class="screen-note">محاولة قراءة بيانات شهادة النطاق من مصدر عام. النتائج تعتمد على توفر الخدمة الخارجية.</p>
+  <div class="screen-box">
+    <h3>DOMAIN CERTIFICATE LOOKUP</h3>
+    <div class="field">
+      <label>اسم النطاق</label>
+      <input id="sslInput" placeholder="example.com">
+    </div>
+    <div class="screen-actions">
+      <button class="btn primary" onclick="runSSL()">تحليل الشهادة</button>
+    </div>
+    <div class="screen-result" id="sslResult">لم يبدأ الفحص.</div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-phishing">
+  <div class="screen-head">
+    <h2>⚠ PHISHING DETECTOR</h2><span>URL RISK ANALYSIS</span>
+  </div>
+  <p class="screen-note">يفحص مؤشرات شائعة في الروابط مثل استخدام عناوين IP، والنطاقات المشابهة، والروابط المختصرة. النتيجة مؤشر مبدئي وليست حكمًا نهائيًا.</p>
+  <div class="screen-box">
+    <h3>LINK SCANNER</h3>
+    <div class="field">
+      <label>الرابط المراد تحليله</label>
+      <input id="phishingInput" placeholder="https://example.com">
+    </div>
+    <div class="screen-actions">
+      <button class="btn primary" onclick="runPhishing()">تحليل الرابط</button>
+    </div>
+    <div class="screen-result" id="phishingResult">في انتظار الرابط...</div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-dns">
+  <div class="screen-head">
+    <h2>⌘ DNS LOOKUP</h2><span>DOMAIN RECORDS</span>
+  </div>
+  <div class="screen-box">
+    <h3>DNS RECORD RESOLVER</h3>
+    <div class="field">
+      <label>النطاق</label>
+      <input id="dnsInput" placeholder="example.com">
+    </div>
+    <div class="field">
+      <label>نوع السجل</label>
+      <select id="dnsType">
+        <option value="A">A — IPv4</option>
+        <option value="AAAA">AAAA — IPv6</option>
+        <option value="MX">MX — Mail</option>
+        <option value="NS">NS — Name Server</option>
+        <option value="TXT">TXT — Text</option>
+        <option value="CNAME">CNAME</option>
+      </select>
+    </div>
+    <button class="btn primary" onclick="runDNS()">بحث DNS</button>
+    <div class="screen-result" id="dnsResult">في انتظار البحث...</div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-network">
+  <div class="screen-head">
+    <h2>⌁ NETWORK TOOLS</h2><span>NETWORK CALCULATOR</span>
+  </div>
+  <div class="screen-grid">
+    <div class="screen-box">
+      <h3>SUBNET CALCULATOR</h3>
+      <div class="field"><label>IPv4 Address</label><input id="subnetIP" placeholder="192.168.1.10"></div>
+      <div class="field"><label>CIDR</label><input id="subnetCIDR" type="number" min="0" max="32" value="24"></div>
+      <button class="btn primary" onclick="runSubnet()">احسب الشبكة</button>
+      <div class="screen-result" id="subnetResult">أدخل بيانات الشبكة.</div>
+    </div>
+    <div class="screen-box">
+      <h3>PUBLIC IP CHECK</h3>
+      <p class="screen-note">يعرض عنوان IP العام الذي يظهر لخدمة الإنترنت.</p>
+      <button class="btn primary" onclick="getPublicIP()">اكتشاف IP العام</button>
+      <div class="screen-result" id="publicIPResult">لم يتم الطلب بعد.</div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-websecurity">
+  <div class="screen-head">
+    <h2>▣ WEB SECURITY</h2><span>HTTP SECURITY HEADERS</span>
+  </div>
+  <p class="screen-note">محاولة قراءة ترويسات الحماية من موقع عام. قد يمنع الموقع القراءة من المتصفح بسبب سياسة CORS.</p>
+  <div class="screen-box">
+    <h3>SECURITY HEADERS CHECK</h3>
+    <div class="field"><label>رابط الموقع</label><input id="headersInput" placeholder="https://example.com"></div>
+    <button class="btn primary" onclick="checkHeaders()">فحص الترويسات</button>
+    <div class="screen-result" id="headersResult">في انتظار الفحص...</div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-crypto">
+  <div class="screen-head">
+    <h2>⌬ CRYPTO LAB</h2><span>ENCODING & HASHING</span>
+  </div>
+  <div class="screen-grid">
+    <div class="screen-box">
+      <h3>BASE64 ENCODER / DECODER</h3>
+      <div class="field"><label>النص</label><textarea id="base64Input" placeholder="اكتب النص هنا"></textarea></div>
+      <div class="screen-actions">
+        <button class="btn primary" onclick="base64Encode()">Encode</button>
+        <button class="btn" onclick="base64Decode()">Decode</button>
+      </div>
+      <div class="screen-result code-output" id="base64Result">Output...</div>
+    </div>
+    <div class="screen-box">
+      <h3>SHA-256 HASH</h3>
+      <div class="field"><label>النص المراد عمل Hash له</label><textarea id="hashInput" placeholder="Enter text"></textarea></div>
+      <button class="btn primary" onclick="generateHash()">Generate SHA-256</button>
+      <div class="screen-result code-output" id="hashResult">Hash output...</div>
+    </div>
+    <div class="screen-box">
+      <h3>CAESAR CIPHER</h3>
+      <div class="field"><label>النص الإنجليزي</label><textarea id="caesarInput" placeholder="HELLO WORLD"></textarea></div>
+      <div class="field"><label>مقدار الإزاحة</label><input id="caesarShift" type="number" value="3"></div>
+      <button class="btn primary" onclick="runCaesar()">تشفير / فك التشفير</button>
+      <div class="screen-result code-output" id="caesarResult">Output...</div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-qr">
+  <div class="screen-head">
+    <h2>▦ QR GENERATOR</h2><span>QR CODE CREATOR</span>
+  </div>
+  <div class="screen-box">
+    <h3>GENERATE QR CODE</h3>
+    <div class="field"><label>النص أو الرابط</label><textarea id="qrInput" placeholder="https://example.com"></textarea></div>
+    <button class="btn primary" onclick="generateQR()">إنشاء QR</button>
+    <div class="screen-result" id="qrResult">سيظهر رمز QR هنا.</div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-history">
+  <div class="screen-head">
+    <h2>◷ SCAN HISTORY</h2><span>LOCAL ACTIVITY LOG</span>
+  </div>
+  <div class="screen-box">
+    <h3>RECENT OPERATIONS</h3>
+    <div class="screen-actions">
+      <button class="btn" onclick="loadHistory()">تحديث السجل</button>
+      <button class="btn" onclick="clearHistory()">مسح السجل</button>
+    </div>
+    <div class="screen-result" id="historyResult">لا توجد عمليات معروضة.</div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-threats">
+  <div class="screen-head">
+    <h2>☣ THREAT INTELLIGENCE</h2><span>PUBLIC THREAT FEED</span>
+  </div>
+  <div class="screen-box">
+    <h3>PUBLIC SECURITY FEED</h3>
+    <p class="screen-note">محاولة جلب بيانات تهديدات عامة. قد تتطلب الخدمة اتصالًا بالإنترنت وقد تتغير إتاحتها.</p>
+    <button class="btn primary" onclick="bmLoadThreats()">تحميل بيانات التهديدات</button>
+    <div class="screen-result" id="threatResult">لم يتم تحميل البيانات.</div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-forensics">
+  <div class="screen-head">
+    <h2>⌕ DIGITAL FORENSICS</h2><span>LOCAL FILE ANALYSIS</span>
+  </div>
+  <div class="screen-box">
+    <h3>FILE METADATA & HASH</h3>
+    <div class="field"><label>اختر ملفًا لتحليله محليًا</label><input id="forensicFile" type="file"></div>
+    <button class="btn primary" onclick="bmAnalyzeFile()">تحليل الملف</button>
+    <div class="screen-result" id="forensicResult">لم يتم اختيار ملف.</div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-lab">
+  <div class="screen-head">
+    <h2>⚗ SECURITY LAB</h2><span>SAFE LEARNING LAB</span>
+  </div>
+  <div class="screen-grid">
+    <div class="screen-box">
+      <h3>TEXT INSPECTOR</h3>
+      <div class="field"><label>أدخل نصًا للتحليل</label><textarea id="labText"></textarea></div>
+      <button class="btn primary" onclick="bmInspectText()">تحليل النص</button>
+      <div class="screen-result" id="labResult">جاهز.</div>
+    </div>
+    <div class="screen-box">
+      <h3>IP FORMAT VALIDATOR</h3>
+      <div class="field"><label>IPv4 Address</label><input id="labIP" placeholder="192.168.1.1"></div>
+      <button class="btn primary" onclick="bmValidateIP()">تحقق من العنوان</button>
+      <div class="screen-result" id="labIPResult">جاهز.</div>
+    </div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-ctf">
+  <div class="screen-head">
+    <h2>♜ CTF CHALLENGES</h2><span>BEGINNER CHALLENGES</span>
+  </div>
+  <div class="screen-box">
+    <h3>CHALLENGE CENTER</h3>
+    <p class="screen-note">حل التحديات التعليمية واكتسب نقاطًا. التحديات محلية داخل الصفحة.</p>
+    <div id="ctfContent" class="screen-result">سيتم تحميل التحديات...</div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-academy">
+  <div class="screen-head">
+    <h2>▤ CYBER ACADEMY</h2><span>LEARN CYBER SECURITY</span>
+  </div>
+  <div class="screen-grid">
+    <div class="screen-box"><h3>NETWORK SECURITY</h3><p class="screen-note">تعلم أساسيات الشبكات، IP، DNS، TCP/IP، وكيفية حماية الأجهزة والشبكات.</p></div>
+    <div class="screen-box"><h3>WEB SECURITY</h3><p class="screen-note">تعرف على HTTPS وTLS وCORS وSecurity Headers ومخاطر الروابط.</p></div>
+    <div class="screen-box"><h3>CRYPTOGRAPHY</h3><p class="screen-note">تعلم الفرق بين Hashing وEncoding وEncryption واستخداماتها.</p></div>
+    <div class="screen-box"><h3>DIGITAL FORENSICS</h3><p class="screen-note">تعرف على Metadata وFile Hash والتحقق من سلامة الملفات.</p></div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-terminal">
+  <div class="screen-head">
+    <h2>&gt;_ LIVE TERMINAL</h2><span>INTERACTIVE LOCAL CONSOLE</span>
+  </div>
+  <div class="screen-box">
+    <h3>BLACK MATRIX CONSOLE</h3>
+    <div class="terminal" id="bmTerminal">BLACK MATRIX TERMINAL
+Type help to view available commands.</div>
+    <div class="field"><label>اكتب أمرًا</label><input id="terminalCommand" placeholder="help" onkeydown="if(event.key==='Enter')bmRunTerminal()"></div>
+    <button class="btn primary" onclick="bmRunTerminal()">تنفيذ الأمر</button>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-password">
+  <div class="screen-head">
+    <h2>⛨ PASSWORD LAB</h2><span>SECURE PASSWORD GENERATOR</span>
+  </div>
+  <div class="screen-box">
+    <h3>PASSWORD GENERATOR</h3>
+    <div class="field"><label>طول كلمة المرور</label><input id="passwordLength" type="number" min="8" max="64" value="18"></div>
+    <div class="field"><label><input id="passUpper" type="checkbox" checked style="width:auto"> أحرف كبيرة</label></div>
+    <div class="field"><label><input id="passLower" type="checkbox" checked style="width:auto"> أحرف صغيرة</label></div>
+    <div class="field"><label><input id="passNumbers" type="checkbox" checked style="width:auto"> أرقام</label></div>
+    <div class="field"><label><input id="passSymbols" type="checkbox" checked style="width:auto"> رموز</label></div>
+    <button class="btn primary" onclick="generatePassword()">إنشاء كلمة مرور</button>
+    <div class="screen-result code-output" id="passwordResult">********</div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-url">
+  <div class="screen-head">
+    <h2>↗ URL ANALYZER</h2><span>LINK STRUCTURE INSPECTOR</span>
+  </div>
+  <div class="screen-box">
+    <h3>URL PARSER</h3>
+    <div class="field"><label>الرابط</label><input id="urlInput" placeholder="https://example.com/path"></div>
+    <button class="btn primary" onclick="bmAnalyzeURL()">تحليل الرابط</button>
+    <div class="screen-result" id="urlResult">في انتظار الرابط...</div>
+  </div>
+</section>
+
+<section class="tool-screen" id="screen-settings">
+  <div class="screen-head">
+    <h2>⚙ SYSTEM SETTINGS</h2><span>CONFIGURATION</span>
+  </div>
+  <div class="screen-grid">
+    <div class="screen-box">
+      <h3>INTERFACE</h3>
+      <p class="screen-note">تغيير لغة الواجهة بين العربية والإنجليزية.</p>
+      <button class="btn" onclick="toggleLanguage()">تغيير اللغة</button>
+    </div>
+    <div class="screen-box">
+      <h3>LOCAL DATA</h3>
+      <p class="screen-note">حذف سجل العمليات المحفوظ على هذا المتصفح.</p>
+      <button class="btn" onclick="clearHistory()">حذف سجل العمليات</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PART 3 / 4 ================= -->
+<script>
+"use strict";
+
+/* BLACK MATRIX PRO - CORE ENGINE */
+
+let bmOperations = 0;
+const BM_HISTORY_KEY = "bm_pro_history";
+
+function bmEl(id){
+  return document.getElementById(id);
+}
+
+function bmValue(id){
+  return bmEl(id)?.value?.trim() || "";
+}
+
+function bmOutput(id, message){
+  const el = bmEl(id);
+  if(el) el.textContent = String(message);
+}
+
+function bmEscape(value){
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[ch]));
+}
+
+function bmLog(message){
+  const el = bmEl("terminalOutput");
+  if(!el) return;
+
+  const line = document.createElement("div");
+  const time = new Date().toLocaleTimeString();
+  line.textContent = "[" + time + "] " + message;
+  el.appendChild(line);
+  el.scrollTop = el.scrollHeight;
+}
+
+function writeTerminal(message){
+  bmLog(message);
+}
+
+function clearTerminal(){
+  const el = bmEl("terminalOutput");
+  if(el) el.textContent = "BLACK MATRIX PRO — TERMINAL CLEARED";
+}
+
+function scrollToTools(){
+  bmEl("toolsHeading")?.scrollIntoView({behavior:"smooth"});
+}
+
+function openTool(name){
+  document.querySelectorAll(".tool-screen").forEach(screen=>{
+    screen.classList.remove("active");
+  });
+
+  const target = bmEl("screen-" + name);
+
+  if(target){
+    target.classList.add("active");
+    target.scrollIntoView({behavior:"smooth",block:"start"});
+    bmLog("Opened tool: " + name);
+  }else{
+    bmLog("Tool not found: " + name);
+  }
+
+  if(name === "history") loadHistory();
+  if(name === "ctf") bmLoadCTF();
+}
+
+/* NETWORK REQUEST HELPER */
+
+async function bmFetch(url, options = {}, timeout = 12000){
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(),timeout);
+
+  try{
+    return await fetch(url,{
+      ...options,
+      signal:controller.signal
+    });
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+function bmValidDomain(value){
+  const domain = value.trim().replace(/^https?:\/\//i,"").split("/")[0];
+  return /^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/i.test(domain);
+}
+
+function bmValidIPv4(ip){
+  const parts = ip.split(".");
+  return parts.length === 4 && parts.every(part=>{
+    return /^\d{1,3}$/.test(part) &&
+      Number(part) >= 0 && Number(part) <= 255;
+  });
+}
+
+function bmRecord(operation, details){
+  bmOperations++;
+
+  const count = bmEl("operationCount");
+  if(count) count.textContent = bmOperations;
+
+  const status = bmEl("quickStatus");
+  if(status) status.textContent = operation + ": " + details;
+
+  const record = {
+    operation,
+    details:String(details).slice(0,500),
+    time:new Date().toISOString()
+  };
+
+  try{
+    const history = JSON.parse(localStorage.getItem(BM_HISTORY_KEY) || "[]");
+    history.unshift(record);
+    localStorage.setItem(BM_HISTORY_KEY,JSON.stringify(history.slice(0,100)));
+  }catch(error){
+    console.warn("History storage unavailable",error);
+  }
+
+  bmLog(operation + " completed");
+}
+
+function bmErrorMessage(error){
+  if(error?.name === "AbortError") return "انتهت مهلة الاتصال. حاول مرة أخرى.";
+  if(!navigator.onLine) return "لا يوجد اتصال بالإنترنت.";
+  return "تعذر إكمال العملية. قد تمنع الخدمة الاتصال من المتصفح (CORS) أو تكون غير متاحة.";
+}
+
+/* IP INTELLIGENCE */
+
+async function runIPIntel(){
+  const ip = bmValue("ipInput");
+  const result = bmEl("ipResult");
+
+  bmOutput("ipResult","جارٍ الاتصال بخدمة معلومات IP...");
+
+  try{
+    const endpoint = ip
+      ? "https://ipwho.is/" + encodeURIComponent(ip)
+      : "https://ipwho.is/";
+
+    const response = await bmFetch(endpoint);
+    const data = await response.json();
+
+    if(!response.ok || data.success === false){
+      throw new Error(data.message || "IP lookup failed");
+    }
+
+    const report = [
+      "IP: " + (data.ip || "Unknown"),
+      "Type: " + (data.type || "Unknown"),
+      "Country: " + (data.country || "Unknown"),
+      "Region: " + (data.region || "Unknown"),
+      "City: " + (data.city || "Unknown"),
+      "ISP: " + (data.connection?.isp || "Unknown"),
+      "Organization: " + (data.connection?.org || "Unknown"),
+      "ASN: " + (data.connection?.asn || "Unknown"),
+      "Timezone: " + (data.timezone?.id || "Unknown")
+    ].join("\n");
+
+    bmOutput("ipResult",report);
+    bmRecord("IP Intelligence",data.ip || ip || "Public IP");
+  }catch(error){
+    bmOutput("ipResult",bmErrorMessage(error));
+  }
+}
+
+/* SSL CERTIFICATE LOOKUP */
+
+async function runSSL(){
+  const domain = bmValue("sslInput").replace(/^https?:\/\//i,"").split("/")[0];
+  if(!bmValidDomain(domain)){
+    bmOutput("sslResult","اكتب اسم نطاق صحيح مثل example.com");
+    return;
+  }
+
+  bmOutput("sslResult","جارٍ البحث عن شهادات النطاق في المصدر العام...");
+
+  try{
+    const url = "https://crt.sh/?q=" + encodeURIComponent(domain) + "&output=json";
+    const response = await bmFetch(url);
+
+    if(!response.ok) throw new Error("Certificate service unavailable");
+
+    const data = await response.json();
+
+    if(!Array.isArray(data) || data.length === 0){
+      bmOutput("sslResult","لم يتم العثور على شهادات في المصدر.");
+      return;
+    }
+
+    const unique = [...new Map(data.map(item=>[
+      item.id,
+      item
+    ])).values()];
+
+    const report = unique.slice(0,15).map((item,index)=>{
+      return [
+        (index+1)+". Certificate ID: "+item.id,
+        "Common Name: "+(item.common_name || "Unknown"),
+        "Issuer: "+(item.issuer_name || "Unknown"),
+        "Not Before: "+(item.not_before || "Unknown"),
+        "Not After: "+(item.not_after || "Unknown")
+      ].join("\n");
+    }).join("\n\n");
+
+    bmOutput("sslResult",
+      "Domain: "+domain+"\n"+
+      "Certificates returned: "+unique.length+"\n\n"+report
+    );
+
+    bmRecord("SSL Certificate Lookup",domain);
+  }catch(error){
+    bmOutput("sslResult",bmErrorMessage(error));
+  }
+}
+
+/* PHISHING INDICATOR ANALYSIS */
+
+function runPhishing(){
+  const raw = bmValue("phishingInput");
+
+  if(!raw){
+    bmOutput("phishingResult","أدخل رابطًا أولًا.");
+    return;
+  }
+
+  let url;
+
+  try{
+    url = new URL(raw.includes("://") ? raw : "https://" + raw);
+  }catch(error){
+    bmOutput("phishingResult","الرابط غير صالح.");
+    return;
+  }
+
+  const findings = [];
+  let score = 0;
+  const host = url.hostname.toLowerCase();
+
+  if(url.protocol !== "https:"){
+    findings.push("الرابط لا يستخدم HTTPS");
+    score += 2;
+  }
+
+  if(bmValidIPv4(host)){
+    findings.push("الرابط يستخدم عنوان IP بدل اسم نطاق");
+    score += 3;
+  }
+
+  if(host.includes("xn--")){
+    findings.push("النطاق يحتوي على صيغة Punycode");
+    score += 2;
+  }
+
+  if(host.split(".").length > 4){
+    findings.push("عدد كبير من النطاقات الفرعية");
+    score += 1;
+  }
+
+  if(url.username || url.password){
+    findings.push("الرابط يحتوي على بيانات دخول قبل اسم النطاق");
+    score += 3;
+  }
+
+  const suspiciousWords = [
+    "login","verify","secure","account","password",
+    "wallet","update","signin","bank"
+  ];
+
+  const combined = (host + url.pathname).toLowerCase();
+
+  const matched = suspiciousWords.filter(word=>combined.includes(word));
+
+  if(matched.length){
+    findings.push("كلمات تستحق المراجعة: "+matched.join(", "));
+    score += Math.min(matched.length,3);
+  }
+
+  if(url.hostname.length > 60){
+    findings.push("اسم النطاق طويل بشكل غير معتاد");
+    score += 1;
+  }
+
+  let rating = "مؤشرات قليلة";
+  if(score >= 6) rating = "مؤشرات خطر مرتفعة";
+  else if(score >= 3) rating = "مؤشرات تحتاج مراجعة";
+
+  const report = [
+    "URL: "+url.href,
+    "Hostname: "+host,
+    "Protocol: "+url.protocol,
+    "Risk indicators score: "+score,
+    "Assessment: "+rating,
+    "",
+    "Findings:",
+    findings.length ? findings.map(x=>"• "+x).join("\n") : "لم تظهر مؤشرات شائعة في الفحص.",
+    "",
+    "تنبيه: هذه نتيجة إرشادية وليست إثباتًا أن الرابط آمن أو ضار."
+  ].join("\n");
+
+  bmOutput("phishingResult",report);
+  bmRecord("Phishing Analysis",rating);
+}
+
+/* DNS LOOKUP */
+
+async function runDNS(){
+  const domain = bmValue("dnsInput");
+  const type = bmValue("dnsType");
+
+  if(!bmValidDomain(domain)){
+    bmOutput("dnsResult","أدخل اسم نطاق صحيح.");
+    return;
+  }
+
+  bmOutput("dnsResult","جارٍ طلب سجل DNS...");
+
+  try{
+    const url = "https://dns.google/resolve?name="+
+      encodeURIComponent(domain)+"&type="+encodeURIComponent(type);
+
+    const response = await bmFetch(url);
+    const data = await response.json();
+
+    if(!response.ok) throw new Error("DNS lookup failed");
+
+    const answers = data.Answer || [];
+
+    const report = [
+      "Domain: "+domain,
+      "Record: "+type,
+      "Status: "+data.Status,
+      "",
+      answers.length
+        ? answers.map(item=>"• "+item.data+" (TTL: "+item.TTL+")").join("\n")
+        : "لم يتم إرجاع سجلات لهذا النوع."
+    ].join("\n");
+
+    bmOutput("dnsResult",report);
+    bmRecord("DNS Lookup",domain+" / "+type);
+  }catch(error){
+    bmOutput("dnsResult",bmErrorMessage(error));
+  }
+}
+
+/* SUBNET CALCULATOR */
+
+function runSubnet(){
+  const ip = bmValue("subnetIP");
+  const cidr = Number(bmValue("subnetCIDR"));
+
+  if(!bmValidIPv4(ip) || !Number.isInteger(cidr) || cidr < 0 || cidr > 32){
+    bmOutput("subnetResult","تأكد من صحة IPv4 ومن أن CIDR بين 0 و32.");
+    return;
+  }
+
+  const octets = ip.split(".").map(Number);
+  const ipNumber = (
+    (octets[0] * 16777216) +
+    (octets[1] * 65536) +
+    (octets[2] * 256) +
+    octets[3]
+  ) >>> 0;
+
+  const mask = cidr === 0 ? 0 : (0xffffffff << (32-cidr)) >>> 0;
+  const network = (ipNumber & mask) >>> 0;
+  const broadcast = (network | (~mask >>> 0)) >>> 0;
+
+  function toIP(num){
+    return [
+      (num>>>24)&255,
+      (num>>>16)&255,
+      (num>>>8)&255,
+      num&255
+    ].join(".");
+  }
+
+  const total = Math.pow(2,32-cidr);
+  const usable = cidr >= 31 ? total : Math.max(0,total-2);
+
+  const report = [
+    "IP Address: "+ip,
+    "CIDR: /"+cidr,
+    "Subnet Mask: "+toIP(mask),
+    "Network Address: "+toIP(network),
+    "Broadcast Address: "+toIP(broadcast),
+    "Total Addresses: "+total,
+    "Usable Hosts (traditional): "+usable
+  ].join("\n");
+
+  bmOutput("subnetResult",report);
+  bmRecord("Subnet Calculator",ip+"/"+cidr);
+}
+
+/* PUBLIC IP */
+
+async function getPublicIP(){
+  bmOutput("publicIPResult","جارٍ اكتشاف عنوان IP العام...");
+
+  try{
+    const response = await bmFetch("https://api.ipify.org?format=json");
+    const data = await response.json();
+
+    if(!data.ip) throw new Error("No IP returned");
+
+    bmOutput("publicIPResult","Public IP: "+data.ip);
+    bmRecord("Public IP Check",data.ip);
+  }catch(error){
+    bmOutput("publicIPResult",bmErrorMessage(error));
+  }
+}
+
+/* HTTP SECURITY HEADERS */
+
+async function checkHeaders(){
+  const raw = bmValue("headersInput");
+  let url;
+
+  try{
+    url = new URL(raw);
+    if(!["http:","https:"].includes(url.protocol)) throw new Error();
+  }catch(error){
+    bmOutput("headersResult","أدخل رابط HTTP أو HTTPS صحيح.");
+    return;
+  }
+
+  bmOutput("headersResult","جارٍ محاولة قراءة ترويسات الموقع...");
+
+  try{
+    const response = await bmFetch(url.href,{method:"GET"});
+    const names = [
+      "strict-transport-security",
+      "content-security-policy",
+      "x-content-type-options",
+      "x-frame-options",
+      "referrer-policy",
+      "permissions-policy"
+    ];
+
+    const report = names.map(name=>{
+      const value = response.headers.get(name);
+      return name+": "+(value || "غير موجود أو غير مكشوف");
+    });
+
+    bmOutput("headersResult",
+      "HTTP Status: "+response.status+"\n"+
+      "Final URL: "+response.url+"\n\n"+
+      report.join("\n")+
+      "\n\nملاحظة: قد تخفي سياسة CORS بعض الترويسات."
+    );
+
+    bmRecord("HTTP Header Check",url.hostname);
+  }catch(error){
+    bmOutput("headersResult",
+      bmErrorMessage(error)+
+      "\nلا يمكن تجاوز CORS من JavaScript داخل المتصفح."
+    );
+  }
+}
+
+/* BASE64 */
+
+function base64Encode(){
+  try{
+    const value = bmValue("base64Input");
+    const bytes = new TextEncoder().encode(value);
+    let binary = "";
+
+    bytes.forEach(byte=>binary+=String.fromCharCode(byte));
+
+    const encoded = btoa(binary);
+    bmOutput("base64Result",encoded);
+    bmRecord("Base64 Encode","Text encoded");
+  }catch(error){
+    bmOutput("base64Result","تعذر تشفير النص.");
+  }
+}
+
+function base64Decode(){
+  try{
+    const value = bmValue("base64Input");
+    const binary = atob(value);
+    const bytes = Uint8Array.from(binary,char=>char.charCodeAt(0));
+    const decoded = new TextDecoder("utf-8",{fatal:true}).decode(bytes);
+
+    bmOutput("base64Result",decoded);
+    bmRecord("Base64 Decode","Text decoded");
+  }catch(error){
+    bmOutput("base64Result","النص ليس Base64 صالحًا أو لا يحتوي على UTF-8 صالح.");
+  }
+}
+
+/* SHA-256 */
+
+async function generateHash(){
+  const value = bmValue("hashInput");
+
+  if(!window.crypto?.subtle){
+    bmOutput("hashResult","SHA-256 يحتاج HTTPS أو بيئة متصفح آمنة.");
+    return;
+  }
+
+  try{
+    const bytes = new TextEncoder().encode(value);
+    const hash = await crypto.subtle.digest("SHA-256",bytes);
+
+    const hex = Array.from(new Uint8Array(hash))
+      .map(byte=>byte.toString(16).padStart(2,"0"))
+      .join("");
+
+    bmOutput("hashResult",hex);
+    bmRecord("SHA-256","Hash generated");
+  }catch(error){
+    bmOutput("hashResult","تعذر إنشاء البصمة.");
+  }
+}
+
+/* CAESAR CIPHER */
+
+function runCaesar(){
+  const text = bmValue("caesarInput");
+  const shift = Number(bmValue("caesarShift"));
+
+  if(!Number.isInteger(shift)){
+    bmOutput("caesarResult","أدخل مقدار إزاحة صحيح.");
+    return;
+  }
+
+  const result = text.replace(/[a-z]/gi,char=>{
+    const base = char === char.toUpperCase() ? 65 : 97;
+    return String.fromCharCode(
+      ((char.charCodeAt(0)-base+shift%26+26)%26)+base
+    );
+  });
+
+  bmOutput("caesarResult",result);
+  bmRecord("Caesar Cipher","Text transformed");
+}
+
+/* QR GENERATOR */
+
+function generateQR(){
+  const value = bmValue("qrInput");
+
+  if(!value){
+    bmOutput("qrResult","اكتب نصًا أو رابطًا أولًا.");
+    return;
+  }
+
+  const result = bmEl("qrResult");
+  if(!result) return;
+
+  result.replaceChildren();
+
+  const image = document.createElement("img");
+  image.className = "qr-preview";
+  image.alt = "Generated QR Code";
+  image.src = "https://quickchart.io/qr?size=250&text="+encodeURIComponent(value);
+
+  image.onerror = ()=>{
+    result.textContent = "تعذر تحميل صورة QR. تحقق من اتصال الإنترنت.";
+  };
+
+  result.appendChild(image);
+
+  const label = document.createElement("div");
+  label.textContent = "QR CONTENT: "+value;
+  result.appendChild(label);
+
+  bmRecord("QR Generator","QR requested");
+}
+
+/* HISTORY */
+
+function loadHistory(){
+  try{
+    const history = JSON.parse(localStorage.getItem(BM_HISTORY_KEY) || "[]");
+    const result = bmEl("historyResult");
+
+    if(!result) return;
+
+    if(!history.length){
+      result.textContent = "لا توجد عمليات محفوظة حتى الآن.";
+      return;
+    }
+
+    result.textContent = history.map((item,index)=>{
+      return [
+        (index+1)+". "+item.operation,
+        "Details: "+item.details,
+        "Time: "+new Date(item.time).toLocaleString()
+      ].join("\n");
+    }).join("\n\n---------------------\n\n");
+  }catch(error){
+    bmOutput("historyResult","تعذر قراءة سجل العمليات.");
+  }
+}
+
+function clearHistory(){
+  if(!confirm("هل تريد حذف سجل العمليات المحفوظ؟")) return;
+
+  localStorage.removeItem(BM_HISTORY_KEY);
+  bmOutput("historyResult","تم مسح سجل العمليات المحلي.");
+  bmLog("Local history cleared");
+}
+
+/* THREAT INTELLIGENCE */
+
+async function bmLoadThreats(){
+  bmOutput("threatResult","جارٍ محاولة تحميل مصدر التهديدات العام...");
+
+  try{
+    const response = await bmFetch(
+      "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      {},
+      18000
+    );
+
+    if(!response.ok) throw new Error("Feed unavailable");
+
+    const data = await response.json();
+    const vulnerabilities = data.vulnerabilities || [];
+
+    const latest = vulnerabilities.slice(0,12);
+
+    const report = latest.map(item=>{
+      return [
+        "CVE: "+item.cveID,
+        "Vendor: "+item.vendorProject,
+        "Product: "+item.product,
+        "Name: "+item.vulnerabilityName,
+        "Due Date: "+item.dueDate
+      ].join("\n");
+    }).join("\n\n----------------\n\n");
+
+    bmOutput("threatResult",
+      "Source: CISA KEV\n"+
+      "Records available: "+vulnerabilities.length+
+      "\n\n"+(report || "No records returned.")
+    );
+
+    bmRecord("Threat Intelligence","CISA public feed");
+  }catch(error){
+    bmOutput("threatResult",bmErrorMessage(error));
+  }
+}
+
+/* DIGITAL FORENSICS */
+
+async function bmAnalyzeFile(){
+  const file = bmEl("forensicFile")?.files?.[0];
+
+  if(!file){
+    bmOutput("forensicResult","اختر ملفًا أولًا.");
+    return;
+  }
+
+  let report = [
+    "File Name: "+file.name,
+    "File Size: "+file.size+" bytes",
+    "MIME Type: "+(file.type || "Unknown"),
+    "Last Modified: "+new Date(file.lastModified).toLocaleString()
+  ];
+
+  if(window.crypto?.subtle){
+    try{
+      const buffer = await file.arrayBuffer();
+      const digest = await crypto.subtle.digest("SHA-256",buffer);
+      const hash = Array.from(new Uint8Array(digest))
+        .map(byte=>byte.toString(16).padStart(2,"0")).join("");
+
+      report.push("SHA-256: "+hash);
+    }catch(error){
+      report.push("SHA-256: Could not calculate");
+    }
+  }else{
+    report.push("SHA-256: Requires secure browser context");
+  }
+
+  report.push("Note: Analysis was performed locally in this browser.");
+
+  bmOutput("forensicResult",report.join("\n"));
+  bmRecord("File Analysis",file.name);
+}
+
+/* SECURITY LAB */
+
+function bmInspectText(){
+  const value = bmValue("labText");
+
+  const lines = value ? value.split(/\r?\n/).length : 0;
+  const words = value.trim() ? value.trim().split(/\s+/).length : 0;
+
+  const report = [
+    "Characters: "+value.length,
+    "Words: "+words,
+    "Lines: "+lines,
+    "Contains URL: "+(/https?:\/\//i.test(value) ? "Yes" : "No"),
+    "Contains Email: "+(/[^\s@]+@[^\s@]+\.[^\s@]+/.test(value) ? "Yes" : "No")
+  ].join("\n");
+
+  bmOutput("labResult",report);
+  bmRecord("Text Inspector","Text analyzed locally");
+}
+
+function bmValidateIP(){
+  const ip = bmValue("labIP");
+
+  bmOutput("labIPResult",
+    bmValidIPv4(ip)
+      ? "IPv4 address format is valid."
+      : "Invalid IPv4 address format."
+  );
+
+  bmRecord("IP Validator",ip);
+}
+
+/* TERMINAL */
+
+function bmRunTerminal(){
+  const input = bmEl("terminalCommand");
+  const output = bmEl("bmTerminal");
+
+  if(!input || !output) return;
+
+  const command = input.value.trim().toLowerCase();
+  input.value = "";
+
+  if(!command) return;
+
+  function print(text){
+    output.textContent += "\n> "+text;
+    output.scrollTop = output.scrollHeight;
+  }
+
+  print(command);
+
+  const commands = {
+    help:"Available commands: help, status, time, date, clear, tools, network, version",
+    status:"BLACK MATRIX PRO: ONLINE — DEFENSIVE MODE",
+    time:"Local time: "+new Date().toLocaleTimeString(),
+    date:"Date: "+new Date().toLocaleDateString(),
+    version:"BLACK MATRIX PRO VERSION 3.0",
+    tools:"IP, SSL, DNS, URL, CRYPTO, QR, FORENSICS, PASSWORD",
+    network:"Browser network status: "+(navigator.onLine ? "ONLINE" : "OFFLINE"),
+    clear:"__CLEAR__"
+  };
+
+  if(command === "clear"){
+    output.textContent = "BLACK MATRIX TERMINAL\nScreen cleared.";
+  }else{
+    print(commands[command] || "Unknown command. Type help.");
+  }
+
+  bmRecord("Terminal Command",command);
+}
+
+/* PASSWORD GENERATOR */
+
+function bmRandomInt(max){
+  if(!window.crypto?.getRandomValues){
+    throw new Error("Secure random generator unavailable");
+  }
+
+  const range = 0x100000000;
+  const limit = range - (range % max);
+  const array = new Uint32Array(1);
+  let value;
+
+  do{
+    crypto.getRandomValues(array);
+    value = array[0];
+  }while(value >= limit);
+
+  return value % max;
+}
+
+function generatePassword(){
+  const length = Number(bmValue("passwordLength"));
+
+  if(!Number.isInteger(length) || length < 8 || length > 64){
+    bmOutput("passwordResult","الطول يجب أن يكون بين 8 و64.");
+    return;
+  }
+
+  let groups = [];
+
+  if(bmEl("passUpper")?.checked) groups.push("ABCDEFGHJKLMNPQRSTUVWXYZ");
+  if(bmEl("passLower")?.checked) groups.push("abcdefghijkmnopqrstuvwxyz");
+  if(bmEl("passNumbers")?.checked) groups.push("23456789");
+  if(bmEl("passSymbols")?.checked) groups.push("!@#$%^&*()-_=+");
+
+  if(!groups.length){
+    bmOutput("passwordResult","اختر نوعًا واحدًا على الأقل.");
+    return;
+  }
+
+  try{
+    const all = groups.join("");
+    const chars = groups.map(group=>group[bmRandomInt(group.length)]);
+
+    while(chars.length < length){
+      chars.push(all[bmRandomInt(all.length)]);
+    }
+
+    for(let i=chars.length-1;i>0;i--){
+      const j = bmRandomInt(i+1);
+      [chars[i],chars[j]] = [chars[j],chars[i]];
+    }
+
+    bmOutput("passwordResult",chars.join(""));
+    bmRecord("Password Generator","Password generated locally");
+  }catch(error){
+    bmOutput("passwordResult","تعذر استخدام مولد الأرقام العشوائية الآمن في هذا المتصفح.");
+  }
+}
+
+/* URL ANALYZER */
+
+function bmAnalyzeURL(){
+  const raw = bmValue("urlInput");
+
+  if(!raw){
+    bmOutput("urlResult","أدخل رابطًا أولًا.");
+    return;
+  }
+
+  try{
+    const url = new URL(raw.includes("://") ? raw : "https://"+raw);
+
+    const report = [
+      "Full URL: "+url.href,
+      "Protocol: "+url.protocol,
+      "Hostname: "+url.hostname,
+      "Port: "+(url.port || "Default"),
+      "Path: "+url.pathname,
+      "Query: "+(url.search || "None"),
+      "Fragment: "+(url.hash || "None"),
+      "Username present: "+(!!url.username),
+      "Password present: "+(!!url.password),
+      "HTTPS: "+(url.protocol === "https:" ? "Yes" : "No")
+    ].join("\n");
+
+    bmOutput("urlResult",report);
+    bmRecord("URL Analyzer",url.hostname);
+  }catch(error){
+    bmOutput("urlResult","الرابط غير صالح.");
+  }
+}
+
+/* STARTUP */
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const count = bmEl("toolCount");
+  if(count) count.textContent = document.querySelectorAll(".tool-card").length;
+
+  bmLog("Core engine initialized");
+  bmLog("Defensive analysis modules loaded");
+});
+
+/* END PART 3 */
+</script>
+
+<!-- ================= PART 4 / 4 ================= -->
+
+<style>
+/* FINAL VISUAL EFFECTS */
+
+.tool-card,.stat,.panel,.screen-box{
+  position:relative;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+
+.tool-card:hover,.screen-box:hover{
+  border-color:var(--green);
+}
+
+.tool-card:active,.btn:active{
+  transform:scale(.97);
+}
+
+.tool-card:focus-visible,.btn:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+}
+
+.topbar{
+  box-shadow:0 5px 25px #0008;
+}
+
+.brand-icon{
+  animation:brandGlow 3s infinite alternate;
+}
+
+@keyframes brandGlow{
+  from{box-shadow:0 0 5px #00ff8844}
+  to{box-shadow:0 0 20px #00ff88,0 0 35px #00ff8844}
+}
+
+.hero h2{
+  text-shadow:0 0 12px #00ff8866;
+}
+
+.stat strong{
+  text-shadow:0 0 12px #00ff8844;
+}
+
+.terminal{
+  position:relative;
+}
+
+.terminal:after{
+  content:"";
+  display:inline-block;
+  width:7px;height:13px;
+  background:var(--green);
+  margin-inline-start:5px;
+  animation:cursorBlink .8s infinite;
+}
+
+@keyframes cursorBlink{
+  50%{opacity:0}
+}
+
+.tool-screen{
+  box-shadow:0 0 35px #00ff8809;
+}
+
+.screen-result{
+  overflow-x:auto;
+}
+
+body.light-mode{
+  --bg:#eaf6ef;
+  --panel:#fff;
+  --panel2:#f2fff7;
+  --text:#123b27;
+  --muted:#547763;
+  --line:rgba(0,120,65,.25);
+}
+
+body.light-mode .topbar{
+  background:rgba(240,255,245,.94);
+}
+
+body.light-mode .tool-card,
+body.light-mode .stat,
+body.light-mode .panel,
+body.light-mode .screen-box,
+body.light-mode .tool-screen{
+  background:#f5fff8;
+  color:#123b27;
+}
+
+body.light-mode input,
+body.light-mode textarea,
+body.light-mode select{
+  background:#fff;color:#064b29;
+}
+
+body.light-mode .terminal{
+  background:#06120b;color:#00ff88;
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+
+<script>
+/* MATRIX BACKGROUND */
+
+(function(){
+  const canvas = document.getElementById("matrix");
+  if(!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  if(!ctx) return;
+
+  const chars = "01アイウエオカキクケコサシスセソ";
+  let columns = 0;
+  let drops = [];
+  let frame = 0;
+
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1,2);
+    canvas.width = Math.floor(window.innerWidth*dpr);
+    canvas.height = Math.floor(window.innerHeight*dpr);
+    canvas.style.width = window.innerWidth+"px";
+    canvas.style.height = window.innerHeight+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+
+    columns = Math.ceil(window.innerWidth/17);
+    drops = Array.from({length:columns},()=>Math.random()*-50);
+  }
+
+  function draw(){
+    ctx.fillStyle="rgba(2,8,6,0.09)";
+    ctx.fillRect(0,0,window.innerWidth,window.innerHeight);
+
+    ctx.font="13px monospace";
+    ctx.fillStyle="#00ff88";
+
+    for(let i=0;i<drops.length;i++){
+      const char=chars[Math.floor(Math.random()*chars.length)];
+      const x=i*17;
+      const y=drops[i]*17;
+
+      ctx.fillText(char,x,y);
+
+      if(y>window.innerHeight && Math.random()>.975){
+        drops[i]=0;
+      }
+
+      drops[i]+=.65;
+    }
+
+    frame=requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener("resize",resize);
+  draw();
+
+  document.addEventListener("visibilitychange",()=>{
+    if(document.hidden){
+      cancelAnimationFrame(frame);
+    }else{
+      cancelAnimationFrame(frame);
+      draw();
+    }
+  });
+})();
+
+/* LANGUAGE SWITCH */
+
+let bmLanguage = localStorage.getItem("bm_language") || "ar";
+
+function toggleLanguage(){
+  bmLanguage = bmLanguage === "ar" ? "en" : "ar";
+
+  try{
+    localStorage.setItem("bm_language",bmLanguage);
+  }catch(error){}
+
+  applyLanguage();
+}
+
+function applyLanguage(){
+  const english = bmLanguage === "en";
+
+  document.documentElement.lang = english ? "en" : "ar";
+  document.documentElement.dir = english ? "ltr" : "rtl";
+  document.body.dir = english ? "ltr" : "rtl";
+
+  const hero = document.getElementById("heroText");
+  if(hero){
+    hero.textContent = english
+      ? "Educational defensive cybersecurity platform. Analyze data, inspect links, and explore network tools from one dashboard."
+      : "منصة أدوات أمن سيبراني تعليمية وتحليلية. اختبر المدخلات، حلّل البيانات، وتابع النتائج من لوحة واحدة.";
+  }
+
+  const heading = document.getElementById("toolsHeading");
+  if(heading){
+    heading.textContent = english
+      ? "TOOL CENTER"
+      : "مركز الأدوات / TOOL CENTER";
+  }
+
+  const langBtn = document.getElementById("langBtn");
+  if(langBtn) langBtn.textContent = english ? "AR / EN" : "EN / AR";
+
+  const backToTools = document.querySelector(".top-actions .btn:nth-child(2)");
+  if(backToTools) backToTools.textContent = english ? "TOOLS" : "الأدوات";
+
+  const clearBtn = document.querySelector(".top-actions .btn:nth-child(3)");
+  if(clearBtn) clearBtn.textContent = english ? "CLEAR SCREEN" : "مسح الشاشة";
+}
+
+/* VISUAL STATUS */
+
+function bmUpdateOnlineStatus(){
+  const status = document.getElementById("systemStatus");
+  if(!status) return;
+
+  status.textContent = navigator.onLine
+    ? "واجهة النظام جاهزة — الاتصال متاح"
+    : "النظام يعمل محليًا — لا يوجد اتصال";
+}
+
+window.addEventListener("online",bmUpdateOnlineStatus);
+window.addEventListener("offline",bmUpdateOnlineStatus);
+
+/* SAFETY: DO NOT EXECUTE USER INPUT AS CODE */
+
+function bmInitializeFinal(){
+  applyLanguage();
+  bmUpdateOnlineStatus();
+
+  const screens = document.querySelectorAll(".tool-screen");
+  screens.forEach(screen=>{
+    screen.setAttribute("aria-live","polite");
+  });
+
+  const buttons = document.querySelectorAll(".tool-card");
+  buttons.forEach(button=>{
+    button.setAttribute("type","button");
+  });
+
+  const history = document.getElementById("historyResult");
+  if(history) history.textContent = "لا توجد عمليات معروضة.";
+
+  if(typeof bmLog === "function"){
+    bmLog("Visual interface initialized");
+    bmLog("BLACK MATRIX PRO ready");
+  }
+}
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded",bmInitializeFinal);
+}else{
+  bmInitializeFinal();
+}
+
+/* FINAL PART */
+</script>
+
+</main>
+</body>
+</html>
+<!-- ================ END BLACK MATRIX PRO ================ -->
