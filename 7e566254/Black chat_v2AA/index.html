@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>BLACK CHAT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">B</div>
+      <div>
+        <h2>BLACK CHAT</h2>
+        <small>PRIVATE MESSAGING</small>
+      </div>
+    </div>
+    <button id="profileBtn" class="icon-btn">👤</button>
+  </header>
+
+  <main>
+
+    <!-- تسجيل الدخول -->
+    <section id="authScreen" class="screen">
+      <div class="auth-card">
+        <div class="big-logo">B</div>
+        <h1>BLACK CHAT</h1>
+        <p>مرحباً بك في عالم المحادثات الخاصة</p>
+
+        <div id="phoneStep">
+          <input id="phoneInput" type="tel"
+            placeholder="+201xxxxxxxxx">
+          <div id="recaptcha-container"></div>
+          <button id="sendCodeBtn" class="main-btn">
+            إرسال كود التحقق
+          </button>
+        </div>
+
+        <div id="codeStep" hidden>
+          <input id="codeInput" inputmode="numeric"
+            placeholder="كود التحقق">
+          <button id="verifyCodeBtn" class="main-btn">
+            تأكيد الدخول
+          </button>
+        </div>
+
+        <p id="authMessage"></p>
+      </div>
+    </section>
+
+    <!-- التطبيق -->
+    <section id="mainScreen" class="screen" hidden>
+
+      <div class="welcome">
+        <div>
+          <h2 id="welcomeName">أهلاً بك</h2>
+          <p>ابدأ محادثتك الآن</p>
+        </div>
+        <span class="online-dot"></span>
+      </div>
+
+      <div class="search-box">
+        <input id="searchInput"
+          placeholder="ابحث برقم الهاتف أو الاسم">
+        <button id="searchBtn">⌕</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="chats">المحادثات</button>
+        <button class="tab" data-tab="groups">الجروبات</button>
+        <button class="tab" data-tab="stories">الحالات</button>
+      </div>
+
+      <div id="chatsTab" class="tab-content">
+        <div class="section-title">
+          <h3>محادثاتك</h3>
+          <button id="newChatBtn">＋</button>
+        </div>
+        <div id="chatList"></div>
+      </div>
+
+      <div id="groupsTab" class="tab-content" hidden>
+        <div class="section-title">
+          <h3>جروبات BLACK CHAT</h3>
+          <button id="createGroupBtn">＋</button>
+        </div>
+        <div id="groupList"></div>
+      </div>
+
+      <div id="storiesTab" class="tab-content" hidden>
+        <div class="section-title">
+          <h3>الحالات</h3>
+          <button id="addStoryBtn">＋</button>
+        </div>
+        <div id="storyList"></div>
+      </div>
+
+    </section>
+
+    <!-- شاشة المحادثة -->
+    <section id="chatScreen" class="screen" hidden>
+      <div class="chat-header">
+        <button id="backBtn">←</button>
+        <div>
+          <h3 id="chatTitle">المحادثة</h3>
+          <small id="chatStatus">متصل</small>
+        </div>
+        <button id="callBtn">📞</button>
+        <button id="chatMoreBtn">⋮</button>
+      </div>
+
+      <div id="messages" class="messages"></div>
+
+      <div class="message-tools">
+        <button id="attachBtn">📎</button>
+        <input id="messageInput" placeholder="اكتب رسالتك...">
+        <button id="sendMessageBtn">➤</button>
+        <input type="file" id="fileInput" hidden>
+      </div>
+    </section>
+
+    <!-- إنشاء جروب -->
+    <section id="createGroupScreen" class="screen" hidden>
+      <div class="page-header">
+        <button id="cancelGroupBtn">رجوع</button>
+        <h3>إنشاء جروب جديد</h3>
+      </div>
+
+      <div class="form-card">
+        <label>اسم الجروب</label>
+        <input id="groupName" placeholder="اسم الجروب">
+
+        <label>وصف الجروب</label>
+        <textarea id="groupDescription"
+          placeholder="اكتب وصف الجروب"></textarea>
+
+        <label>صورة الجروب</label>
+        <input id="groupImage" type="file" accept="image/*">
+
+        <button id="confirmCreateGroup" class="main-btn">
+          إنشاء الجروب
+        </button>
+      </div>
+    </section>
+
+    <!-- الملف الشخصي -->
+    <section id="profileScreen" class="screen" hidden>
+      <div class="page-header">
+        <button id="closeProfileBtn">رجوع</button>
+        <h3>الملف الشخصي</h3>
+      </div>
+
+      <div class="form-card">
+        <input id="displayName" placeholder="اسمك">
+        <input id="userBio" placeholder="نبذة عنك">
+        <input id="avatarInput" type="file" accept="image/*">
+        <button id="saveProfileBtn" class="main-btn">
+          حفظ التعديلات
+        </button>
+        <button id="logoutBtn" class="danger-btn">
+          تسجيل الخروج
+        </button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
