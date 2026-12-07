@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>BLACK CHAT</title>
+<style>
+
+:root {
+  --bg: #080808;
+  --panel: #111111;
+  --panel2: #191919;
+  --gold: #d6ad55;
+  --text: #ffffff;
+  --muted: #999999;
+  --border: #292929;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#app {
+  max-width: 650px;
+  min-height: 100vh;
+  margin: auto;
+  background: var(--bg);
+}
+
+.topbar {
+  height: 75px;
+  padding: 12px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: #0c0c0c;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand h2 {
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.brand small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.brand-icon, .big-logo {
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  font-weight: bold;
+  box-shadow: 0 0 15px #d6ad5540;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  font-size: 25px;
+}
+
+.icon-btn, .section-title button {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: var(--gold);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.screen {
+  padding: 18px;
+}
+
+.auth-card {
+  margin: 65px auto;
+  padding: 25px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  text-align: center;
+}
+
+.big-logo {
+  width: 85px;
+  height: 85px;
+  border-radius: 22px;
+  font-size: 55px;
+  margin: 0 auto 20px;
+}
+
+.auth-card h1 {
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.auth-card p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  background: #090909;
+  border: 1px solid var(--border);
+  color: white;
+  border-radius: 10px;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--gold);
+}
+
+.main-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 10px;
+  color: #090909;
+  background: var(--gold);
+  font-weight: bold;
+}
+
+.danger-btn {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border: 1px solid #a33;
+  background: #281010;
+  color: #ff7777;
+  border-radius: 10px;
+}
+
+.welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 0;
+}
+
+.welcome h2 {
+  color: var(--gold);
+}
+
+.welcome p, .chat-header small {
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.online-dot {
+  width: 11px;
+  height: 11px;
+  background: #20d878;
+  border-radius: 50%;
+}
+
+.search-box {
+  display: flex;
+  gap: 7px;
+}
+
+.search-box button {
+  width: 50px;
+  background: var(--gold);
+  border: 0;
+  border-radius: 10px;
+  font-size: 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px 5px;
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.tab.active {
+  background: #302514;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.section-title h3 {
+  color: var(--gold);
+}
+
+.tab-content {
+  min-height: 300px;
+}
+
+.chat-header, .page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-header button, .page-header button {
+  color: var(--gold);
+  background: var(--panel2);
+  border: 0;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.chat-header div {
+  flex: 1;
+}
+
+.messages {
+  height: 65vh;
+  overflow-y: auto;
+  padding: 15px 0;
+}
+
+.message-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.message-tools button {
+  padding: 12px;
+  background: var(--panel2);
+  color: var(--gold);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.message-tools input {
+  flex: 1;
+  min-width: 0;
+}
+
+.form-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+.form-card label {
+  display: block;
+  color: var(--gold);
+  margin-top: 12px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: #080808;
+  padding: 12px 20px;
+  border-radius: 10px;
+  display: none;
+  z-index: 100;
+  max-width: 90%;
+  text-align: center;
+}
+
+@media (min-width: 650px) {
+  #app {
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+}
+
+/* عناصر المحادثات والرسائل */
+#chatList, #groupList { display: grid; gap: 10px; }
+.chat-item, .group-item {
+  width: 100%; text-align: right; padding: 14px; border-radius: 12px;
+  color: var(--text); background: var(--panel); border: 1px solid var(--border);
+  transition: .2s ease;
+}
+.chat-item:active, .group-item:active { border-color: var(--gold); transform: scale(.99); }
+.chat-item strong, .group-item strong { display:block; color:var(--gold); margin-bottom:6px; }
+.chat-item p, .group-item p { color:var(--muted); overflow-wrap:anywhere; }
+.message { max-width: 82%; margin: 8px 0; padding: 10px 13px; border-radius: 13px; overflow-wrap:anywhere; }
+.message.sent { margin-right:auto; background:#302514; border:1px solid #6d542b; }
+.message.received { margin-left:auto; background:var(--panel2); border:1px solid var(--border); }
+.message-sender { display:block; color:var(--gold); margin-bottom:5px; }
+.message-text { white-space:pre-wrap; line-height:1.6; }
+#authMessage { margin-top:12px; color:var(--gold); overflow-wrap:anywhere; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">B</div>
+      <div>
+        <h2>BLACK CHAT</h2>
+        <small>PRIVATE MESSAGING</small>
+      </div>
+    </div>
+    <button id="profileBtn" class="icon-btn">👤</button>
+  </header>
+
+  <main>
+
+    <!-- تسجيل الدخول -->
+    <section id="authScreen" class="screen">
+      <div class="auth-card">
+        <div class="big-logo">B</div>
+        <h1>BLACK CHAT</h1>
+        <p>مرحباً بك في عالم المحادثات الخاصة</p>
+
+        <div id="emailAuthForm">
+          <input id="displayNameInput" type="text" autocomplete="name"
+            placeholder="اسمك" hidden>
+          <input id="emailInput" type="email" autocomplete="email"
+            placeholder="البريد الإلكتروني" required>
+          <input id="passwordInput" type="password" autocomplete="current-password"
+            placeholder="كلمة المرور" required>
+          <button id="authSubmitBtn" class="main-btn" type="button">
+            تسجيل الدخول
+          </button>
+          <button id="toggleAuthModeBtn" class="icon-btn" type="button" style="width:100%;margin-top:10px">
+            إنشاء حساب جديد
+          </button>
+          <button id="resetPasswordBtn" class="icon-btn" type="button" style="width:100%;margin-top:10px">
+            نسيت كلمة المرور؟
+          </button>
+        </div>
+
+        <p id="authMessage" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- التطبيق -->
+    <section id="mainScreen" class="screen" hidden>
+
+      <div class="welcome">
+        <div>
+          <h2 id="welcomeName">أهلاً بك</h2>
+          <p>ابدأ محادثتك الآن</p>
+        </div>
+        <span class="online-dot"></span>
+      </div>
+
+      <div class="search-box">
+        <input id="searchInput"
+          placeholder="ابحث باسم المستخدم أو رقم الهاتف">
+        <button id="searchBtn">⌕</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="chats">المحادثات</button>
+        <button class="tab" data-tab="groups">الجروبات</button>
+        <button class="tab" data-tab="stories">الحالات</button>
+      </div>
+
+      <div id="chatsTab" class="tab-content">
+        <div class="section-title">
+          <h3>محادثاتك</h3>
+          <button id="newChatBtn">＋</button>
+        </div>
+        <div id="chatList"></div>
+      </div>
+
+      <div id="groupsTab" class="tab-content" hidden>
+        <div class="section-title">
+          <h3>جروبات BLACK CHAT</h3>
+          <button id="createGroupBtn">＋</button>
+        </div>
+        <div id="groupList"></div>
+      </div>
+
+      <div id="storiesTab" class="tab-content" hidden>
+        <div class="section-title">
+          <h3>الحالات</h3>
+          <button id="addStoryBtn">＋</button>
+        </div>
+        <div id="storyList"></div>
+      </div>
+
+    </section>
+
+    <!-- شاشة المحادثة -->
+    <section id="chatScreen" class="screen" hidden>
+      <div class="chat-header">
+        <button id="backBtn">←</button>
+        <div>
+          <h3 id="chatTitle">المحادثة</h3>
+          <small id="chatStatus">متصل</small>
+        </div>
+        <button id="callBtn">📞</button>
+        <button id="chatMoreBtn">⋮</button>
+      </div>
+
+      <div id="messages" class="messages"></div>
+
+      <div class="message-tools">
+        <button id="attachBtn">📎</button>
+        <input id="messageInput" placeholder="اكتب رسالتك...">
+        <button id="sendMessageBtn">➤</button>
+        <input type="file" id="fileInput" hidden>
+      </div>
+    </section>
+
+    <!-- إنشاء جروب -->
+    <section id="createGroupScreen" class="screen" hidden>
+      <div class="page-header">
+        <button id="cancelGroupBtn">رجوع</button>
+        <h3>إنشاء جروب جديد</h3>
+      </div>
+
+      <div class="form-card">
+        <label>اسم الجروب</label>
+        <input id="groupName" placeholder="اسم الجروب">
+
+        <label>وصف الجروب</label>
+        <textarea id="groupDescription"
+          placeholder="اكتب وصف الجروب"></textarea>
+
+        <label>صورة الجروب</label>
+        <input id="groupImage" type="file" accept="image/*">
+
+        <button id="confirmCreateGroup" class="main-btn">
+          إنشاء الجروب
+        </button>
+      </div>
+    </section>
+
+    <!-- الملف الشخصي -->
+    <section id="profileScreen" class="screen" hidden>
+      <div class="page-header">
+        <button id="closeProfileBtn">رجوع</button>
+        <h3>الملف الشخصي</h3>
+      </div>
+
+      <div class="form-card">
+        <input id="displayName" placeholder="اسمك">
+        <input id="userBio" placeholder="نبذة عنك">
+        <input id="avatarInput" type="file" accept="image/*">
+        <button id="saveProfileBtn" class="main-btn">
+          حفظ التعديلات
+        </button>
+        <button id="logoutBtn" class="danger-btn">
+          تسجيل الخروج
+        </button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut, updateProfile } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getDatabase, ref, set, get, update, push, onValue, remove, serverTimestamp, query, orderByChild, equalTo, startAt, endAt, limitToFirst } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDNyDkZ2gb7-l_c6Ep-mEOdUSJGyMQQ5jQ",
+  authDomain: "black-chat-4372f.firebaseapp.com",
+  databaseURL: "https://black-chat-4372f-default-rtdb.firebaseio.com",
+  projectId: "black-chat-4372f",
+  storageBucket: "black-chat-4372f.firebasestorage.app",
+  messagingSenderId: "593965173956",
+  appId: "1:593965173956:web:9343afcce0f2c6fc664d91"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const database = getDatabase(
+  app,
+  "https://black-chat-4372f-default-rtdb.firebaseio.com"
+);
+
+/* =====================================
+   BLACK CHAT DATABASE SYSTEM
+===================================== */
+
+function normalizeName(name) {
+  return String(name || "مستخدم").trim().toLowerCase();
+}
+
+function requireUser() {
+  const user = auth.currentUser;
+
+  if (!user) {
+    throw new Error("يجب تسجيل الدخول أولاً");
+  }
+
+  return user;
+}
+
+/* حفظ بيانات المستخدم */
+
+async function saveUser(uid, data = {}) {
+  const user = requireUser();
+
+  if (user.uid !== uid) {
+    throw new Error("غير مسموح بحفظ بيانات مستخدم آخر");
+  }
+
+  const displayName =
+    data.displayName || user.displayName || "مستخدم";
+
+  await set(ref(database, `users/${uid}`), {
+    ...data,
+    uid,
+    updatedAt: serverTimestamp()
+  });
+
+  await set(ref(database, `publicProfiles/${uid}`), {
+    uid,
+    displayName,
+    searchName: normalizeName(displayName),
+    email: data.email || user.email || "",
+    phoneNumber: data.phoneNumber || user.phoneNumber || "",
+    updatedAt: serverTimestamp()
+  });
+}
+
+/* قراءة بيانات المستخدم */
+
+async function getUser(uid) {
+  requireUser();
+
+  const snapshot = await get(ref(database, `users/${uid}`));
+
+  return snapshot.exists() ? snapshot.val() : null;
+}
+
+/* تحديث بيانات المستخدم */
+
+async function updateUser(uid, data = {}) {
+  const user = requireUser();
+
+  if (user.uid !== uid) {
+    throw new Error("غير مسموح بتعديل بيانات مستخدم آخر");
+  }
+
+  await update(ref(database, `users/${uid}`), {
+    ...data,
+    updatedAt: serverTimestamp()
+  });
+
+  const publicData = {
+    updatedAt: serverTimestamp()
+  };
+
+  if (data.displayName !== undefined) {
+    publicData.displayName = data.displayName;
+    publicData.searchName = normalizeName(data.displayName);
+  }
+
+  if (data.phoneNumber !== undefined) {
+    publicData.phoneNumber = data.phoneNumber;
+  }
+  if (data.email !== undefined) {
+    publicData.email = data.email;
+  }
+
+  await update(ref(database, `publicProfiles/${uid}`), publicData);
+}
+
+/* البحث برقم الهاتف */
+
+async function findUserByPhone(phone) {
+  requireUser();
+
+  const cleanPhone = String(phone || "").trim().replace(/\s/g, "");
+
+  if (!cleanPhone) return null;
+
+  const searchQuery = query(
+    ref(database, "publicProfiles"),
+    orderByChild("phoneNumber"),
+    equalTo(cleanPhone),
+    limitToFirst(1)
+  );
+
+  const snapshot = await get(searchQuery);
+
+  if (!snapshot.exists()) return null;
+
+  const users = snapshot.val();
+  const uid = Object.keys(users)[0];
+
+  return users[uid];
+}
+
+/* البحث بالاسم */
+
+async function searchUsersByName(name) {
+  requireUser();
+
+  const searchName = normalizeName(name);
+
+  if (!searchName || searchName === "مستخدم") {
+    return [];
+  }
+
+  const searchQuery = query(
+    ref(database, "publicProfiles"),
+    orderByChild("searchName"),
+    startAt(searchName),
+    endAt(searchName + "\uf8ff"),
+    limitToFirst(20)
+  );
+
+  const snapshot = await get(searchQuery);
+
+  if (!snapshot.exists()) return [];
+
+  return Object.values(snapshot.val());
+}
+
+/* إنشاء محادثة خاصة */
+
+async function createChat(otherUid) {
+  const user = requireUser();
+
+  if (!otherUid || otherUid === user.uid) {
+    throw new Error("المستخدم غير صحيح");
+  }
+
+  const ids = [user.uid, otherUid].sort();
+  const chatId = ids.join("__");
+
+  const chatRef = ref(database, `chats/${chatId}`);
+
+  await update(chatRef, {
+    [`participants/${user.uid}`]: true,
+    [`participants/${otherUid}`]: true,
+    updatedAt: serverTimestamp()
+  });
+
+  await Promise.all([
+    set(ref(database, `userChats/${user.uid}/${chatId}`), true),
+    set(ref(database, `userChats/${otherUid}/${chatId}`), true)
+  ]);
+
+  return chatId;
+}
+
+/* إرسال رسالة خاصة */
+
+async function sendMessage(chatId, message) {
+  const user = requireUser();
+
+  if (!chatId || typeof chatId !== "string") {
+    throw new Error("المحادثة غير صحيحة");
+  }
+
+  const text = String(message || "").trim();
+
+  if (!text) {
+    throw new Error("اكتب رسالة أولاً");
+  }
+
+  if (text.length > 5000) {
+    throw new Error("الرسالة طويلة جداً");
+  }
+
+  const chatSnapshot = await get(
+    ref(database, `chats/${chatId}/participants/${user.uid}`)
+  );
+
+  if (!chatSnapshot.exists() || chatSnapshot.val() !== true) {
+    throw new Error("أنت لست عضواً في هذه المحادثة");
+  }
+
+  const messageRef = push(ref(database, `messages/${chatId}`));
+
+  await set(messageRef, {
+    senderId: user.uid,
+    text,
+    type: "text",
+    createdAt: serverTimestamp()
+  });
+
+  await update(ref(database, `chats/${chatId}`), {
+    lastMessage: text,
+    updatedAt: serverTimestamp()
+  });
+
+  return messageRef.key;
+}
+
+/* متابعة الرسائل مباشرة */
+
+function listenMessages(chatId, callback) {
+  requireUser();
+
+  return onValue(
+    ref(database, `messages/${chatId}`),
+    snapshot => {
+      callback(snapshot.exists() ? snapshot.val() : {});
+    },
+    error => {
+      console.error("خطأ متابعة الرسائل:", error);
+    }
+  );
+}
+
+/* متابعة محادثات المستخدم */
+
+function listenMyChats(callback) {
+  const user = requireUser();
+
+  return onValue(
+    ref(database, `userChats/${user.uid}`),
+
+    async snapshot => {
+      const links = snapshot.exists() ? snapshot.val() : {};
+
+      const chatIds = Object.keys(links).filter(
+        id => links[id] === true
+      );
+
+      try {
+        const results = await Promise.all(
+          chatIds.map(async id => {
+            const chatSnapshot = await get(
+              ref(database, `chats/${id}`)
+            );
+
+            return chatSnapshot.exists()
+              ? [id, chatSnapshot.val()]
+              : null;
+          })
+        );
+
+        const chats = Object.fromEntries(
+          results.filter(Boolean)
+        );
+
+        callback(chats);
+
+      } catch (error) {
+        console.error("خطأ تحميل المحادثات:", error);
+      }
+    },
+
+    error => {
+      console.error("خطأ متابعة المحادثات:", error);
+    }
+  );
+}
+
+/* إنشاء جروب أساسي */
+
+async function createGroup(groupData = {}) {
+  const user = requireUser();
+
+  const groupRef = push(ref(database, "groups"));
+
+  await set(groupRef, {
+    ...groupData,
+
+    ownerId: user.uid,
+
+    members: {
+      [user.uid]: {
+        role: "owner",
+        joinedAt: Date.now()
+      }
+    },
+
+    memberCount: 1,
+    createdAt: serverTimestamp()
+  });
+
+  return groupRef.key;
+}
+
+/* قراءة الجروبات */
+
+async function getGroups() {
+  requireUser();
+
+  const snapshot = await get(ref(database, "groups"));
+
+  return snapshot.exists() ? snapshot.val() : {};
+}
+
+/* متابعة البيانات مباشرة */
+
+function listenData(path, callback) {
+  requireUser();
+
+  return onValue(
+    ref(database, path),
+
+    snapshot => {
+      callback(snapshot.exists() ? snapshot.val() : null);
+    },
+
+    error => {
+      console.error("خطأ متابعة البيانات:", error);
+    }
+  );
+}
+
+/* =====================================
+   END DATABASE SECTION
+===================================== */
+/* =====================================
+   BLACK CHAT EMAIL AUTHENTICATION
+===================================== */
+
+const $auth = id => document.getElementById(id);
+let authMode = "login";
+let authBusy = false;
+
+function showMessage(message) {
+  const element = $auth("authMessage");
+  if (element) element.textContent = message;
+}
+
+function setAuthMode(mode) {
+  authMode = mode;
+  const isSignup = mode === "signup";
+  const nameInput = $auth("displayNameInput");
+  const passwordInput = $auth("passwordInput");
+  const submitButton = $auth("authSubmitBtn");
+  const toggleButton = $auth("toggleAuthModeBtn");
+  const resetButton = $auth("resetPasswordBtn");
+
+  if (nameInput) {
+    nameInput.hidden = !isSignup;
+    nameInput.required = isSignup;
+  }
+  if (passwordInput) {
+    passwordInput.autocomplete = isSignup ? "new-password" : "current-password";
+  }
+  if (submitButton) submitButton.textContent = isSignup ? "إنشاء الحساب" : "تسجيل الدخول";
+  if (toggleButton) toggleButton.textContent = isSignup ? "لديك حساب؟ تسجيل الدخول" : "إنشاء حساب جديد";
+  if (resetButton) resetButton.hidden = isSignup;
+  showMessage("");
+}
+
+const authSubmitButton = $auth("authSubmitBtn");
+if (authSubmitButton) {
+  authSubmitButton.addEventListener("click", async () => {
+    if (authBusy) return;
+
+    const email = ($auth("emailInput")?.value || "").trim().toLowerCase();
+    const password = $auth("passwordInput")?.value || "";
+    const displayName = ($auth("displayNameInput")?.value || "").trim();
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showMessage("اكتب بريدًا إلكترونيًا صحيحًا");
+      return;
+    }
+    if (password.length < 6) {
+      showMessage("كلمة المرور لازم تكون 6 أحرف على الأقل");
+      return;
+    }
+    if (authMode === "signup" && !displayName) {
+      showMessage("اكتب اسمك لإنشاء الحساب");
+      return;
+    }
+
+    authBusy = true;
+    authSubmitButton.disabled = true;
+    authSubmitButton.textContent = authMode === "signup" ? "جاري إنشاء الحساب..." : "جاري تسجيل الدخول...";
+
+    try {
+      if (authMode === "signup") {
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(credential.user, { displayName });
+        showMessage("تم إنشاء الحساب بنجاح");
+      } else {
+        await signInWithEmailAndPassword(auth, email, password);
+        showMessage("تم تسجيل الدخول بنجاح");
+      }
+    } catch (error) {
+      console.error("Email authentication error:", error);
+      const messages = {
+        "auth/email-already-in-use": "البريد الإلكتروني مستخدم بالفعل",
+        "auth/invalid-email": "البريد الإلكتروني غير صحيح",
+        "auth/weak-password": "كلمة المرور ضعيفة؛ استخدم 6 أحرف على الأقل",
+        "auth/user-not-found": "لا يوجد حساب بهذا البريد الإلكتروني",
+        "auth/wrong-password": "كلمة المرور غير صحيحة",
+        "auth/invalid-credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+        "auth/too-many-requests": "محاولات كثيرة؛ حاول مرة أخرى لاحقًا",
+        "auth/unauthorized-domain": "عنوان الموقع غير مسموح به في Firebase",
+        "auth/network-request-failed": "تحقق من اتصال الإنترنت"
+      };
+      showMessage(messages[error.code] || "تعذر إتمام العملية: " + error.message);
+    } finally {
+      authBusy = false;
+      authSubmitButton.disabled = false;
+      authSubmitButton.textContent = authMode === "signup" ? "إنشاء الحساب" : "تسجيل الدخول";
+    }
+  });
+}
+
+$auth("toggleAuthModeBtn")?.addEventListener("click", () => {
+  setAuthMode(authMode === "login" ? "signup" : "login");
+});
+
+$auth("resetPasswordBtn")?.addEventListener("click", async () => {
+  const email = ($auth("emailInput")?.value || "").trim().toLowerCase();
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showMessage("اكتب بريدك الإلكتروني أولاً لإرسال رابط إعادة التعيين");
+    return;
+  }
+  const button = $auth("resetPasswordBtn");
+  if (button) button.disabled = true;
+  try {
+    await sendPasswordResetEmail(auth, email);
+    showMessage("لو البريد مسجل، هيوصلك رابط إعادة تعيين كلمة المرور");
+  } catch (error) {
+    console.error("Password reset error:", error);
+    const messages = {
+      "auth/invalid-email": "البريد الإلكتروني غير صحيح",
+      "auth/user-not-found": "لا يوجد حساب بهذا البريد الإلكتروني",
+      "auth/too-many-requests": "محاولات كثيرة؛ حاول لاحقًا"
+    };
+    showMessage(messages[error.code] || "تعذر إرسال رابط الاستعادة: " + error.message);
+  } finally {
+    if (button) button.disabled = false;
+  }
+});
+
+$auth("passwordInput")?.addEventListener("keydown", event => {
+  if (event.key === "Enter") authSubmitButton?.click();
+});
+
+setAuthMode("login");
+
+/* =====================================
+   BLACK CHAT GROUPS SYSTEM
+===================================== */
+
+// جلب بيانات الجروب
+async function getGroup(groupId) {
+  if (!groupId) {
+    throw new Error("معرف الجروب غير صحيح");
+  }
+
+  const snapshot = await get(
+    ref(database, `groups/${groupId}`)
+  );
+
+  return snapshot.exists() ? snapshot.val() : null;
+}
+
+// التحقق من صلاحية المدير
+async function checkAdmin(groupId, uid) {
+  const group = await getGroup(groupId);
+
+  if (!group || !group.members?.[uid]) {
+    return false;
+  }
+
+  const role = group.members[uid].role;
+
+  return role === "owner" || role === "admin";
+}
+
+// إنشاء جروب
+async function createNewGroup(name, description = "") {
+  const user = requireUser();
+
+  name = String(name || "").trim();
+  description = String(description || "").trim();
+
+  if (!name) {
+    throw new Error("اكتب اسم الجروب");
+  }
+
+  if (name.length > 50) {
+    throw new Error("اسم الجروب طويل جداً");
+  }
+
+  if (description.length > 300) {
+    throw new Error("وصف الجروب طويل جداً");
+  }
+
+  const groupRef = push(ref(database, "groups"));
+
+  await set(groupRef, {
+    name,
+    description,
+
+    ownerId: user.uid,
+
+    members: {
+      [user.uid]: {
+        role: "owner",
+        joinedAt: Date.now()
+      }
+    },
+
+    memberCount: 1,
+    createdAt: serverTimestamp()
+  });
+
+  return groupRef.key;
+}
+
+// إضافة عضو
+async function addGroupMember(groupId, memberUid) {
+  const user = requireUser();
+
+  if (!memberUid || memberUid === user.uid) {
+    throw new Error("معرف العضو غير صحيح");
+  }
+
+  if (!(await checkAdmin(groupId, user.uid))) {
+    throw new Error("ليس لديك صلاحية إضافة أعضاء");
+  }
+
+  const group = await getGroup(groupId);
+
+  if (!group) {
+    throw new Error("الجروب غير موجود");
+  }
+
+  if (group.members?.[memberUid]) {
+    throw new Error("العضو موجود بالفعل");
+  }
+
+  const profileSnapshot = await get(
+    ref(database, `publicProfiles/${memberUid}`)
+  );
+
+  if (!profileSnapshot.exists()) {
+    throw new Error("هذا المستخدم غير موجود");
+  }
+
+  const count = Object.keys(group.members || {}).length;
+
+  await update(ref(database), {
+    [`groups/${groupId}/members/${memberUid}`]: {
+      role: "member",
+      joinedAt: Date.now()
+    },
+
+    [`groups/${groupId}/memberCount`]: count + 1
+  });
+
+  return true;
+}
+
+// حذف عضو
+async function removeGroupMember(groupId, memberUid) {
+  const user = requireUser();
+
+  const group = await getGroup(groupId);
+
+  if (!group) {
+    throw new Error("الجروب غير موجود");
+  }
+
+  if (!(await checkAdmin(groupId, user.uid))) {
+    throw new Error("ليس لديك صلاحية الحذف");
+  }
+
+  if (memberUid === group.ownerId) {
+    throw new Error("لا يمكن حذف مالك الجروب");
+  }
+
+  const target = group.members?.[memberUid];
+
+  if (!target) {
+    throw new Error("العضو غير موجود");
+  }
+
+  const actorRole = group.members[user.uid].role;
+
+  if (target.role === "admin" && actorRole !== "owner") {
+    throw new Error("المالك فقط يستطيع حذف المشرف");
+  }
+
+  const count = Object.keys(group.members).length;
+
+  await update(ref(database), {
+    [`groups/${groupId}/members/${memberUid}`]: null,
+
+    [`groups/${groupId}/memberCount`]: Math.max(
+      0,
+      count - 1
+    )
+  });
+
+  return true;
+}
+
+// تغيير رتبة عضو
+async function changeMemberRole(groupId, memberUid, newRole) {
+  const user = requireUser();
+
+  if (!["admin", "member"].includes(newRole)) {
+    throw new Error("الرتبة غير صحيحة");
+  }
+
+  const group = await getGroup(groupId);
+
+  if (!group) {
+    throw new Error("الجروب غير موجود");
+  }
+
+  if (group.ownerId !== user.uid) {
+    throw new Error("هذه الصلاحية للمالك فقط");
+  }
+
+  if (memberUid === group.ownerId) {
+    throw new Error("لا يمكن تغيير رتبة مالك الجروب");
+  }
+
+  if (!group.members?.[memberUid]) {
+    throw new Error("العضو غير موجود");
+  }
+
+  await update(
+    ref(database, `groups/${groupId}/members/${memberUid}`),
+    { role: newRole }
+  );
+
+  return true;
+}
+
+// مغادرة الجروب
+async function leaveGroup(groupId) {
+  const user = requireUser();
+
+  const group = await getGroup(groupId);
+
+  if (!group || !group.members?.[user.uid]) {
+    throw new Error("أنت لست عضواً في الجروب");
+  }
+
+  if (group.ownerId === user.uid) {
+    throw new Error(
+      "انقل ملكية الجروب لشخص آخر قبل المغادرة"
+    );
+  }
+
+  const count = Object.keys(group.members).length;
+
+  await update(ref(database), {
+    [`groups/${groupId}/members/${user.uid}`]: null,
+
+    [`groups/${groupId}/memberCount`]: Math.max(
+      0,
+      count - 1
+    )
+  });
+
+  return true;
+}
+
+// إرسال رسالة جروب
+async function sendGroupMessage(groupId, message) {
+  const user = requireUser();
+
+  const text = String(message || "").trim();
+
+  if (!text) {
+    throw new Error("اكتب رسالة أولاً");
+  }
+
+  if (text.length > 5000) {
+    throw new Error("الرسالة طويلة جداً");
+  }
+
+  const group = await getGroup(groupId);
+
+  if (!group?.members?.[user.uid]) {
+    throw new Error("أنت لست عضواً في هذا الجروب");
+  }
+
+  const messageRef = push(
+    ref(database, `groupMessages/${groupId}`)
+  );
+
+  await set(messageRef, {
+    senderId: user.uid,
+    senderName: user.displayName || "مستخدم",
+    text,
+    type: "text",
+    createdAt: serverTimestamp()
+  });
+
+  await update(ref(database, `groups/${groupId}`), {
+    lastMessage: text,
+    lastMessageAt: serverTimestamp()
+  });
+
+  return messageRef.key;
+}
+
+// متابعة رسائل الجروب
+function listenGroupMessages(groupId, callback) {
+  requireUser();
+
+  return listenData(
+    `groupMessages/${groupId}`,
+    callback
+  );
+}
+
+// متابعة بيانات الجروب
+function listenGroup(groupId, callback) {
+  requireUser();
+
+  return listenData(
+    `groups/${groupId}`,
+    callback
+  );
+}
+
+/* =====================================
+   END AUTH + GROUPS
+===================================== */
+
+/* =====================================
+   PART 4 - BLACK CHAT APP CORE
+===================================== */
+
+const $ = id => document.getElementById(id);
+
+let currentConversation = null;
+let currentUser = null;
+
+let stopMessages = null;
+let stopChats = null;
+let stopGroups = null;
+
+let authRunId = 0;
+let chatRenderId = 0;
+let toastTimer = null;
+
+// =====================================
+// NOTIFICATIONS
+// =====================================
+
+function toast(message) {
+  const box = $("toast");
+
+  if (!box) {
+    console.log(message);
+    return;
+  }
+
+  box.textContent = message;
+  box.style.display = "block";
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    box.style.display = "none";
+  }, 3500);
+}
+
+// =====================================
+// SCREEN NAVIGATION
+// =====================================
+
+function showScreen(screenId) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.hidden = true;
+  });
+
+  const screen = $(screenId);
+
+  if (screen) {
+    screen.hidden = false;
+  }
+}
+
+// =====================================
+// LISTENERS CONTROL
+// =====================================
+
+function stopCurrentMessages() {
+  if (typeof stopMessages === "function") {
+    stopMessages();
+  }
+
+  stopMessages = null;
+}
+
+function stopAllListeners() {
+  stopCurrentMessages();
+
+  if (typeof stopChats === "function") {
+    stopChats();
+  }
+
+  if (typeof stopGroups === "function") {
+    stopGroups();
+  }
+
+  stopChats = null;
+  stopGroups = null;
+}
+
+// =====================================
+// PHONE NORMALIZATION
+// =====================================
+
+function normalizePhone(value) {
+  let phone = String(value || "").replace(/[^\d+]/g, "");
+
+  if (phone.startsWith("00")) {
+    phone = "+" + phone.slice(2);
+  }
+
+  if (phone.startsWith("+")) {
+    return phone;
+  }
+
+  if (phone.startsWith("01") && phone.length === 11) {
+    return "+20" + phone.slice(1);
+  }
+
+  if (phone.startsWith("1") && phone.length === 10) {
+    return "+20" + phone;
+  }
+
+  if (phone.startsWith("20")) {
+    return "+" + phone;
+  }
+
+  return "+" + phone;
+}
+
+// =====================================
+// MESSAGES RENDERING
+// =====================================
+
+function addMessage(message, isMine) {
+  const container = $("messages");
+
+  if (!container) return;
+
+  const item = document.createElement("div");
+
+  item.className = isMine
+    ? "message sent"
+    : "message received";
+
+  const sender = document.createElement("small");
+
+  sender.className = "message-sender";
+
+  sender.textContent = isMine
+    ? "أنت"
+    : (message.senderName || "مستخدم");
+
+  const text = document.createElement("div");
+
+  text.className = "message-text";
+  text.textContent = message.text || "";
+
+  item.appendChild(sender);
+  item.appendChild(text);
+
+  container.appendChild(item);
+}
+
+function renderMessages(data) {
+  const container = $("messages");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const messages = Object.values(data || {});
+
+  messages.sort((a, b) => {
+    return Number(a.createdAt || 0) -
+      Number(b.createdAt || 0);
+  });
+
+  messages.forEach(message => {
+    addMessage(
+      message,
+      message.senderId === currentUser?.uid
+    );
+  });
+
+  container.scrollTop = container.scrollHeight;
+}
+
+// =====================================
+// OPEN PRIVATE CHAT
+// =====================================
+
+async function openChat(chatId, otherUid) {
+  if (!currentUser || !chatId || !otherUid) {
+    toast("بيانات المحادثة غير صحيحة");
+    return;
+  }
+
+  stopCurrentMessages();
+
+  currentConversation = {
+    type: "private",
+    id: chatId,
+    otherUid
+  };
+
+  const selectedConversation = currentConversation;
+
+  const title = $("chatTitle");
+  const status = $("chatStatus");
+
+  if (title) title.textContent = "المحادثة";
+  if (status) status.textContent = "جاري التحميل...";
+
+  if ($("messages")) {
+    $("messages").innerHTML = "";
+  }
+
+  showScreen("chatScreen");
+
+  try {
+    const snapshot = await get(
+      ref(database, `publicProfiles/${otherUid}`)
+    );
+
+    if (currentConversation !== selectedConversation) {
+      return;
+    }
+
+    if (snapshot.exists()) {
+      const profile = snapshot.val();
+
+      if (title) {
+        title.textContent = profile.displayName || "مستخدم";
+      }
+    }
+
+    if (status) {
+      status.textContent = "محادثة خاصة";
+    }
+
+    stopMessages = listenMessages(
+      chatId,
+      data => {
+        if (currentConversation === selectedConversation) {
+          renderMessages(data);
+        }
+      }
+    );
+
+  } catch (error) {
+    console.error("Open chat error:", error);
+    toast("تعذر فتح المحادثة: " + error.message);
+  }
+}
+
+// =====================================
+// OPEN GROUP CHAT
+// =====================================
+
+function openGroup(groupId, groupName) {
+  if (!currentUser || !groupId) {
+    toast("بيانات الجروب غير صحيحة");
+    return;
+  }
+
+  stopCurrentMessages();
+
+  currentConversation = {
+    type: "group",
+    id: groupId
+  };
+
+  const selectedConversation = currentConversation;
+
+  const title = $("chatTitle");
+  const status = $("chatStatus");
+
+  if (title) {
+    title.textContent = groupName || "جروب";
+  }
+
+  if (status) {
+    status.textContent = "مجموعة";
+  }
+
+  if ($("messages")) {
+    $("messages").innerHTML = "";
+  }
+
+  showScreen("chatScreen");
+
+  try {
+    stopMessages = listenGroupMessages(
+      groupId,
+      data => {
+        if (currentConversation === selectedConversation) {
+          renderMessages(data);
+        }
+      }
+    );
+  } catch (error) {
+    console.error("Group messages error:", error);
+    toast("تعذر تحميل رسائل الجروب");
+  }
+}
+
+// =====================================
+// RENDER PRIVATE CHATS
+// =====================================
+
+async function renderChats(chats) {
+  const container = $("chatList");
+
+  if (!container || !currentUser) return;
+
+  const renderId = ++chatRenderId;
+  const userId = currentUser.uid;
+
+  container.innerHTML = "";
+
+  const entries = Object.entries(chats || {});
+
+  if (!entries.length) {
+    container.textContent = "لا توجد محادثات حتى الآن";
+    return;
+  }
+
+  try {
+    const rendered = await Promise.all(
+      entries.map(async ([chatId, chat]) => {
+        const participants = Object.keys(
+          chat.participants || {}
+        );
+
+        const otherUid = participants.find(
+          uid => uid !== userId
+        );
+
+        if (!otherUid) return null;
+
+        let name = "مستخدم";
+
+        const snapshot = await get(
+          ref(database, `publicProfiles/${otherUid}`)
+        );
+
+        if (snapshot.exists()) {
+          name = snapshot.val().displayName || name;
+        }
+
+        return {
+          chatId,
+          chat,
+          otherUid,
+          name
+        };
+      })
+    );
+
+    if (
+      renderId !== chatRenderId ||
+      !currentUser ||
+      currentUser.uid !== userId
+    ) {
+      return;
+    }
+
+    container.innerHTML = "";
+
+    const validChats = rendered.filter(Boolean);
+
+    if (!validChats.length) {
+      container.textContent = "لا توجد محادثات حتى الآن";
+      return;
+    }
+
+    validChats.forEach(item => {
+      const button = document.createElement("button");
+
+      button.className = "chat-item";
+      button.type = "button";
+
+      const heading = document.createElement("strong");
+      heading.textContent = item.name;
+
+      const preview = document.createElement("p");
+
+      preview.textContent =
+        item.chat.lastMessage || "ابدأ المحادثة";
+
+      button.appendChild(heading);
+      button.appendChild(preview);
+
+      button.addEventListener("click", () => {
+        openChat(item.chatId, item.otherUid);
+      });
+
+      container.appendChild(button);
+    });
+
+  } catch (error) {
+    console.error("Render chats error:", error);
+    toast("تعذر عرض المحادثات");
+  }
+}
+
+// =====================================
+// RENDER GROUPS
+// =====================================
+
+function renderGroups(groups) {
+  const container = $("groupList");
+
+  if (!container || !currentUser) return;
+
+  container.innerHTML = "";
+
+  const entries = Object.entries(groups || {}).filter(
+    ([id, group]) => group.members?.[currentUser.uid]
+  );
+
+  if (!entries.length) {
+    container.textContent = "لم تنضم لأي جروب حتى الآن";
+    return;
+  }
+
+  entries.forEach(([groupId, group]) => {
+    const button = document.createElement("button");
+
+    button.className = "group-item";
+    button.type = "button";
+
+    const heading = document.createElement("strong");
+    heading.textContent = group.name || "جروب";
+
+    const preview = document.createElement("p");
+
+    preview.textContent =
+      group.lastMessage || "ابدأ الحديث في الجروب";
+
+    button.appendChild(heading);
+    button.appendChild(preview);
+
+    button.addEventListener("click", () => {
+      openGroup(groupId, group.name);
+    });
+
+    container.appendChild(button);
+  });
+}
+
+// =====================================
+// SEARCH USERS
+// =====================================
+
+async function searchForUsers() {
+  const input = $("searchInput");
+  const searchText = input?.value.trim();
+
+  if (!currentUser) {
+    toast("سجل الدخول أولاً");
+    return;
+  }
+
+  if (!searchText) {
+    toast("اكتب الاسم أو رقم الهاتف");
+    return;
+  }
+
+  const container = $("chatList");
+
+  if (!container) return;
+
+  container.innerHTML = "جاري البحث...";
+
+  try {
+    let results = [];
+
+    const looksLikePhone =
+      searchText.startsWith("+") ||
+      /^[\d\s()-]+$/.test(searchText);
+
+    if (looksLikePhone) {
+      const phone = normalizePhone(searchText);
+
+      const user = await findUserByPhone(phone);
+
+      if (user) {
+        results = [user];
+      }
+    }
+
+    if (!results.length && !looksLikePhone) {
+      results = await searchUsersByName(searchText);
+    }
+
+    results = (results || []).filter(
+      user => user.uid !== currentUser.uid
+    );
+
+    container.innerHTML = "";
+
+    if (!results.length) {
+      container.textContent = "لم يتم العثور على مستخدم";
+      return;
+    }
+
+    results.forEach(user => {
+      const button = document.createElement("button");
+
+      button.className = "chat-item";
+      button.type = "button";
+
+      const name = document.createElement("strong");
+      name.textContent = user.displayName || "مستخدم";
+
+      const phone = document.createElement("p");
+      phone.textContent = user.phoneNumber || "";
+
+      button.appendChild(name);
+      button.appendChild(phone);
+
+      button.addEventListener("click", async () => {
+        if (button.disabled) return;
+
+        try {
+          button.disabled = true;
+
+          const chatId = await createChat(user.uid);
+
+          await openChat(chatId, user.uid);
+
+        } catch (error) {
+          console.error("Create chat error:", error);
+          toast("تعذر فتح المحادثة: " + error.message);
+
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      container.appendChild(button);
+    });
+
+  } catch (error) {
+    console.error("Search error:", error);
+
+    container.textContent = "تعذر البحث عن المستخدمين";
+
+    toast("تأكد من قواعد Firebase واتصال الإنترنت");
+  }
+}
+
+// =====================================
+// MAIN AUTH STATE
+// =====================================
+
+onAuthStateChanged(auth, async user => {
+  const runId = ++authRunId;
+
+  currentUser = user;
+
+  stopAllListeners();
+
+  currentConversation = null;
+  chatRenderId++;
+
+  if (!user) {
+    showScreen("authScreen");
+    showMessage("" );
+
+    if ($("chatList")) {
+      $("chatList").innerHTML = "";
+    }
+
+    if ($("groupList")) {
+      $("groupList").innerHTML = "";
+    }
+
+    return;
+  }
+
+  showScreen("mainScreen");
+
+  if ($("welcomeName")) {
+    $("welcomeName").textContent =
+      user.displayName || "أهلاً بك في BLACK CHAT";
+  }
+
+  try {
+    const oldUser = await getUser(user.uid);
+
+    if (runId !== authRunId) return;
+
+    await saveUser(user.uid, {
+      ...(oldUser || {}),
+      uid: user.uid,
+      email: user.email || "",
+      phoneNumber: user.phoneNumber || "",
+      displayName:
+        user.displayName ||
+        oldUser?.displayName ||
+        "مستخدم",
+      bio: oldUser?.bio || ""
+    });
+
+    if (runId !== authRunId) return;
+
+  } catch (error) {
+    console.error("Save user error:", error);
+
+    toast("تعذر حفظ بيانات المستخدم: " + error.message);
+  }
+
+  if (runId !== authRunId) return;
+
+  try {
+    stopChats = listenMyChats(renderChats);
+
+    stopGroups = listenData(
+      "groups",
+      groups => renderGroups(groups || {})
+    );
+
+  } catch (error) {
+    console.error("Listeners error:", error);
+    toast("تعذر تحميل المحادثات والجروبات");
+  }
+});
+
+// =====================================
+// TABS
+// =====================================
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    tab.classList.add("active");
+
+    document.querySelectorAll(".tab-content").forEach(content => {
+      content.hidden = true;
+    });
+
+    const target = $(tab.dataset.tab + "Tab");
+
+    if (target) {
+      target.hidden = false;
+    }
+  });
+});
+
+// =====================================
+// PROFILE OPEN
+// =====================================
+
+$("profileBtn")?.addEventListener("click", async () => {
+  const user = auth.currentUser;
+
+  if (!user) {
+    toast("سجل الدخول أولاً");
+    return;
+  }
+
+  showScreen("profileScreen");
+
+  const nameInput = $("displayName");
+  const bioInput = $("userBio");
+
+  if (nameInput) {
+    nameInput.value = user.displayName || "";
+  }
+
+  if (bioInput) {
+    bioInput.value = "";
+  }
+
+  try {
+    const data = await getUser(user.uid);
+
+    if (auth.currentUser?.uid !== user.uid) return;
+
+    if (bioInput) {
+      bioInput.value = data?.bio || "";
+    }
+
+  } catch (error) {
+    console.error("Profile load error:", error);
+    toast("تعذر تحميل بيانات الملف الشخصي");
+  }
+});
+
+// =====================================
+// CLOSE PROFILE
+// =====================================
+
+$("closeProfileBtn")?.addEventListener("click", () => {
+  showScreen("mainScreen");
+});
+
+// =====================================
+// SAVE PROFILE
+// =====================================
+
+$("saveProfileBtn")?.addEventListener("click", async () => {
+  const user = auth.currentUser;
+
+  const name = $("displayName")?.value.trim() || "";
+  const bio = $("userBio")?.value.trim() || "";
+
+  if (!user) {
+    toast("سجل الدخول أولاً");
+    return;
+  }
+
+  if (!name) {
+    toast("اكتب اسمك");
+    return;
+  }
+
+  const button = $("saveProfileBtn");
+
+  if (button) button.disabled = true;
+
+  try {
+    await updateProfile(user, {
+      displayName: name
+    });
+
+    await updateUser(user.uid, {
+      displayName: name,
+      bio
+    });
+
+    if ($("welcomeName")) {
+      $("welcomeName").textContent = name;
+    }
+
+    toast("تم حفظ الملف الشخصي بنجاح");
+    showScreen("mainScreen");
+
+  } catch (error) {
+    console.error("Profile save error:", error);
+    toast("تعذر حفظ الملف الشخصي: " + error.message);
+
+  } finally {
+    if (button) button.disabled = false;
+  }
+});
+
+// =====================================
+// GROUP CREATION
+// =====================================
+
+$("createGroupBtn")?.addEventListener("click", () => {
+  showScreen("createGroupScreen");
+});
+
+$("cancelGroupBtn")?.addEventListener("click", () => {
+  showScreen("mainScreen");
+});
+
+$("confirmCreateGroup")?.addEventListener("click", async () => {
+  const name = $("groupName")?.value.trim() || "";
+
+  const description =
+    $("groupDescription")?.value.trim() || "";
+
+  if (!name) {
+    toast("اكتب اسم الجروب");
+    return;
+  }
+
+  const button = $("confirmCreateGroup");
+
+  if (button) button.disabled = true;
+
+  try {
+    await createNewGroup(name, description);
+
+    if ($("groupName")) {
+      $("groupName").value = "";
+    }
+
+    if ($("groupDescription")) {
+      $("groupDescription").value = "";
+    }
+
+    toast("تم إنشاء الجروب بنجاح");
+    showScreen("mainScreen");
+
+  } catch (error) {
+    console.error("Create group error:", error);
+    toast("فشل إنشاء الجروب: " + error.message);
+
+  } finally {
+    if (button) button.disabled = false;
+  }
+});
+
+// =====================================
+// SEARCH EVENTS
+// =====================================
+
+$("searchBtn")?.addEventListener("click", searchForUsers);
+
+$("searchInput")?.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    searchForUsers();
+  }
+});
+
+$("newChatBtn")?.addEventListener("click", () => {
+  $("searchInput")?.focus();
+  toast("اكتب اسم المستخدم أو رقم هاتفه للبحث");
+});
+
+// =====================================
+// SEND MESSAGE
+// =====================================
+
+async function sendCurrentMessage() {
+  const input = $("messageInput");
+
+  const message = input?.value.trim() || "";
+
+  if (!message) return;
+
+  if (!currentConversation) {
+    toast("افتح محادثة أولاً");
+    return;
+  }
+
+  if (!currentUser) {
+    toast("سجل الدخول أولاً");
+    return;
+  }
+
+  const conversation = { ...currentConversation };
+
+  const button = $("sendMessageBtn");
+
+  if (button) button.disabled = true;
+
+  try {
+    if (conversation.type === "private") {
+      await sendMessage(conversation.id, message);
+
+    } else if (conversation.type === "group") {
+      await sendGroupMessage(conversation.id, message);
+    }
+
+    if (
+      currentConversation?.id === conversation.id &&
+      input
+    ) {
+      input.value = "";
+    }
+
+  } catch (error) {
+    console.error("Send message error:", error);
+    toast("فشل إرسال الرسالة: " + error.message);
+
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+
+$("sendMessageBtn")?.addEventListener(
+  "click",
+  sendCurrentMessage
+);
+
+$("messageInput")?.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendCurrentMessage();
+  }
+});
+
+// =====================================
+// BACK TO MAIN
+// =====================================
+
+$("backBtn")?.addEventListener("click", () => {
+  stopCurrentMessages();
+
+  currentConversation = null;
+
+  showScreen("mainScreen");
+});
+
+// =====================================
+// STORIES
+// =====================================
+
+$("addStoryBtn")?.addEventListener("click", () => {
+  toast("نظام الحالات سيتم تجهيزه لاحقاً");
+});
+
+// =====================================
+// ATTACHMENTS
+// =====================================
+
+$("attachBtn")?.addEventListener("click", () => {
+  $("fileInput")?.click();
+});
+
+$("fileInput")?.addEventListener("change", event => {
+  if (event.target.files?.length) {
+    toast("رفع الملفات يحتاج تفعيل Firebase Storage");
+    event.target.value = "";
+  }
+});
+
+// =====================================
+// UNUSED FEATURES
+// =====================================
+
+$("callBtn")?.addEventListener("click", () => {
+  toast("ميزة المكالمات لم يتم تفعيلها بعد");
+});
+
+$("chatMoreBtn")?.addEventListener("click", () => {
+  toast("خيارات المحادثة سيتم تجهيزها لاحقاً");
+});
+
+// =====================================
+// LOGOUT
+// =====================================
+
+$("logoutBtn")?.addEventListener("click", async () => {
+  try {
+    stopAllListeners();
+
+    currentConversation = null;
+
+    await signOut(auth);
+
+    toast("تم تسجيل الخروج");
+
+  } catch (error) {
+    console.error("Logout error:", error);
+    toast("تعذر تسجيل الخروج: " + error.message);
+  }
+});
+
+console.log("BLACK CHAT V2 Started");
+
+/* =====================================
+   END BLACK CHAT APP
+===================================== */
+</script>
+
+</body>
+</html>
