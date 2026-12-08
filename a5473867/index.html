@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body style="background:black;color:white;text-align:center;padding-top:100px;font-family:Arial">
+<h2>موقع تجريبي - للتعلم فقط</h2>
+<input id="pass" type="password" placeholder="اكتب الباسورد" style="padding:10px">
+<button onclick="check()" style="padding:10px">دخول</button>
+<p id="result"></p>
+
+<script>
+let realPassword = "123";
+function check(){
+  let p = document.getElementById("pass").value;
+  if(p === realPassword){
+    document.getElementById("result").innerText = "صح! دخلت";
+  } else {
+    document.getElementById("result").innerText = "غلط، جرب تاني";
+  }
+}
+</script>
+</body>
+</html>
