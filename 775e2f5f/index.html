@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARK BLAK | SYSTEM</title>
+    <!-- مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- خطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --panel: #0d0d0d;
+            --accent: #ff0033;
+            --accent-glow: rgba(255, 0, 51, 0.4);
+            --text: #e0e0e0;
+            --text-dim: #666;
+            --border: #1a1a1a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            background-image: 
+                linear-gradient(rgba(255, 0, 51, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 51, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            overflow-x: hidden;
+        }
+
+        /* شاشة التحميل الوهمية */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--accent);
+            transition: opacity 0.5s ease;
+        }
+        .loader-text { font-size: 1.2rem; margin-bottom: 20px; animation: blink 1s infinite; }
+        .loader-bar { width: 300px; height: 4px; background: #222; border-radius: 2px; overflow: hidden; }
+        .loader-progress { height: 100%; background: var(--accent); width: 0%; transition: width 0.1s; box-shadow: 0 0 10px var(--accent); }
+
+        /* الهيدر */
+        header {
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,0,51,0.05) 0%, transparent 100%);
+        }
+        header h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px var(--accent), 0 0 30px var(--accent-glow);
+            margin-bottom: 10px;
+        }
+        header p {
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--accent);
+            letter-spacing: 3px;
+            font-size: 1rem;
+        }
+
+        /* الشبكة الرئيسية */
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* البانلات */
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--accent);
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .panel:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 0, 51, 0.1);
+        }
+        .panel::before {
+            content: attr(data-id);
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--accent);
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+        .panel h2 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .panel h2 i { color: var(--accent); }
+
+        /* قسم البحث */
+        .search-box { display: flex; gap: 10px; }
+        input[type="text"] {
+            flex: 1;
+            background: #000;
+            border: 1px solid #333;
+            padding: 15px;
+            color: #fff;
+            border-radius: 5px;
+            font-family: 'Share Tech Mono', monospace;
+            outline: none;
+            transition: border 0.3s;
+        }
+        input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+
+        button.btn {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 15px 25px;
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        button.btn:hover { background: #d4002a; box-shadow: 0 0 15px var(--accent-glow); transform: scale(1.02); }
+        button.btn:active { transform: scale(0.98); }
+
+        /* قسم الملفات */
+        .file-list { display: flex; flex-direction: column; gap: 10px; }
+        .file-item {
+            background: #111;
+            border: 1px solid #222;
+            padding: 15px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .file-item:hover { background: #1a1a1a; border-color: var(--accent); }
+        .file-item span { font-family: 'Share Tech Mono', monospace; font-size: 0.9rem; }
+        .file-item .size { color: var(--text-dim); font-size: 0.8rem; }
+
+        /* قسم المطور */
+        .dev-profile { text-align: center; }
+        .dev-avatar {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent), #000);
+            margin: 0 auto 20px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 3rem; color: #fff;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .dev-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #000;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 5px;
+            text-decoration: none;
+            font-family: 'Share Tech Mono', monospace;
+            transition: all 0.3s;
+        }
+        .dev-link:hover { background: var(--accent); color: #fff; }
+
+        /* القسم الرابع: مولد البطاقات */
+        .card-gen-container {
+            grid-column: 1 / -1; /* يأخذ العرض بالكامل */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            padding: 20px 0;
+        }
+
+        /* تصميم البطاقة */
+        .cc-wrapper {
+            perspective: 1000px;
+            width: 100%;
+            max-width: 450px;
+        }
+        .cc-card {
+            width: 100%;
+            aspect-ratio: 1.586;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            border-radius: 15px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 20px rgba(255,0,51,0.2);
+        }
+        .cc-card:hover { transform: rotateY(10deg); }
+        .cc-card.flipped { transform: rotateY(180deg); }
+
+        .cc-front, .cc-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #111;
+            background-image: 
+                radial-gradient(circle at 0% 0%, rgba(255,0,51,0.2) 0%, transparent 50%),
+                radial-gradient(circle at 100% 100%, rgba(0,0,0,0.8) 0%, transparent 50%);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            display: flex;
+            flex-direction: column;
+            padding: 25px;
+        }
+        .cc-back { transform: rotateY(180deg); padding: 0; background: #111; }
+
+        /* محتوى وش البطاقة */
+        .cc-top { display: flex; justify-content: space-between; align-items: flex-start; }
+        .cc-chip {
+            width: 50px; height: 40px;
+            background: linear-gradient(135deg, #d4af37, #f3e5ab, #d4af37);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cc-chip::after {
+            content: ''; position: absolute; inset: 4px;
+            border: 1px solid rgba(0,0,0,0.3); border-radius: 4px;
+        }
+        .cc-brand { font-size: 2rem; font-style: italic; font-weight: bold; letter-spacing: 1px; }
+
+        .cc-middle { margin: auto 0; padding-bottom: 20px; }
+        .cc-number {
+            font-size: 1.8rem;
+            letter-spacing: 3px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+            direction: ltr;
+            text-align: left;
+        }
+        .cc-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+        .cc-holder-label { font-size: 0.6rem; color: #aaa; margin-bottom: 5px; display: block; }
+        .cc-holder { font-size: 1.1rem; text-transform: uppercase; }
+        .cc-expiry { text-align: right; }
+
+        /* محتوى ضهر البطاقة */
+        .cc-stripe {
+            width: 100%;
+            height: 50px;
+            background: #000;
+            margin-top: 30px;
+        }
+        .cc-cvv-box {
+            background: #fff;
+            color: #000;
+            margin: 20px 25px 0;
+            height: 40px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 15px;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            font-style: italic;
+        }
+        .cc-back-text {
+            padding: 20px 25px;
+            font-size: 0.6rem;
+            color: #666;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .card-actions { display: flex; gap: 15px; width: 100%; max-width: 450px; }
+        .card-actions button { flex: 1; }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* توافق الشاشات */
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.5rem; }
+            .cc-number { font-size: 1.3rem; }
+            .cc-brand { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة التحميل -->
+    <div id="loader">
+        <div class="loader-text">[ INITIALIZING SYSTEM... ]</div>
+        <div class="loader-bar"><div class="loader-progress" id="progress"></div></div>
+    </div>
+
+    <!-- الهيدر -->
+    <header>
+        <h1>DARK BLAK</h1>
+        <p>// SECURE TERMINAL INTERFACE //</p>
+    </header>
+
+    <div class="main-grid">
+
+        <!-- 01. البحث -->
+        <div class="panel" data-id="SYS.01">
+            <h2><i class="fas fa-search"></i> البحث (SEARCH)</h2>
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="أدخل الاستعلام للبحث في السجلات...">
+                <button class="btn" onclick="performSearch()"><i class="fas fa-arrow-left"></i></button>
+            </div>
+        </div>
+
+        <!-- 02. الملفات -->
+        <div class="panel" data-id="SYS.02">
+            <h2><i class="fas fa-folder-open"></i> الملفات (FILES)</h2>
+            <div class="file-list">
+                <div class="file-item">
+                    <span><i class="fas fa-file-code" style="color: #61dafb; margin-left: 10px;"></i> all.min.css</span>
+                    <span class="size">55.2 KB</span>
+                </div>
+                <div class="file-item">
+                    <span><i class="fas fa-file-alt" style="color: #f7df1e; margin-left: 10px;"></i> animate.css</span>
+                    <span class="size">71.9 KB</span>
+                </div>
+                <div class="file-item">
+                    <span><i class="fas fa-database" style="color: #f29111; margin-left: 10px;"></i> database.sql</span>
+                    <span class="size">2.4 MB</span>
+                </div>
+                <div class="file-item">
+                    <span><i class="fas fa-shield-alt" style="color: #ff0033; margin-left: 10px;"></i> encrypted_keys.pem</span>
+                    <span class="size">4.1 KB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 03. المطور -->
+        <div class="panel" data-id="SYS.03">
+            <h2><i class="fas fa-user-shield"></i> المطور (DEVELOPER)</h2>
+            <div class="dev-profile">
+                <div class="dev-avatar"><i class="fas fa-ghost"></i></div>
+                <h3>@IX_X_K</h3>
+                <p style="color: var(--text-dim); font-size: 0.9rem; margin-top: 5px;">Lead Architect & System Admin</p>
+                <a href="https://t.me/N26_233655" target="_blank" class="dev-link">
+                    <i class="fab fa-telegram-plane"></i> CONTACT ON TELEGRAM
+                </a>
+            </div>
+        </div>
+
+        <!-- 04. مولد البطاقات -->
+        <div class="panel card-gen-container" data-id="SYS.04">
+            <h2><i class="fas fa-credit-card"></i> مولد البطاقات (CARD GENERATOR)</h2>
+            
+            <div class="cc-wrapper">
+                <div class="cc-card" id="cardElement" onclick="this.classList.toggle('flipped')">
+                    <!-- وش البطاقة -->
+                    <div class="cc-front">
+                        <div class="cc-top">
+                            <div class="cc-chip"></div>
+                            <div class="cc-brand" id="gen-brand">VISA</div>
+                        </div>
+                        <div class="cc-middle">
+                            <div class="cc-number" id="gen-number">0000 0000 0000 0000</div>
+                        </div>
+                        <div class="cc-bottom">
+                            <div>
+                                <span class="cc-holder-label">CARD HOLDER</span>
+                                <div class="cc-holder" id="gen-name">JOHN DOE</div>
+                            </div>
+                            <div class="cc-expiry">
+                                <span class="cc-holder-label">VALID THRU</span>
+                                <div id="gen-expiry">00/00</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ضهر البطاقة -->
+                    <div class="cc-back">
+                        <div class="cc-stripe"></div>
+                        <div class="cc-cvv-box">
+                            <span id="gen-cvv">000</span>
+                        </div>
+                        <div class="cc-back-text">
+                            This card is the property of DarkBlak Bank. Use is subject to the terms and conditions of the cardholder agreement. If found, please return to any DarkBlak branch.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-actions">
+                <button class="btn" onclick="generateNewCard()"><i class="fas fa-sync-alt"></i> توليد بطاقة جديدة</button>
+                <button class="btn" style="background: #222;" onclick="document.getElementById('cardElement').classList.toggle('flipped')"><i class="fas fa-undo"></i> قلب البطاقة</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 1. شاشة التحميل
+        let progress = 0;
+        const progressBar = document.getElementById('progress');
+        const loader = document.getElementById('loader');
+        
+        const interval = setInterval(() => {
+            progress += Math.random() * 15;
+            if (progress > 100) progress = 100;
+            progressBar.style.width = progress + '%';
+            
+            if (progress === 100) {
+                clearInterval(interval);
+                setTimeout(() => {
+                    loader.style.opacity = '0';
+                    setTimeout(() => loader.style.display = 'none', 500);
+                }, 300);
+            }
+        }, 100);
+
+        // 2. دالة البحث
+        function performSearch() {
+            const query = document.getElementById('searchInput').value;
+            if(!query) return alert("الرجاء إدخال نص للبحث");
+            alert(`[SYSTEM] Searching records for: "${query}"\n\n(هذه محاكاة للواجهة فقط)`);
+        }
+
+        // 3. محرك توليد البطاقات
+        const firstNames = ["JAMES", "MARY", "JOHN", "PATRICIA", "ROBERT", "JENNIFER", "MICHAEL", "LINDA", "WILLIAM", "ELIZABETH", "DAVID", "BARBARA", "RICHARD", "SUSAN", "JOSEPH", "JESSICA", "THOMAS", "SARAH", "CHARLES", "KAREN"];
+        const lastNames = ["SMITH", "JOHNSON", "WILLIAMS", "BROWN", "JONES", "GARCIA", "MILLER", "DAVIS", "RODRIGUEZ", "MARTINEZ", "HERNANDEZ", "LOPEZ", "GONZALEZ", "WILSON", "ANDERSON", "THOMAS", "TAYLOR", "MOORE", "JACKSON", "MARTIN"];
+        
+        const brands = [
+            { name: "VISA", prefix: "4" },
+            { name: "MASTERCARD", prefix: "5" }
+        ];
+
+        function getRandom(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+        
+        // خوارزمية Luhn لتوليد رقم بطاقة صحيح رياضياً
+        function generateLuhnCard(prefix) {
+            let cardNumber = prefix;
+            // إضافة 14 رقم عشوائي (ليصبح المجموع 15 رقم مؤقتاً)
+            for (let i = 0; i < 14; i++) {
+                cardNumber += Math.floor(Math.random() * 10);
+            }
+            
+            // حساب رقم التحقق (Check Digit) وهو الرقم الـ 16
+            let sum = 0;
+            let isEven = true; // لأننا سنضيف الرقم في النهاية
+            
+            for (let i = cardNumber.length - 1; i >= 0; i--) {
+                let digit = parseInt(cardNumber.charAt(i));
+                if (isEven) {
+                    digit *= 2;
+                    if (digit > 9) digit -= 9;
+                }
+                sum += digit;
+                isEven = !isEven;
+            }
+            
+            let checkDigit = (Math.ceil(sum / 10) * 10) - sum;
+            if (checkDigit === 10) checkDigit = 0;
+            
+            return cardNumber + checkDigit;
+        }
+
+        function generateNewCard() {
+            // 1. توليد البيانات
+            const brand = getRandom(brands);
+            const name = getRandom(firstNames) + " " + getRandom(lastNames);
+            const fullNumber = generateLuhnCard(brand.prefix);
+            
+            // تنسيق الرقم (4 مجموعات)
+            const formattedNumber = fullNumber.match(/.{1,4}/g).join(' ');
+            
+            // تاريخ انتهاء عشوائي (بين 2025 و 2030)
+            const month = String(Math.floor(Math.random() * 12) + 1).padStart(2, '0');
+            const year = String(Math.floor(Math.random() * 6) + 25);
+            const expiry = `${month}/${year}`;
+            
+            // CVV
+            const cvv = String(Math.floor(Math.random() * 900) + 100);
+            
+            // 2. تحديث الواجهة
+            document.getElementById('gen-brand').textContent = brand.name;
+            document.getElementById('gen-name').textContent = name;
+            document.getElementById('gen-number').textContent = formattedNumber;
+            document.getElementById('gen-expiry').textContent = expiry;
+            document.getElementById('gen-cvv').textContent = cvv;
+
+            // تغيير لون البطاقة حسب النوع
+            const cardEl = document.getElementById('cardElement');
+            if (brand.name === "VISA") {
+                cardEl.style.background = "linear-gradient(135deg, #1a1a2e, #16213e)";
+                cardEl.style.borderColor = "rgba(255,255,255,0.2)";
+            } else {
+                cardEl.style.background = "linear-gradient(135deg, #2b1a1a, #3e1616)";
+                cardEl.style.borderColor = "rgba(255,100,100,0.2)";
+            }
+            
+            // إزالة تأثير القلب لو كانت مقلوبة
+            cardEl.classList.remove('flipped');
+        }
+
+        // توليد أولي عند فتح الصفحة
+        window.addEventListener('load', () => {
+            setTimeout(generateNewCard, 1000);
+        });
+    </script>
+</body>
+</html>
