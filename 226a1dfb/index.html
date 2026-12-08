@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<body style="background:black;color:white;text-align:center;padding-top:80px;font-family:Arial">
+<h2>مختبر الهكر الأخلاقي</h2>
+<p>ده موقعك التجريبي انت</p>
+<input id="pass" type="password" placeholder="اكتب الباسورد" style="padding:10px">
+<br><br>
+<button onclick="check()" style="padding:10px">دخول عادي</button>
+<button onclick="brute()" style="padding:10px;background:red;color:white">جرب Brute Force</button>
+<p id="result"></p>
+<p id="log"></p>
+
+<script>
+let realPassword = "123";
+function check(){
+  let p = document.getElementById("pass").value;
+  if(p === realPassword){
+    document.getElementById("result").innerText = "صح! دخلت";
+  } else {
+    document.getElementById("result").innerText = "غلط، جرب تاني";
+  }
+}
+
+function brute(){
+  let passwords = ["000","111","123","1234","123456","password"];
+  let log = "";
+  for(let p of passwords){
+    if(p === realPassword){
+      log += "جربت " + p + " -> لقيته! الباسورد هو: " + p + "<br>";
+      break;
+    } else {
+      log += "جربت " + p + " وطلع غلط<br>";
+    }
+  }
+  document.getElementById("log").innerHTML = log;
+}
+</script>
+</body>
+</html>
