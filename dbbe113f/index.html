@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow_19 // SHAHOUDA V19 Cyber Operating Environment</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: JetBrains Mono & Cairo for crisp bilingual cyber typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-deep: #020403;
+            --neon: #00ff88;
+            --neon-dim: rgba(0, 255, 136, 0.25);
+            --neon-glow: rgba(0, 255, 136, 0.45);
+            --panel-bg: rgba(4, 12, 8, 0.92);
+            --amber: #ffb000;
+            --crimson: #ff3355;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-color: var(--bg-deep);
+            color: #d6ffe9;
+            font-family: 'JetBrains Mono', 'Cairo', monospace;
+            user-select: none;
+        }
+
+        .font-ar {
+            font-family: 'Cairo', 'JetBrains Mono', sans-serif;
+        }
+
+        /* Animated Cyber Grid */
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(0, 255, 136, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 136, 0.06) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+            pointer-events: none;
+            animation: gridPulse 12s linear infinite;
+        }
+
+        @keyframes gridPulse {
+            0% { background-position: 0 0; opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { background-position: 40px 40px; opacity: 0.7; }
+        }
+
+        /* Subtle CRT Scanlines */
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0) 0px,
+                rgba(0, 0, 0, 0) 2px,
+                rgba(0, 20, 10, 0.22) 3px,
+                rgba(0, 0, 0, 0.28) 4px
+            );
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Subtle Vignette */
+        .vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 55%, rgba(0, 0, 0, 0.85) 100%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Terminal Window Styling */
+        .cyber-window {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 255, 136, 0.38);
+            box-shadow: 0 0 18px rgba(0, 255, 136, 0.08), inset 0 0 12px rgba(0, 255, 136, 0.04);
+            backdrop-filter: blur(8px);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .cyber-window:hover,
+        .cyber-window.active-win {
+            border-color: var(--neon);
+            box-shadow: 0 0 22px rgba(0, 255, 136, 0.2), inset 0 0 16px rgba(0, 255, 136, 0.06);
+        }
+
+        .cyber-window.maximized {
+            position: fixed !important;
+            top: 40px !important;
+            left: 8px !important;
+            right: 8px !important;
+            bottom: 52px !important;
+            width: auto !important;
+            height: auto !important;
+            z-index: 80 !important;
+            margin: 0 !important;
+        }
+
+        .cyber-window.minimized,
+        .cyber-window.closed {
+            display: none !important;
+        }
+
+        /* Custom Scrollbars */
+        .cyber-scroll::-webkit-scrollbar {
+            width: 5px;
+            height: 5px;
+        }
+        .cyber-scroll::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .cyber-scroll::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 136, 0.35);
+            border-radius: 4px;
+        }
+        .cyber-scroll::-webkit-scrollbar-thumb:hover {
+            background: var(--neon);
+        }
+
+        /* Glowing Neon Text */
+        .neon-text {
+            color: var(--neon);
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+        }
+
+        /* Pulse dot */
+        @keyframes liveBlink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+        .blink {
+            animation: liveBlink 1.8s infinite;
+        }
+
+        /* Desktop Scroll Area */
+        #desktop-workspace {
+            position: fixed;
+            top: 40px;
+            left: 0;
+            right: 0;
+            bottom: 48px;
+            z-index: 10;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 12px;
+        }
+
+        /* Control Buttons */
+        .win-btn {
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-size: 11px;
+            border: 1px solid rgba(0, 255, 136, 0.25);
+            background: rgba(0, 255, 136, 0.06);
+            color: #9fffd0;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .win-btn:hover {
+            background: rgba(0, 255, 136, 0.22);
+            color: #fff;
+            border-color: var(--neon);
+        }
+        .win-btn.close-btn:hover {
+            background: rgba(255, 51, 85, 0.35);
+            border-color: #ff3355;
+            color: #fff;
+        }
+
+        /* Topology SVG Nodes */
+        .topo-node {
+            cursor: pointer;
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .topo-node:hover {
+            filter: drop-shadow(0 0 8px #00ff88);
+        }
+        .topo-line {
+            stroke-dasharray: 6 6;
+            animation: dashFlow 1.5s linear infinite;
+        }
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -12; }
+        }
+    </style>
+</head>
+<body class="text-xs">
+
+    <!-- Background Effects -->
+    <div class="cyber-grid"></div>
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <!-- TOP STATUS BAR -->
+    <header class="fixed top-0 left-0 right-0 h-10 z-50 bg-black/90 border-b border-[#00ff88]/40 backdrop-blur-md flex items-center justify-between px-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5">
+            <div class="w-6 h-6 rounded border border-[#00ff88] bg-[#00ff88]/15 flex items-center justify-center shadow-[0_0_10px_rgba(0,255,136,0.4)]">
+                <span class="neon-text font-bold text-[11px]">S19</span>
+            </div>
+            <div class="leading-tight">
+                <div class="flex items-center gap-2">
+                    <span class="font-bold tracking-wider neon-text text-sm">Shadow_19</span>
+                    <span class="hidden sm:inline-block text-[10px] px-1.5 py-0.5 rounded bg-[#00ff88]/10 border border-[#00ff88]/30 text-[#00ff88]/90">RORO BRAND</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Live Telemetry Strip -->
+        <div class="hidden md:flex items-center gap-4 text-[11px] text-[#9fffd0]/80">
+            <span class="flex items-center gap-1.5">
+                <span id="top-net-dot" class="w-2 h-2 rounded-full bg-[#00ff88] blink"></span>
+                <span id="top-net-label">ONLINE</span>
+            </span>
+            <span class="text-[#00ff88]/40">|</span>
+            <span id="top-mode-label" class="text-[#00ff88]">CYBER OS ENV</span>
+            <span class="text-[#00ff88]/40">|</span>
+            <span id="top-clock" class="font-bold text-white tracking-wider">00:00:00</span>
+        </div>
+
+        <!-- Right Controls: Language Toggle & Reopen -->
+        <div class="flex items-center gap-2">
+            <button id="lang-toggle-btn" onclick="toggleLanguage()" class="px-2.5 py-1 rounded border border-[#00ff88]/40 bg-[#00ff88]/10 hover:bg-[#00ff88]/25 text-[#00ff88] text-[11px] font-semibold transition cursor-pointer">
+                EN / عربي
+            </button>
+            <button onclick="reopenAllClosed()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded border border-[#00ff88]/40 bg-black hover:bg-[#00ff88]/20 text-[#9fffd0] text-[11px] transition cursor-pointer" title="Restore all closed/minimized windows">
+                <span>↺</span>
+                <span data-i18n="reopenAll">Restore Desktop</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN DESKTOP WORKSPACE -->
+    <main id="desktop-workspace" class="cyber-scroll">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 pb-6 max-w-[1800px] mx-auto">
+
+            <!-- 1. SYSTEM CLOCK -->
+            <section id="win-clock" data-title="SYSTEM CLOCK" class="cyber-window lg:col-span-3 min-h-[165px]" onclick="focusWindow('win-clock')">
+                <div class="flex items-center justify-between px-2.5 py-1.5 bg-[#00ff88]/10 border-b border-[#00ff88]/30">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="w-2 h-2 rounded-full bg-[#00ff88] blink"></span>
+                        <span class="font-bold text-[#00ff88] tracking-wide truncate" data-i18n="winClock">SYSTEM CLOCK</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button class="win-btn" onclick="refreshWindow('win-clock', event)" title="Refresh">⟳</button>
+                        <button class="win-btn" onclick="minimizeWindow('win-clock', event)" title="Minimize">_</button>
+                        <button class="win-btn" onclick="toggleMaximize('win-clock', event)" title="Maximize">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('win-clock', event)" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="p-3 flex flex-col justify-between flex-1">
+                    <div class="text-center my-1">
+                        <div id="clock-local" class="text-3xl font-bold neon-text tracking-widest">00:00:00</div>
+                        <div id="clock-date" class="text-[11px] text-[#9fffd0]/80 mt-1">Loading date...</div>
+                    </div>
+                    <div class="mt-2 pt-2 border-t border-[#00ff88]/20 grid grid-cols-2 gap-2 text-[10px]">
+                        <div class="bg-black/50 p-1.5 rounded border border-[#00ff88]/15">
+                            <div class="text-[#00ff88]/70">UTC TIME</div>
+                            <div id="clock-utc" class="text-white font-semibold mt-0.5">--:--:--</div>
+                        </div>
+                        <div class="bg-black/50 p-1.5 rounded border border-[#00ff88]/15">
+                            <div class="text-[#00ff88]/70">TIMEZONE</div>
+                            <div id="clock-tz" class="text-white font-semibold mt-0.5 truncate">--</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. NETWORK STATUS & CONNECTION -->
+            <section id="win-network" data-title="NETWORK STATUS" class="cyber-window lg:col-span-3 min-h-[165px]" onclick="focusWindow('win-network')">
+                <div class="flex items-center justify-between px-2.5 py-1.5 bg-[#00ff88]/10 border-b border-[#00ff88]/30">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="w-2 h-2 rounded-full bg-[#00ff88]"></span>
+                        <span class="font-bold text-[#00ff88] tracking-wide truncate" data-i18n="winNet">NETWORK STATUS</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button class="win-btn" onclick="refreshNetworkStatus(); refreshWindow('win-network', event)" title="Refresh">⟳</button>
+                        <button class="win-btn" onclick="minimizeWindow('win-network', event)" title="Minimize">_</button>
+                        <button class="win-btn" onclick="toggleMaximize('win-network', event)" title="Maximize">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('win-network', event)" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="p-3 flex flex-col justify-between flex-1 gap-2">
+                    <div class="grid grid-cols-2 gap-2 text-[10px]">
+                        <div class="bg-black/60 p-1.5 rounded border border-[#00ff88]/20">
+                            <div class="text-[#00ff88]/70" data-i18n="connState">STATE</div>
+                            <div id="net-online" class="font-bold mt-0.5 text-[#00ff88]">Checking...</div>
+                        </div>
+                        <div class="bg-black/60 p-1.5 rounded border border-[#00ff88]/20">
+                            <div class="text-[#00ff88]/70" data-i18n="connType">LINK TYPE</div>
+                            <div id="net-type" class="font-semibold mt-0.5 text-white truncate">Checking...</div>
+                        </div>
+                    </div>
+                    <div class="bg-black/60 p-1.5 rounded border border-[#00ff88]/20 flex items-center justify-between text-[10px]">
+                        <div>
+                            <div class="text-[#00ff88]/70">LATENCY / PING TEST</div>
+                            <div id="net-ping" class="text-white font-semibold mt-0.5">Not tested yet</div>
+                        </div>
+                        <button onclick="runLatencyTest()" id="btn-ping-test" class="px-2 py-1 rounded bg-[#00ff88]/15 border border-[#00ff88]/50 text-[#00ff88] hover:bg-[#00ff88]/30 cursor-pointer font-semibold">
+                            TEST
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. IP INFORMATION -->
+            <section id="win-ip" data-title="IP INFORMATION" class="cyber-window lg:col-span-3 min-h-[165px]" onclick="focusWindow('win-ip')">
+                <div class="flex items-center justify-between px-2.5 py-1.5 bg-[#00ff88]/10 border-b border-[#00ff88]/30">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                        <span class="font-bold text-[#00ff88] tracking-wide truncate" data-i18n="winIp">IP INFORMATION</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button class="win-btn" onclick="fetchPublicIP(); refreshWindow('win-ip', event)" title="Refresh">⟳</button>
+                        <button class="win-btn" onclick="minimizeWindow('win-ip', event)" title="Minimize">_</button>
+                        <button class="win-btn" onclick="toggleMaximize('win-ip', event)" title="Maximize">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('win-ip', event)" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="p-3 flex flex-col justify-between flex-1">
+                    <div class="bg-black/60 p-2 rounded border border-[#00ff88]/20">
+                        <div class="text-[10px] text-[#00ff88]/70">PUBLIC IPv4 (api.ipify.org)</div>
+                        <div id="ip-value" class="text-base font-bold text-white mt-0.5 tracking-wider">-- Not Fetched --</div>
+                        <div id="ip-status" class="text-[10px] text-[#9fffd0]/70 mt-1">Click Fetch to query real public IP safely.</div>
+                    </div>
+                    <button onclick="fetchPublicIP()" id="btn-fetch-ip" class="mt-2 w-full py-1.5 rounded bg-[#00ff88]/15 border border-[#00ff88]/50 text-[#00ff88] hover:bg-[#00ff88]/30 font-semibold cursor-pointer transition">
+                        FETCH REAL PUBLIC IP
+                    </button>
+                </div>
+            </section>
+
+            <!-- 4. SYSTEM INFORMATION -->
+            <section id="win-sysinfo" data-title="SYSTEM INFO" class="cyber-window lg:col-span-3 min-h-[165px]" onclick="focusWindow('win-sysinfo')">
+                <div class="flex items-center justify-between px-2.5 py-1.5 bg-[#00ff88]/10 border-b border-[#00ff88]/30">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="w-2 h-2 rounded-full bg-[#00ff88]"></span>
+                        <span class="font-bold text-[#00ff88] tracking-wide truncate" data-i18n="winSys">SYSTEM INFORMATION</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button class="win-btn" onclick="populateSystemInfo(); refreshWindow('win-sysinfo', event)" title="Refresh">⟳</button>
+                        <button class="win-btn" onclick="minimizeWindow('win-sysinfo', event)" title="Minimize">_</button>
+                        <button class="win-btn" onclick="toggleMaximize('win-sysinfo', event)" title="Maximize">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('win-sysinfo', event)" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="p-2.5 text-[10px] space-y-1.5 flex-1 overflow-y-auto cyber-scroll" id="sysinfo-body">
+                    <!-- Populated via JS honestly -->
+                </div>
+            </section>
+
+            <!-- 5. NETWORK TOPOLOGY [LAB SIMULATION] -->
+            <section id="win-topology" data-title="NETWORK TOPOLOGY" class="cyber-window lg:col-span-7 min-h-[260px]" onclick="focusWindow('win-topology')">
+                <div class="flex items-center justify-between px-2.5 py-1.5 bg-[#00ff88]/10 border-b border-[#00ff88]/30">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 font-bold">LAB SIMULATION</span>
+                        <span class="font-bold text-[#00ff88] tracking-wide truncate" data-i18n="winTopo">NETWORK TOPOLOGY</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button class="win-btn" onclick="refreshWindow('win-topology', event)" title="Refresh">⟳</button>
+                        <button class="win-btn" onclick="minimizeWindow('win-topology', event)" title="Minimize">_</button>
+                        <button class="win-btn" onclick="toggleMaximize('win-topology', event)" title="Maximize">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('win-topology', event)" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="p-3 flex flex-col flex-1 justify-between gap-2">
+                    <div class="w-full bg-black/60 rounded border border-[#00ff88]/20 p-2 overflow-x-auto">
+                        <svg viewBox="0 0 680 120" class="w-full min-w-[460px] h-auto">
+                            <!-- Connecting Animated Lines -->
+                            <line x1="85" y1="60" x2="205" y2="60" stroke="#00ff88" stroke-width="2" class="topo-line"/>
+                            <line x1="235" y1="60" x2="345" y2="60" stroke="#00ff88" stroke-width="2" class="topo-line"/>
+                            <line x1="375" y1="60" x2="485" y2="60" stroke="#00ff88" stroke-width="2" class="topo-line"/>
+                            <line x1="515" y1="60" x2="605" y2="60" stroke="#00ff88" stroke-width="2" class="topo-line"/>
+
+                            <!-- Client -->
+                            <g class="topo-node" onclick="inspectNode('client')">
+                                <rect x="15" y="30" width="80" height="60" rx="6" fill="#061a10" stroke="#00ff88" stroke-width="1.5"/>
+                                <text x="55" y="55" text-anchor="middle" fill="#00ff88" font-size="11" font-weight="bold">CLIENT</text>
+                                <text x="55" y="73" text-anchor="middle" fill="#9fffd0" font-size="9">Endpoint</text>
+                            </g>
+                            <!-- Firewall -->
+                            <g class="topo-node" onclick="inspectNode('firewall')">
+                                <rect x="165" y="30" width="80" height="60" rx="6" fill="#1a1204" stroke="#ffb000" stroke-width="1.5"/>
+                                <text x="205" y="55" text-anchor="middle" fill="#ffb000" font-size="11" font-weight="bold">FIREWALL</text>
+                                <text x="205" y="73" text-anchor="middle" fill="#ffe2a3" font-size="9">ACL / WAF</text>
+                            </g>
+                            <!-- Gateway -->
+                            <g class="topo-node" onclick="inspectNode('gateway')">
+                                <rect x="305" y="30" width="80" height="60" rx="6" fill="#061a10" stroke="#00ff88" stroke-width="1.5"/>
+                                <text x="345" y="55" text-anchor="middle" fill="#00ff88" font-size="11" font-weight="bold">GATEWAY</text>
+                                <text x="345" y="73" text-anchor="middle" fill="#9fffd0" font-size="9">API / NAT</text>
+                            </g>
+                            <!-- Web Server -->
+                            <g class="topo-node" onclick="inspectNode('web')">
+                                <rect x="445" y="30" width="80" height="60" rx="6" fill="#061a10" stroke="#00ff88" stroke-width="1.5"/>
+                                <text x="485" y="55" text-anchor="middle" fill="#00ff88" font-size="11" font-weight="bold">WEB SRV</text>
+                                <text x="485" y="73" text-anchor="middle" fill="#9fffd0" font-size="9">HTTPS/443</text>
+                            </g>
+                            <!-- Database -->
+                            <g class="topo-node" onclick="inspectNode('db')">
+                                <rect x="580" y="30" width="80" height="60" rx="6" fill="#1a060b" stroke="#ff3355" stroke-width="1.5"/>
+                                <text x="620" y="55" text-anchor="middle" fill="#ff3355" font-size="11" font-weight="bold">DATABASE</text>
+                                <text x="620" y="73" text-anchor="middle" fill="#ffb3c0" font-size="9">Isolated</text>
+                            </g>
+                        </svg>
+                    </div>
+                    <div id="node-inspector" class="bg-black/70 border border-[#00ff88]/30 rounded p-2.5 text-[11px]">
+                        <div class="text-[#00ff88] font-bold">NODE INSPECTOR: Click any node above to inspect its role & hardening tip.</div>
+                        <div class="text-[#9fffd0]/75 mt-1 font-ar">انقر على أي مكون في الشبكة أعلاه لعرض دوره الأمني ونصائح الحماية.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. EVENT LOGS -->
+            <section id="win-logs" data-title="EVENT LOGS" class="cyber-window lg:col-span-5 min-h-[260px] max-h-[300px]" onclick="focusWindow('win-logs')">
+                <div class="flex items-center justify-between px-2.5 py-1.5 bg-[#00ff88]/10 border-b border-[#00ff88]/30">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="w-2 h-2 rounded-full bg-[#00ff88] blink"></span>
+                        <span class="font-bold text-[#00ff88] tracking-wide truncate" data-i18n="winLogs">EVENT LOGS</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button class="win-btn" onclick="clearLogs()" title="Clear Logs">⌫</button>
+                        <button class="win-btn" onclick="refreshWindow('win-logs', event)" title="Refresh">⟳</button>
+                        <button class="win-btn" onclick="minimizeWindow('win-logs', event)" title="Minimize">_</button>
+                        <button class="win-btn" onclick="toggleMaximize('win-logs', event)" title="Maximize">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('win-logs', event)" title="Close">×</button>
+                    </div>
+                </div>
+                <div id="event-logs-container" class="p-2.5 flex-1 overflow-y-auto cyber-scroll bg-black/75 font-mono text-[10px] space-y-1">
+                    <!-- Logs appended dynamically -->
+                </div>
+            </section>
+
+            <!-- 7. MINI APPS LAUNCHER -->
+            <section id="win-apps" data-title="MINI APPS LAUNCHER" class="cyber-window lg:col-span-4 min-h-[220px]" onclick="focusWindow('win-apps')">
+                <div class="flex items-center justify-between px-2.5 py-1.5 bg-[#00ff88]/10 border-b border-[#00ff88]/30">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="w-2 h-2 rounded-full bg-[#00ff88]"></span>
+                        <span class="font-bold text-[#00ff88] tracking-wide truncate" data-i18n="winApps">MINI APPS WORLD</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button class="win-btn" onclick="refreshWindow('win-apps', event)" title="Refresh">⟳</button>
+                        <button class="win-btn" onclick="minimizeWindow('win-apps', event)" title="Minimize">_</button>
+                        <button class="win-btn" onclick="toggleMaximize('win-apps', event)" title="Maximize">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('win-apps', event)" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="p-3 grid grid-cols-2 gap-2.5 flex-1 content-start">
+                    <button onclick="openMiniApp('win-mini-login')" class="p-3 rounded border border-[#00ff88]/40 bg-[#00ff88]/10 hover:bg-[#00ff88]/25 text-left transition cursor-pointer group">
+                        <div class="text-lg">🔐</div>
+                        <div class="font-bold text-[#00ff88] mt-1 group-hover:underline">MINI LOGIN</div>
+                        <div class="text-[9px] text-[#9fffd0]/80">Auth Lab (Safe Demo)</div>
+                    </button>
+                    <button onclick="openMiniApp('win-roro-chat')" class="p-3 rounded border border-cyan-400/40 bg-cyan-500/10 hover:bg-cyan-500/25 text-left transition cursor-pointer group">
+                        <div class="text-lg">💬</div>
+                        <div class="font-bold text-cyan-300 mt-1 group-hover:underline">RORO CHAT</div>
+                        <div class="text-[9px] text-cyan-100/80">Local Demo Messenger</div>
+                    </button>
+                    <div class="col-span-2 p-2 rounded bg-black/60 border border-[#00ff88]/15 text-[10px] text-[#9fffd0]/80">
+                        <span class="text-[#00ff88] font-bold">SHADOW_19 SANDBOX:</span> Interactive labs run locally inside isolated virtual state. Zero external targets.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. GLOBAL CYBER NEWS & LIVE CVE MONITOR [DEMO FEED] -->
+            <section id="win-cve" data-title="CVE & CYBER NEWS" class="cyber-window lg:col-span-4 min-h-[220px]" onclick="focusWindow('win-cve')">
+                <div class="flex items-center justify-between px-2.5 py-1.5 bg-[#00ff88]/10 border-b border-[#00ff88]/30">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="text-[9px] px-1 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 font-bold">DEMO FEED</span>
+                        <span class="font-bold text-[#00ff88] tracking-wide truncate" data-i18n="winCve">CYBER NEWS & CVE</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button class="win-btn" onclick="renderCveDemo(); refreshWindow('win-cve', event)" title="Refresh">⟳</button>
+                        <button class="win-btn" onclick="minimizeWindow('win-cve', event)" title="Minimize">_</button>
+                        <button class="win-btn" onclick="toggleMaximize('win-cve', event)" title="Maximize">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('win-cve', event)" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="p-2.5 flex-1 overflow-y-auto cyber-scroll space-y-2" id="cve-feed-list">
+                    <!-- Populated via JS -->
+                </div>
+            </section>
+
+            <!-- 9. SECURITY ALERTS & SERVER MONITOR [SIMULATED LAB] -->
+            <section id="win-alerts" data-title="SECURITY ALERTS" class="cyber-window lg:col-span-4 min-h-[220px]" onclick="focusWindow('win-alerts')">
+                <div class="flex items-center justify-between px-2.5 py-1.5 bg-[#00ff88]/10 border-b border-[#00ff88]/30">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="text-[9px] px-1 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 font-bold">SIMULATED LAB</span>
+                        <span class="font-bold text-[#00ff88] tracking-wide truncate" data-i18n="winAlerts">ALERTS & SERVERS</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button class="win-btn" onclick="refreshWindow('win-alerts', event)" title="Refresh">⟳</button>
+                        <button class="win-btn" onclick="minimizeWindow('win-alerts', event)" title="Minimize">_</button>
+                        <button class="win-btn" onclick="toggleMaximize('win-alerts', event)" title="Maximize">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('win-alerts', event)" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="p-2.5 space-y-2 flex-1 overflow-y-auto cyber-scroll text-[10px]">
+                    <div class="flex items-center justify-between p-2 rounded bg-black/60 border border-[#00ff88]/20">
+                        <div>
+                            <div class="font-bold text-white">LAB-AUTH-NODE-01</div>
+                            <div class="text-[#9fffd0]/70">HTTP/S Isolated Container</div>
+                        </div>
+                        <span class="px-2 py-0.5 rounded bg-[#00ff88]/20 text-[#00ff88] font-bold">READY</span>
+                    </div>
+                    <div class="flex items-center justify-between p-2 rounded bg-black/60 border border-amber-400/30">
+                        <div>
+                            <div class="font-bold text-white">LAB-SESSION-AUDIT</div>
+                            <div class="text-amber-200/80">Cookie HttpOnly flag check</div>
+                        </div>
+                        <button onclick="openMiniApp('win-mini-login')" class="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 hover:bg-amber-500/35 cursor-pointer font-bold">INSPECT</button>
+                    </div>
+                    <div class="flex items-center justify-between p-2 rounded bg-black/60 border border-[#00ff88]/20">
+                        <div>
+                            <div class="font-bold text-white">LAB-RORO-CHAT-SANDBOX</div>
+                            <div class="text-[#9fffd0]/70">In-Memory Local Queue</div>
+                        </div>
+                        <button onclick="openMiniApp('win-roro-chat')" class="px-2 py-0.5 rounded bg-[#00ff88]/20 border border-[#00ff88]/40 text-[#00ff88] hover:bg-[#00ff88]/35 cursor-pointer font-bold">OPEN</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MINI APP 1: MINI LOGIN (AUTH LAB) - Initially closed until launched -->
+            <section id="win-mini-login" data-title="MINI LOGIN LAB" class="cyber-window closed lg:col-span-6 min-h-[280px]" onclick="focusWindow('win-mini-login')">
+                <div class="flex items-center justify-between px-2.5 py-1.5 bg-[#00ff88]/15 border-b border-[#00ff88]/40">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="text-[9px] px-1 py-0.5 rounded bg-[#00ff88]/20 text-[#00ff88] font-bold">ETHICAL LAB</span>
+                        <span class="font-bold text-white tracking-wide truncate">MINI LOGIN // Authentication Security Lab</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button class="win-btn" onclick="minimizeWindow('win-mini-login', event)" title="Minimize">_</button>
+                        <button class="win-btn" onclick="toggleMaximize('win-mini-login', event)" title="Maximize">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('win-mini-login', event)" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="p-3 space-y-3 flex-1 overflow-y-auto cyber-scroll">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setAuthLabMode('vulnerable')" id="btn-auth-vuln" class="px-3 py-1.5 rounded border border-rose-500/60 bg-rose-500/20 text-rose-200 font-bold cursor-pointer">
+                            1. Vulnerable Session
+                        </button>
+                        <button onclick="setAuthLabMode('patched')" id="btn-auth-patch" class="px-3 py-1.5 rounded border border-[#00ff88]/40 bg-black text-[#9fffd0] hover:bg-[#00ff88]/20 font-bold cursor-pointer">
+                            2. Patched Session
+                        </button>
+                    </div>
+                    <div id="auth-lab-content" class="bg-black/70 border border-rose-500/40 rounded p-3 space-y-2 text-[11px]">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- MINI APP 2: RORO CHAT (DEMO ENVIRONMENT) - Initially closed until launched -->
+            <section id="win-roro-chat" data-title="RORO CHAT DEMO" class="cyber-window closed lg:col-span-6 min-h-[280px]" onclick="focusWindow('win-roro-chat')">
+                <div class="flex items-center justify-between px-2.5 py-1.5 bg-cyan-500/15 border-b border-cyan-400/40">
+                    <div class="flex items-center gap-2 truncate">
+                        <span class="text-[9px] px-1 py-0.5 rounded bg-cyan-500/20 text-cyan-200 font-bold">LOCAL DEMO</span>
+                        <span class="font-bold text-white tracking-wide truncate">RORO CHAT // Isolated Sandbox Messenger</span>
+                    </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button class="win-btn" onclick="minimizeWindow('win-roro-chat', event)" title="Minimize">_</button>
+                        <button class="win-btn" onclick="toggleMaximize('win-roro-chat', event)" title="Maximize">□</button>
+                        <button class="win-btn close-btn" onclick="closeWindow('win-roro-chat', event)" title="Close">×</button>
+                    </div>
+                </div>
+                <div class="p-3 flex flex-col flex-1 gap-2 h-[240px]">
+                    <div id="roro-chat-messages" class="flex-1 overflow-y-auto cyber-scroll bg-black/70 border border-cyan-400/25 rounded p-2.5 space-y-2 text-[11px]">
+                        <div class="text-cyan-300"><span class="font-bold">[SYSTEM]:</span> Welcome to RORO CHAT isolated lab. Messages stay strictly in your browser memory.</div>
+                        <div class="text-[#9fffd0]"><span class="font-bold">[ANALYST_01]:</span> Check the MINI LOGIN lab to compare HttpOnly vs plain cookies.</div>
+                    </div>
+                    <form onsubmit="sendRoroMessage(event)" class="flex gap-2">
+                        <input id="roro-chat-input" type="text" placeholder="Type a simulated message..." class="flex-1 bg-black border border-cyan-400/40 rounded px-2.5 py-1.5 text-white focus:outline-none focus:border-cyan-300 text-[11px]">
+                        <button type="submit" class="px-3 py-1.5 rounded bg-cyan-500/25 border border-cyan-400/60 text-cyan-100 hover:bg-cyan-500/40 font-bold cursor-pointer">
+                            SEND
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- START MENU POPUP -->
+    <div id="start-menu" class="hidden fixed bottom-12 left-2 w-72 bg-[#040d08]/95 border border-[#00ff88] rounded-md shadow-[0_0_25px_rgba(0,255,136,0.3)] z-[90] overflow-hidden backdrop-blur-md">
+        <div class="p-3 bg-[#00ff88]/15 border-b border-[#00ff88]/30 flex items-center justify-between">
+            <div>
+                <div class="font-bold neon-text text-sm">Shadow_19</div>
+                <div class="text-[10px] text-[#9fffd0]/80">SHAHOUDA V19 // RORO CYBER OS</div>
+            </div>
+            <span class="text-[9px] px-1.5 py-0.5 rounded bg-black/60 border border-[#00ff88]/40 text-[#00ff88]">v19.0</span>
+        </div>
+        <div class="p-2 space-y-1 text-[11px] max-h-64 overflow-y-auto cyber-scroll">
+            <button onclick="openMiniApp('win-mini-login'); toggleStartMenu()" class="w-full text-left px-2.5 py-2 rounded hover:bg-[#00ff88]/20 text-[#d6ffe9] flex items-center gap-2 cursor-pointer">
+                <span>🔐</span> MINI LOGIN (Auth Lab)
+            </button>
+            <button onclick="openMiniApp('win-roro-chat'); toggleStartMenu()" class="w-full text-left px-2.5 py-2 rounded hover:bg-[#00ff88]/20 text-[#d6ffe9] flex items-center gap-2 cursor-pointer">
+                <span>💬</span> RORO CHAT (Local Demo)
+            </button>
+            <div class="border-t border-[#00ff88]/20 my-1"></div>
+            <button onclick="reopenAllClosed(); toggleStartMenu()" class="w-full text-left px-2.5 py-2 rounded hover:bg-[#00ff88]/20 text-[#00ff88] flex items-center gap-2 cursor-pointer">
+                <span>↺</span> Restore All Desktop Windows
+            </button>
+        </div>
+    </div>
+
+    <!-- BOTTOM TASKBAR / DOCK -->
+    <footer class="fixed bottom-0 left-0 right-0 h-12 z-50 bg-black/95 border-t border-[#00ff88]/40 backdrop-blur-md flex items-center justify-between px-2 gap-2">
+        <div class="flex items-center gap-2 overflow-x-auto cyber-scroll flex-1">
+            <!-- Start Button -->
+            <button onclick="toggleStartMenu()" class="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded border border-[#00ff88]/60 bg-[#00ff88]/15 hover:bg-[#00ff88]/30 neon-text font-bold cursor-pointer">
+                <span>⊞</span>
+                <span class="text-[11px]">APPS</span>
+            </button>
+            <!-- Dynamic Taskbar Tabs -->
+            <div id="taskbar-tabs" class="flex items-center gap-1.5"></div>
+        </div>
+
+        <!-- Subtitle Brand -->
+        <div class="hidden sm:flex items-center gap-2 shrink-0 text-[10px] text-[#9fffd0]/75 pr-2">
+            <span class="text-[#00ff88] font-bold">SHAHOUDA V19</span>
+            <span>//</span>
+            <span>SAFE LAB MODE</span>
+        </div>
+    </footer>
+
+    <script>
+        // --- State & Translations ---
+        let currentLang = 'en';
+        let zCounter = 20;
+
+        const I18N = {
+            en: {
+                winClock: 'SYSTEM CLOCK',
+                winNet: 'NETWORK STATUS',
+                winIp: 'IP INFORMATION',
+                winSys: 'SYSTEM INFORMATION',
+                winTopo: 'NETWORK TOPOLOGY',
+                winLogs: 'EVENT LOGS',
+                winApps: 'MINI APPS WORLD',
+                winCve: 'CYBER NEWS & CVE',
+                winAlerts: 'ALERTS & SERVERS',
+                connState: 'STATE',
+                connType: 'LINK TYPE',
+                reopenAll: 'Restore Desktop'
+            },
+            ar: {
+                winClock: 'ساعة النظام',
+                winNet: 'حالة الشبكة والاتصال',
+                winIp: 'معلومات عنوان IP',
+                winSys: 'معلومات الجهاز والنظام',
+                winTopo: 'مخطط الشبكة التفاعلي',
+                winLogs: 'سجلات الأحداث المباشرة',
+                winApps: 'عالم التطبيقات المصغرة',
+                winCve: 'أخبار الأمن والثغرات CVE',
+                winAlerts: 'التنبيهات والخوادم',
+                connState: 'الحالة',
+                connType: 'نوع الاتصال',
+                reopenAll: 'استعادة النوافذ'
+            }
+        };
+
+        const TOPO_INFO = {
+            client: {
+                title: 'CLIENT ENDPOINT',
+                en: 'Role: Initiates HTTPS requests. Hardening: Keep browser/OS patched, enable MFA, avoid untrusted extensions.',
+                ar: 'الدور: يرسل طلبات HTTPS. الحماية: تحديث المتصفح والنظام، تفعيل المصادقة الثنائية.'
+            },
+            firewall: {
+                title: 'FIREWALL / WAF',
+                en: 'Role: Filters malicious traffic and enforces ACL rules. Hardening: Default-deny policy, rate limiting, rule audits.',
+                ar: 'الدور: تصفية حركة المرور ومنع الهجمات. الحماية: سياسة المنع الافتراضي وتحديد معدل الطلبات.'
+            },
+            gateway: {
+                title: 'API GATEWAY / NAT',
+                en: 'Role: Routes external traffic to internal services. Hardening: Strict TLS 1.3, JWT verification, centralized logging.',
+                ar: 'الدور: توجيه الطلبات للخدمات الداخلية. الحماية: فرض TLS 1.3 والتحقق من رموز الجلسة.'
+            },
+            web: {
+                title: 'WEB SERVER',
+                en: 'Role: Serves app logic & responds to HTTP/S. Hardening: Disable unused modules, set CSP/HSTS headers, least privilege.',
+                ar: 'الدور: تشغيل التطبيق والرد على الطلبات. الحماية: تفعيل ترويسات الأمان مثل HSTS و CSP.'
+            },
+            db: {
+                title: 'DATABASE (ISOLATED)',
+                en: 'Role: Stores structured data in private subnet. Hardening: Never expose to internet, parameterized queries, encryption at rest.',
+                ar: 'الدور: تخزين البيانات في شبكة معزولة. الحماية: عدم كشفها للإنترنت واستخدام الاستعلامات المحمية.'
+            }
+        };
+
+        // --- Logging Utility ---
+        function logEvent(message, level = 'INFO') {
+            const container = document.getElementById('event-logs-container');
+            if (!container) return;
+            const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
+            let color = 'text-[#9fffd0]';
+            if (level === 'WARN') color = 'text-amber-300';
+            if (level === 'ERR') color = 'text-rose-400';
+            if (level === 'OK') color = 'text-[#00ff88]';
+
+            const line = document.createElement('div');
+            line.className = `${color} leading-tight`;
+            line.innerHTML = `<span class="text-[#00ff88]/50">[${time}]</span> <span class="font-bold">[${level}]</span> ${escapeHtml(message)}`;
+            container.prepend(line);
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+        }
+
+        function clearLogs() {
+            const container = document.getElementById('event-logs-container');
+            if (container) container.innerHTML = '';
+            logEvent('Event logs cleared by operator.', 'INFO');
+        }
+
+        // --- Real-Time Clock ---
+        function updateClock() {
+            const now = new Date();
+            const localStr = now.toLocaleTimeString('en-GB', { hour12: false });
+            const dateStr = now.toLocaleDateString('en-US', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+            const utcStr = now.toISOString().slice(11, 19);
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+
+            document.getElementById('clock-local').textContent = localStr;
+            document.getElementById('top-clock').textContent = localStr;
+            document.getElementById('clock-date').textContent = dateStr;
+            document.getElementById('clock-utc').textContent = utcStr;
+            document.getElementById('clock-tz').textContent = tz;
+        }
+
+        // --- Network Status (Honest Browser API) ---
+        function refreshNetworkStatus() {
+            const online = navigator.onLine;
+            const netEl = document.getElementById('net-online');
+            const topDot = document.getElementById('top-net-dot');
+            const topLabel = document.getElementById('top-net-label');
+
+            if (online) {
+                netEl.textContent = 'ONLINE';
+                netEl.className = 'font-bold mt-0.5 text-[#00ff88]';
+                topDot.className = 'w-2 h-2 rounded-full bg-[#00ff88] blink';
+                topLabel.textContent = 'ONLINE';
+            } else {
+                netEl.textContent = 'OFFLINE';
+                netEl.className = 'font-bold mt-0.5 text-rose-400';
+                topDot.className = 'w-2 h-2 rounded-full bg-rose-500';
+                topLabel.textContent = 'OFFLINE';
+            }
+
+            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            const typeEl = document.getElementById('net-type');
+            if (conn && (conn.effectiveType || conn.type)) {
+                typeEl.textContent = `${(conn.type || conn.effectiveType).toUpperCase()}${conn.downlink ? ' (~' + conn.downlink + ' Mbps)' : ''}`;
+            } else {
+                typeEl.textContent = 'Browser API limited';
+            }
+        }
+
+        // --- Real Lightweight Latency Test ---
+        async function runLatencyTest() {
+            const pingEl = document.getElementById('net-ping');
+            const btn = document.getElementById('btn-ping-test');
+            btn.disabled = true;
+            pingEl.textContent = 'Measuring...';
+            logEvent('Running real lightweight latency test...', 'INFO');
+
+            const start = performance.now();
+            try {
+                await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
+                const ms = Math.round(performance.now() - start);
+                pingEl.textContent = `${ms} ms (api.ipify.org)`;
+                pingEl.className = 'text-[#00ff88] font-bold mt-0.5';
+                logEvent(`Latency test completed: ${ms} ms`, 'OK');
+            } catch (e) {
+                pingEl.textContent = 'Blocked / Offline';
+                pingEl.className = 'text-amber-300 font-semibold mt-0.5';
+                logEvent('Latency test unreachable (CORS/offline).', 'WARN');
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // --- Real Public IP Fetch ---
+        async function fetchPublicIP() {
+            const ipVal = document.getElementById('ip-value');
+            const ipStatus = document.getElementById('ip-status');
+            ipVal.textContent = 'Querying...';
+            ipStatus.textContent = 'Contacting api.ipify.org...';
+            logEvent('Fetching real public IP from api.ipify.org...', 'INFO');
+
+            try {
+                const res = await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                ipVal.textContent = data.ip;
+                ipVal.className = 'text-base font-bold text-[#00ff88] mt-0.5 tracking-wider';
+                ipStatus.textContent = 'Verified via public CORS-friendly API.';
+                logEvent(`Public IP resolved: ${data.ip}`, 'OK');
+            } catch (e) {
+                ipVal.textContent = 'Unavailable';
+                ipVal.className = 'text-base font-bold text-rose-400 mt-0.5';
+                ipStatus.textContent = 'Offline or blocked by network/CORS. No fake IP shown.';
+                logEvent('Public IP fetch failed (offline/blocked).', 'ERR');
+            }
+        }
+
+        // --- Honest System Information ---
+        function populateSystemInfo() {
+            const body = document.getElementById('sysinfo-body');
+            const cores = navigator.hardwareConcurrency || 'Not exposed';
+            const mem = navigator.deviceMemory ? `~${navigator.deviceMemory} GB (capped)` : 'Browser API limited';
+            const platform = navigator.platform || 'Unknown';
+            const res = `${window.innerWidth} × ${window.innerHeight}`;
+            const lang = navigator.language || 'Unknown';
+
+            body.innerHTML = `
+                <div class="flex justify-between border-b border-[#00ff88]/15 pb-1"><span class="text-[#00ff88]/70">PLATFORM</span><span class="text-white font-semibold">${escapeHtml(platform)}</span></div>
+                <div class="flex justify-between border-b border-[#00ff88]/15 pb-1"><span class="text-[#00ff88]/70">CPU CORES</span><span class="text-white font-semibold">${escapeHtml(cores)}</span></div>
+                <div class="flex justify-between border-b border-[#00ff88]/15 pb-1"><span class="text-[#00ff88]/70">DEVICE RAM</span><span class="text-white font-semibold">${escapeHtml(mem)}</span></div>
+                <div class="flex justify-between border-b border-[#00ff88]/15 pb-1"><span class="text-[#00ff88]/70">VIEWPORT</span><span class="text-white font-semibold">${escapeHtml(res)}</span></div>
+                <div class="flex justify-between"><span class="text-[#00ff88]/70">LOCALE</span><span class="text-white font-semibold">${escapeHtml(lang)}</span></div>
+            `;
+        }
+
+        // --- Network Topology Inspector ---
+        function inspectNode(key) {
+            const info = TOPO_INFO[key];
+            if (!info) return;
+            document.getElementById('node-inspector').innerHTML = `
+                <div class="text-[#00ff88] font-bold">${info.title}</div>
+                <div class="text-white mt-1">${info.en}</div>
+                <div class="text-[#9fffd0]/90 mt-1 font-ar">${info.ar}</div>
+            `;
+            logEvent(`Inspected topology node: ${info.title}`, 'INFO');
+        }
+
+        // --- CVE Demo Feed ---
+        function renderCveDemo() {
+            const list = document.getElementById('cve-feed-list');
+            const items = [
+                { id: 'NVD-INTEGRATION-NOTE', sev: 'INFO', desc: 'In Android/Kotlin prod, connect Retrofit to NVD CVE 2.0 REST API with local Room caching.' },
+                { id: 'SAMPLE-CVE-AUTH-01', sev: 'HIGH', desc: 'Demo Card: Missing HttpOnly/Secure cookie flags expose session tokens to XSS theft.' },
+                { id: 'SAMPLE-CVE-TLS-02', sev: 'MED', desc: 'Demo Card: Weak cipher suites allow downgrade attacks. Enforce TLS 1.3.' }
+            ];
+            list.innerHTML = items.map(item => `
+                <div class="p-2 rounded bg-black/60 border border-[#00ff88]/20">
+                    <div class="flex items-center justify-between">
+                        <span class="font-bold text-white">${item.id}</span>
+                        <span class="text-[9px] px-1.5 py-0.5 rounded ${item.sev === 'HIGH' ? 'bg-rose-500/20 text-rose-300' : item.sev === 'MED' ? 'bg-amber-500/20 text-amber-300' : 'bg-[#00ff88]/20 text-[#00ff88]'} font-bold">${item.sev}</span>
+                    </div>
+                    <div class="text-[10px] text-[#9fffd0]/80 mt-1">${item.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        // --- MINI LOGIN Auth Lab ---
+        function setAuthLabMode(mode) {
+            const box = document.getElementById('auth-lab-content');
+            const vBtn = document.getElementById('btn-auth-vuln');
+            const pBtn = document.getElementById('btn-auth-patch');
+
+            if (mode === 'vulnerable') {
+                vBtn.className = 'px-3 py-1.5 rounded border border-rose-500 bg-rose-500/25 text-rose-100 font-bold cursor-pointer';
+                pBtn.className = 'px-3 py-1.5 rounded border border-[#00ff88]/40 bg-black text-[#9fffd0] hover:bg-[#00ff88]/20 font-bold cursor-pointer';
+                box.className = 'bg-black/70 border border-rose-500/50 rounded p-3 space-y-2 text-[11px]';
+                box.innerHTML = `
+                    <div class="text-rose-400 font-bold">VULNERABLE SESSION CONFIGURATION</div>
+                    <pre class="bg-black p-2 rounded border border-rose-500/30 text-rose-200 overflow-x-auto">Set-Cookie: session_id=12345abc; Path=/</pre>
+                    <p class="text-white">Issue: Missing <span class="text-rose-300 font-bold">HttpOnly</span>, <span class="text-rose-300 font-bold">Secure</span>, and <span class="text-rose-300 font-bold">SameSite</span> flags. JavaScript can read the cookie directly, and it may travel over unencrypted HTTP.</p>
+                    <p class="text-[#9fffd0]/90 font-ar">المشكلة: غياب خصائص الأمان يسمح بسرقة الجلسة عبر ثغرات XSS أو اعتراض الشبكة غير المشفرة.</p>
+                `;
+                logEvent('MINI LOGIN Lab switched to Vulnerable Session view.', 'WARN');
+            } else {
+                pBtn.className = 'px-3 py-1.5 rounded border border-[#00ff88] bg-[#00ff88]/25 text-white font-bold cursor-pointer';
+                vBtn.className = 'px-3 py-1.5 rounded border border-rose-500/40 bg-black text-rose-200 hover:bg-rose-500/20 font-bold cursor-pointer';
+                box.className = 'bg-black/70 border border-[#00ff88]/50 rounded p-3 space-y-2 text-[11px]';
+                box.innerHTML = `
+                    <div class="text-[#00ff88] font-bold">PATCHED / HARDENED SESSION</div>
+                    <pre class="bg-black p-2 rounded border border-[#00ff88]/30 text-[#00ff88] overflow-x-auto">Set-Cookie: session_id=cryptoRand; HttpOnly; Secure; SameSite=Strict</pre>
+                    <p class="text-white">Protection: <span class="text-[#00ff88] font-bold">HttpOnly</span> blocks JS access, <span class="text-[#00ff88] font-bold">Secure</span> enforces HTTPS, and <span class="text-[#00ff88] font-bold">SameSite=Strict</span> mitigates CSRF.</p>
+                    <p class="text-[#9fffd0]/90 font-ar">الحماية: منع JavaScript من قراءة الجلسة، فرض التشفير عبر HTTPS، وتقليل مخاطر CSRF.</p>
+                `;
+                logEvent('MINI LOGIN Lab switched to Patched Session view.', 'OK');
+            }
+        }
+
+        // --- RORO CHAT Local Sandbox ---
+        function sendRoroMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('roro-chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            const list = document.getElementById('roro-chat-messages');
+            const msg = document.createElement('div');
+            msg.className = 'text-white';
+            msg.innerHTML = `<span class="font-bold text-[#00ff88]">[YOU]:</span> ${escapeHtml(text)}`;
+            list.appendChild(msg);
+            list.scrollTop = list.scrollHeight;
+            input.value = '';
+            logEvent('Sent simulated message inside RORO CHAT sandbox.', 'INFO');
+        }
+
+        // --- Window Management ---
+        function focusWindow(id) {
+            document.querySelectorAll('.cyber-window').forEach(w => w.classList.remove('active-win'));
+            const win = document.getElementById(id);
+            if (win) {
+                win.classList.add('active-win');
+                win.style.zIndex = ++zCounter;
+            }
+        }
+
+        function minimizeWindow(id, e) {
+            if (e) e.stopPropagation();
+            const win = document.getElementById(id);
+            if (!win) return;
+            win.classList.remove('maximized');
+            win.classList.add('minimized');
+            logEvent(`Minimized window: ${win.dataset.title}`, 'INFO');
+            updateTaskbar();
+        }
+
+        function toggleMaximize(id, e) {
+            if (e) e.stopPropagation();
+            const win = document.getElementById(id);
+            if (!win) return;
+            win.classList.remove('minimized', 'closed');
+            const isMax = win.classList.toggle('maximized');
+            logEvent(`${isMax ? 'Maximized' : 'Restored'} window: ${win.dataset.title}`, 'INFO');
+            focusWindow(id);
+            updateTaskbar();
+        }
+
+        function closeWindow(id, e) {
+            if (e) e.stopPropagation();
+            const win = document.getElementById(id);
+            if (!win) return;
+            win.classList.remove('maximized', 'minimized');
+            win.classList.add('closed');
+            logEvent(`Closed window: ${win.dataset.title}`, 'WARN');
+            updateTaskbar();
+        }
+
+        function refreshWindow(id, e) {
+            if (e) e.stopPropagation();
+            const win = document.getElementById(id);
+            if (!win) return;
+            logEvent(`Refreshed module: ${win.dataset.title}`, 'OK');
+        }
+
+        function openMiniApp(id) {
+            const win = document.getElementById(id);
+            if (!win) return;
+            win.classList.remove('closed', 'minimized');
+            focusWindow(id);
+            win.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            logEvent(`Launched Mini App: ${win.dataset.title}`, 'OK');
+            updateTaskbar();
+        }
+
+        function reopenAllClosed() {
+            document.querySelectorAll('.cyber-window').forEach(w => {
+                if (w.id === 'win-mini-login' || w.id === 'win-roro-chat') return;
+                w.classList.remove('closed', 'minimized', 'maximized');
+            });
+            logEvent('Restored all primary desktop windows.', 'OK');
+            updateTaskbar();
+        }
+
+        function updateTaskbar() {
+            const tabs = document.getElementById('taskbar-tabs');
+            tabs.innerHTML = '';
+            document.querySelectorAll('.cyber-window').forEach(win => {
+                if (win.classList.contains('closed')) return;
+                const isMin = win.classList.contains('minimized');
+                const btn = document.createElement('button');
+                btn.className = `shrink-0 px-2.5 py-1 rounded text-[10px] border cursor-pointer transition ${isMin ? 'bg-black border-[#00ff88]/25 text-[#9fffd0]/70' : 'bg-[#00ff88]/15 border-[#00ff88]/50 text-[#00ff88] font-semibold'}`;
+                btn.textContent = win.dataset.title;
+                btn.onclick = () => {
+                    if (isMin) {
+                        win.classList.remove('minimized');
+                        focusWindow(win.id);
+                        logEvent(`Restored window: ${win.dataset.title}`, 'INFO');
+                    } else {
+                        minimizeWindow(win.id);
+                    }
+                    updateTaskbar();
+                };
+                tabs.appendChild(btn);
+            });
+        }
+
+        function toggleStartMenu() {
+            document.getElementById('start-menu').classList.toggle('hidden');
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            const dict = I18N[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                    el.classList.toggle('font-ar', currentLang === 'ar');
+                }
+            });
+            logEvent(`UI language switched to ${currentLang.toUpperCase()}.`, 'INFO');
+        }
+
+        // --- Boot Sequence ---
+        window.addEventListener('load', () => {
+            updateClock();
+            setInterval(updateClock, 1000);
+            refreshNetworkStatus();
+            window.addEventListener('online', () => { refreshNetworkStatus(); logEvent('Network link restored: ONLINE', 'OK'); });
+            window.addEventListener('offline', () => { refreshNetworkStatus(); logEvent('Network link lost: OFFLINE', 'ERR'); });
+            window.addEventListener('resize', populateSystemInfo);
+
+            populateSystemInfo();
+            renderCveDemo();
+            setAuthLabMode('vulnerable');
+            updateTaskbar();
+            logEvent('Shadow_19 // SHAHOUDA V19 environment initialized.', 'OK');
+            logEvent('All telemetry uses honest browser APIs. Simulated labs are clearly labeled.', 'INFO');
+        });
+    </script>
+</body>
+</html>
