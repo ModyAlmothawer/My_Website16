@@ -1,0 +1,16 @@
+{
+  "name": "Shadow_19 by RORO",
+  "short_name": "Shadow_19",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#060b0c",
+  "theme_color": "#07100f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
