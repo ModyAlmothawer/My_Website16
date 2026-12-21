@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#090b12">
+<meta name="description" content="BLACK CHAT AI - Your intelligent assistant">
+<title>BLACK CHAT AI</title>
+
+<style>
+:root{
+ --bg:#090b12;
+ --panel:#111522;
+ --panel2:#191f2e;
+ --gold:#d8b15d;
+ --text:#f4f5f8;
+ --muted:#9299a9;
+ --border:#252c3b;
+ --green:#41d69a;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,Tahoma,sans-serif;
+ height:100dvh;
+ overflow:hidden;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{height:100%;display:flex;flex-direction:column}
+.header{
+ height:64px;flex-shrink:0;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ padding:0 15px;
+ background:var(--panel);
+ border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{
+ width:38px;height:38px;border-radius:12px;
+ background:linear-gradient(145deg,#f1d48c,#a77b2d);
+ color:#111;display:grid;place-items:center;
+ font-weight:900;font-size:19px;
+}
+.brand h1{font-size:16px;margin:0}
+.brand small{color:var(--gold);font-size:10px}
+.header-actions{display:flex;gap:8px}
+.icon-btn{
+ background:var(--panel2);border:1px solid var(--border);
+ color:var(--text);border-radius:10px;
+ width:38px;height:38px;font-size:18px;
+}
+.main{flex:1;min-height:0;display:flex;position:relative}
+.sidebar{
+ width:260px;flex-shrink:0;
+ background:var(--panel);
+ border-left:1px solid var(--border);
+ padding:14px;display:flex;flex-direction:column;
+}
+.new-chat{
+ background:var(--gold);color:#17130a;
+ border:0;border-radius:12px;padding:13px;
+ font-weight:bold;width:100%;
+}
+.side-title{color:var(--muted);font-size:12px;margin:22px 5px 10px}
+.history{overflow:auto;flex:1}
+.history-item{
+ padding:12px;border-radius:10px;
+ color:var(--muted);font-size:13px;
+ white-space:nowrap;overflow:hidden;
+ text-overflow:ellipsis;cursor:pointer;
+}
+.history-item.active,.history-item:hover{
+ background:var(--panel2);color:var(--text)
+}
+.profile{
+ border-top:1px solid var(--border);
+ padding-top:14px;font-size:12px;color:var(--muted);
+}
+.profile strong{color:var(--gold)}
+.chat{flex:1;min-width:0;display:flex;flex-direction:column}
+.chat-top{
+ padding:12px 18px;border-bottom:1px solid var(--border);
+ display:flex;justify-content:space-between;align-items:center;
+}
+.model{font-size:13px;color:var(--gold)}
+.status{font-size:11px;color:var(--green)}
+.messages{
+ flex:1;overflow-y:auto;padding:25px 15px;
+ display:flex;flex-direction:column;gap:20px;
+}
+.welcome{
+ margin:auto;text-align:center;max-width:520px;
+ padding:25px 10px;
+}
+.welcome-logo{
+ width:72px;height:72px;margin:0 auto 20px;
+ display:grid;place-items:center;border-radius:24px;
+ background:linear-gradient(145deg,#f1d48c,#a77b2d);
+ color:#111;font-size:34px;font-weight:900;
+}
+.welcome h2{font-size:25px;margin:10px 0}
+.welcome p{color:var(--muted);line-height:1.8;font-size:14px}
+.suggestions{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin-top:25px;
+}
+.suggestion{
+ text-align:right;padding:14px;
+ border:1px solid var(--border);
+ background:var(--panel);color:var(--text);
+ border-radius:12px;font-size:12px;
+}
+.suggestion:hover{border-color:var(--gold)}
+.message{
+ max-width:85%;padding:13px 15px;
+ border-radius:15px;line-height:1.8;
+ font-size:14px;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.user{align-self:flex-start;background:#252b3a}
+.assistant{align-self:flex-end;background:var(--panel2);border:1px solid var(--border)}
+.message-label{font-size:10px;color:var(--gold);margin-bottom:5px}
+.composer-wrap{
+ padding:12px 15px 15px;
+ background:var(--bg);
+ border-top:1px solid var(--border);
+}
+.composer{
+ max-width:850px;margin:auto;
+ display:flex;align-items:flex-end;gap:9px;
+ padding:9px;background:var(--panel);
+ border:1px solid var(--border);border-radius:17px;
+}
+.composer textarea{
+ flex:1;min-width:0;max-height:120px;
+ resize:none;background:transparent;
+ border:0;outline:0;color:var(--text);
+ padding:9px;line-height:1.5;
+}
+.send{
+ background:var(--gold);color:#111;
+ border:0;width:42px;height:42px;
+ border-radius:12px;font-size:19px;font-weight:bold;
+}
+.send:disabled{opacity:.4}
+.disclaimer{
+ text-align:center;color:var(--muted);
+ font-size:10px;margin-top:9px;
+}
+.mobile-only{display:none}
+@media(max-width:700px){
+ .sidebar{
+  position:absolute;z-index:5;top:0;bottom:0;
+  right:0;width:min(290px,85vw);
+  transform:translateX(110%);
+  transition:transform .2s;
+  box-shadow:-10px 0 30px #0008;
+ }
+ .sidebar.open{transform:translateX(0)}
+ .mobile-only{display:block}
+ .welcome h2{font-size:21px}
+ .suggestions{grid-template-columns:1fr}
+ .message{max-width:94%}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="header">
+ <div class="brand">
+  <button class="icon-btn mobile-only" id="menuBtn">☰</button>
+  <div class="logo">B</div>
+  <div>
+   <h1>BLACK CHAT AI</h1>
+   <small>INTELLIGENCE PLATFORM</small>
+  </div>
+ </div>
+ <div class="header-actions">
+  <button class="icon-btn" id="themeBtn" title="تغيير المظهر">◐</button>
+  <button class="icon-btn" id="newBtn" title="محادثة جديدة">＋</button>
+ </div>
+</header>
+
+<main class="main">
+
+<aside class="sidebar" id="sidebar">
+ <button class="new-chat" id="sideNewBtn">＋ محادثة جديدة</button>
+ <div class="side-title">المحادثات السابقة</div>
+ <div class="history" id="history"></div>
+ <div class="profile">
+  <strong>AHMED EMAD</strong><br>
+  مطور BLACK CHAT AI
+ </div>
+</aside>
+
+<section class="chat">
+ <div class="chat-top">
+  <span class="model">✦ BLACK AI</span>
+  <span class="status">● الواجهة جاهزة</span>
+ </div>
+
+ <div class="messages" id="messages">
+  <div class="welcome" id="welcome">
+   <div class="welcome-logo">B</div>
+   <h2>أهلاً بك في BLACK CHAT AI</h2>
+   <p>
+    مساعدك الذكي للبرمجة والتعلم وتحليل الملفات
+    والإبداع. ابدأ محادثة جديدة واكتب ما تريد.
+   </p>
+   <div class="suggestions">
+    <button class="suggestion" data-prompt="علمني البرمجة من البداية">💻 علمني البرمجة من البداية</button>
+    <button class="suggestion" data-prompt="اشرح لي أساسيات الأمن السيبراني">🛡️ أساسيات الأمن السيبراني</button>
+    <button class="suggestion" data-prompt="ساعدني في إنشاء موقع احترافي">🌐 إنشاء موقع احترافي</button>
+    <button class="suggestion" data-prompt="اكتب لي خطة لتعلم الذكاء الاصطناعي">🧠 تعلم الذكاء الاصطناعي</button>
+   </div>
+  </div>
+ </div>
+
+ <div class="composer-wrap">
+  <div class="composer">
+   <textarea id="prompt" rows="1" placeholder="اكتب رسالتك هنا..."></textarea>
+   <button class="send" id="sendBtn" title="إرسال">➤</button>
+  </div>
+  <div class="disclaimer">
+   BLACK CHAT AI — نسخة الواجهة الأولية، محرك الذكاء الاصطناعي لم يتم توصيله بعد.
+  </div>
+ </div>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const messages=$('messages');
+ const prompt=$('prompt');
+ const history=$('history');
+ const sidebar=$('sidebar');
+
+ let conversations=[];
+ let currentId=null;
+
+ try{
+  conversations=JSON.parse(localStorage.getItem('black_ai_chats')||'[]');
+  if(!Array.isArray(conversations)) conversations=[];
+ }catch(e){conversations=[]}
+
+ function save(){
+  try{
+   localStorage.setItem('black_ai_chats',JSON.stringify(conversations));
+  }catch(e){}
+ }
+
+ function current(){
+  return conversations.find(c=>c.id===currentId);
+ }
+
+ function renderHistory(){
+  history.innerHTML='';
+  conversations.slice().reverse().forEach(c=>{
+   const item=document.createElement('div');
+   item.className='history-item'+(c.id===currentId?' active':'');
+   item.textContent=c.title||'محادثة جديدة';
+   item.onclick=()=>openChat(c.id);
+   history.appendChild(item);
+  });
+ }
+
+ function showWelcome(){
+  messages.innerHTML='';
+  const welcome=document.createElement('div');
+  welcome.className='welcome';
+  welcome.id='welcome';
+  welcome.innerHTML=`
+   <div class="welcome-logo">B</div>
+   <h2>أهلاً بك في BLACK CHAT AI</h2>
+   <p>مساعدك الذكي للبرمجة والتعلم وتحليل الملفات والإبداع.</p>
+   <div class="suggestions">
+    <button class="suggestion" data-prompt="علمني البرمجة من البداية">💻 علمني البرمجة</button>
+    <button class="suggestion" data-prompt="اشرح لي أساسيات الأمن السيبراني">🛡️ الأمن السيبراني</button>
+    <button class="suggestion" data-prompt="ساعدني في إنشاء موقع احترافي">🌐 إنشاء موقع</button>
+    <button class="suggestion" data-prompt="اكتب لي خطة لتعلم الذكاء الاصطناعي">🧠 الذكاء الاصطناعي</button>
+   </div>`;
+  messages.appendChild(welcome);
+  bindSuggestions();
+ }
+
+ function addMessage(role,text){
+  const box=document.createElement('div');
+  box.className='message '+(role==='user'?'user':'assistant');
+  const label=document.createElement('div');
+  label.className='message-label';
+  label.textContent=role==='user'?'أنت':'BLACK CHAT AI';
+  const content=document.createElement('div');
+  content.textContent=text;
+  box.append(label,content);
+  messages.appendChild(box);
+  messages.scrollTop=messages.scrollHeight;
+ }
+
+ function openChat(id){
+  const c=conversations.find(x=>x.id===id);
+  if(!c)return;
+  currentId=id;
+  messages.innerHTML='';
+  c.messages.forEach(m=>addMessage(m.role,m.text));
+  renderHistory();
+  sidebar.classList.remove('open');
+ }
+
+ function newChat(){
+  currentId=null;
+  showWelcome();
+  renderHistory();
+  prompt.focus();
+  sidebar.classList.remove('open');
+ }
+
+ function bindSuggestions(){
+  document.querySelectorAll('[data-prompt]').forEach(btn=>{
+   btn.onclick=()=>{
+    prompt.value=btn.dataset.prompt;
+    sendMessage();
+   };
+  });
+ }
+
+ function sendMessage(){
+  const text=prompt.value.trim();
+  if(!text)return;
+
+  if(!current()){
+   currentId=Date.now().toString();
+   conversations.push({
+    id:currentId,
+    title:text.slice(0,35),
+    messages:[]
+   });
+  }
+
+  const c=current();
+  c.messages.push({role:'user',text});
+  save();
+
+  messages.querySelector('.welcome')?.remove();
+  addMessage('user',text);
+
+  prompt.value='';
+  prompt.style.height='auto';
+
+  const reply='تم استلام رسالتك وحفظها في المحادثة. واجهة BLACK CHAT AI تعمل محلياً حالياً، لكن محرك الذكاء الاصطناعي لم يتم ربطه بالسيرفر بعد. سنوصله في الملفات القادمة.';
+  c.messages.push({role:'assistant',text:reply});
+  save();
+  addMessage('assistant',reply);
+  renderHistory();
+ }
+
+ $('sendBtn').onclick=sendMessage;
+ $('newBtn').onclick=newChat;
+ $('sideNewBtn').onclick=newChat;
+ $('menuBtn').onclick=()=>sidebar.classList.toggle('open');
+
+ prompt.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey){
+   e.preventDefault();
+   sendMessage();
+  }
+ });
+
+ prompt.addEventListener('input',()=>{
+  prompt.style.height='auto';
+  prompt.style.height=Math.min(prompt.scrollHeight,120)+'px';
+ });
+
+ $('themeBtn').onclick=()=>{
+  const root=document.documentElement;
+  const light=root.dataset.theme!=='light';
+  root.dataset.theme=light?'light':'dark';
+  if(light){
+   root.style.setProperty('--bg','#f1f3f7');
+   root.style.setProperty('--panel','#ffffff');
+   root.style.setProperty('--panel2','#e8ebf2');
+   root.style.setProperty('--text','#171a23');
+   root.style.setProperty('--muted','#626b7d');
+   root.style.setProperty('--border','#d9deea');
+  }else{
+   root.style.setProperty('--bg','#090b12');
+   root.style.setProperty('--panel','#111522');
+   root.style.setProperty('--panel2','#191f2e');
+   root.style.setProperty('--text','#f4f5f8');
+   root.style.setProperty('--muted','#9299a9');
+   root.style.setProperty('--border','#252c3b');
+  }
+ };
+
+ renderHistory();
+ bindSuggestions();
+})();
+</script>
+</body>
+</html>
