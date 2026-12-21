@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow_19 | SHAHOUDA V19 - معمل الأمن السيبراني المتكامل V4.0</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-deep: #030704;
+            --card-bg: #08120c;
+            --neon: #00ff88;
+            --cyan: #00e5ff;
+            --amber: #ffb300;
+            --red: #ff4757;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            width: 100%;
+            background-color: var(--bg-deep);
+            color: #ecfff5;
+            font-family: 'Cairo', sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* خلفية الشبكة السيبرانية */
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to left, rgba(0, 255, 136, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 136, 0.045) 1px, transparent 1px);
+            background-size: 46px 46px;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .neon-text {
+            color: var(--neon);
+            text-shadow: 0 0 14px rgba(0, 255, 136, 0.55);
+        }
+
+        .cyber-card {
+            background: var(--card-bg);
+            border: 1.5px solid rgba(0, 255, 136, 0.28);
+            border-radius: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.72);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .cyber-card:hover {
+            border-color: rgba(0, 255, 136, 0.65);
+        }
+
+        .sidebar-link {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 15px;
+            color: #caffdf;
+            border: 1.5px solid transparent;
+            background: transparent;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.18s ease;
+        }
+
+        .sidebar-link:hover {
+            background: rgba(0, 255, 136, 0.08);
+            border-color: rgba(0, 255, 136, 0.35);
+            color: #ffffff;
+        }
+
+        .sidebar-link.active {
+            background: rgba(0, 255, 136, 0.16);
+            border-color: var(--neon);
+            color: var(--neon);
+            box-shadow: 0 0 18px rgba(0, 255, 136, 0.22);
+        }
+
+        .btn-neon {
+            background: rgba(0, 255, 136, 0.12);
+            border: 2px solid var(--neon);
+            color: #ecfff5;
+            font-weight: 800;
+            border-radius: 12px;
+            padding: 10px 18px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .btn-neon:hover {
+            background: var(--neon);
+            color: #030704;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.45);
+        }
+
+        .btn-solid-neon {
+            background: var(--neon);
+            border: 2px solid var(--neon);
+            color: #030704;
+            font-weight: 900;
+            border-radius: 12px;
+            padding: 12px 22px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            box-shadow: 0 0 18px rgba(0, 255, 136, 0.35);
+        }
+
+        .btn-solid-neon:hover {
+            opacity: 0.92;
+            transform: translateY(-1px);
+        }
+
+        /* شاشة الدخول السينمائية (Matrix Boot Screen) */
+        #boot-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: #030704;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+        #boot-screen.hidden-boot {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #matrix-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.42;
+        }
+
+        /* إشعار النقاط (Toast) */
+        #xp-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 120;
+            transform: translateY(160%);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #xp-toast.show { transform: translateY(0); }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.35; }
+        }
+        .pulse-dot { animation: pulseDot 1.5s infinite; }
+
+        /* شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #030704; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 255, 136, 0.38); border-radius: 6px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--neon); }
+
+        /* خلفية القائمة للهواتف */
+        #sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 40;
+            display: none;
+        }
+        #sidebar-overlay.open { display: block; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div class="cyber-grid"></div>
+
+    <!-- إشعار عائم للرسائل ونقاط الخبرة -->
+    <div id="xp-toast" class="cyber-card px-5 py-3.5 border-2 border-[#00ff88] bg-[#030704]/95 flex items-center gap-3 shadow-[0_0_25px_rgba(0,255,136,0.45)]">
+        <span id="xp-toast-icon" class="text-2xl">⚡</span>
+        <div>
+            <div id="xp-toast-title" class="font-black text-[#00ff88] text-base">+50 XP</div>
+            <div id="xp-toast-msg" class="text-sm text-white">تم إتمام المهمة بنجاح!</div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         شاشة الدخول السينمائية (Matrix Boot Screen)
+    =========================================== -->
+    <div id="boot-screen">
+        <canvas id="matrix-canvas"></canvas>
+        <div class="relative z-10 w-full max-w-xl mx-4 p-6 sm:p-10 rounded-3xl border-2 border-[#00ff88] bg-[#030704]/90 backdrop-blur-md text-center shadow-[0_0_50px_rgba(0,255,136,0.3)]">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-2xl border-2 border-[#00ff88] bg-[#00ff88]/15 flex items-center justify-center shadow-[0_0_22px_rgba(0,255,136,0.48)]">
+                <span class="neon-text text-3xl font-black mono">S19</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-black neon-text">Shadow_19</h1>
+            <p class="text-base sm:text-lg text-[#caffdf] mt-1 font-bold">
+                معمل الأمن السيبراني المتكامل • <span class="mono">SHAHOUDA V19 (V4.0)</span>
+            </p>
+
+            <div id="boot-log" class="mt-6 text-right bg-[#020503] border border-[#00ff88]/40 rounded-xl p-4 h-36 overflow-y-auto space-y-1.5 text-sm font-semibold text-[#00ff88]">
+                <div>&gt; جاري تهيئة معمل Shadow_19 V4.0...</div>
+            </div>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <button onclick="enterApp()" class="btn-solid-neon flex-1 text-lg sm:text-xl py-3.5">
+                    دخول إلى المعمل السيبراني
+                </button>
+                <button onclick="enterApp()" class="btn-neon py-3.5 px-6 text-sm sm:text-base">
+                    تخطي
+                </button>
+            </div>
+            <p class="text-xs text-[#9fffc8]/80 mt-4">
+                جميع التطبيقات المصغرة والمختبرات تعمل في بيئة محاكاة معزولة محليًا لأغراض التعلم الدفاعي فقط.
+            </p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         الهيكل الرئيسي: قائمة جانبية يمنى + محتوى
+    =========================================== -->
+    <div id="sidebar-overlay" onclick="toggleMobileSidebar(false)"></div>
+
+    <div class="relative z-10 min-h-screen flex">
+
+        <!-- القائمة الجانبية اليمنى (Fixed Right Sidebar) -->
+        <aside id="sidebar" class="fixed top-0 right-0 z-50 h-screen w-72 bg-[#050b07]/98 border-l-2 border-[#00ff88]/30 flex flex-col justify-between p-4 transition-transform duration-300 translate-x-full lg:translate-x-0 overflow-y-auto">
+            <div class="space-y-5">
+                <!-- شعار التطبيق -->
+                <div class="flex items-center justify-between border-b border-[#00ff88]/25 pb-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl border-2 border-[#00ff88] bg-[#00ff88]/15 flex items-center justify-center">
+                            <span class="neon-text font-black text-lg mono">S19</span>
+                        </div>
+                        <div>
+                            <div class="font-black text-xl neon-text leading-none">Shadow_19</div>
+                            <div class="text-xs text-[#9fffc8]/80 font-bold mono mt-1">SHAHOUDA V19 • V4.0</div>
+                        </div>
+                    </div>
+                    <button onclick="toggleMobileSidebar(false)" class="lg:hidden text-[#00ff88] text-2xl font-bold px-2">×</button>
+                </div>
+
+                <!-- روابط الأقسام المستقلة الستة -->
+                <nav class="space-y-2">
+                    <div class="text-xs font-bold text-[#9fffc8]/60 px-3 mb-1">أقسام المعمل</div>
+                    <button id="nav-dashboard" onclick="navigate('dashboard')" class="sidebar-link active">
+                        <span class="text-xl">🏠</span>
+                        <span>1. لوحة القيادة</span>
+                    </button>
+                    <button id="nav-learn" onclick="navigate('learn')" class="sidebar-link">
+                        <span class="text-xl">📚</span>
+                        <span>2. قسم التعلم</span>
+                    </button>
+                    <button id="nav-practice" onclick="navigate('practice')" class="sidebar-link">
+                        <span class="text-xl">🧪</span>
+                        <span>3. قسم التجربة (المختبر)</span>
+                    </button>
+                    <button id="nav-resources" onclick="navigate('resources')" class="sidebar-link">
+                        <span class="text-xl">🌐</span>
+                        <span>4. الروابط والمراجع الرسمية</span>
+                    </button>
+                    <button id="nav-checklist" onclick="navigate('checklist')" class="sidebar-link">
+                        <span class="text-xl">🛡️</span>
+                        <span>5. التحديات والحماية</span>
+                    </button>
+                    <button id="nav-dev" onclick="navigate('dev')" class="sidebar-link border-[#ffb300]/30 text-[#ffe082]">
+                        <span class="text-xl">🔐</span>
+                        <span>6. لوحة المطور</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- إخلاء مسؤولية صادق وأنيق -->
+            <div class="mt-4 bg-[#08120c] border border-[#00ff88]/25 rounded-xl p-3.5 text-xs text-[#caffdf] space-y-1">
+                <div class="font-black text-[#00ff88]">🛡️ بيئة تعليمية معزولة</div>
+                <p class="leading-relaxed">
+                    التطبيقات المصغرة محاكاة محلية للتعلم الدفاعي فقط. الساعة وحالة الاتصال ومعلومات الجهاز حقيقية من المتصفح.
+                </p>
+            </div>
+        </aside>
+
+        <!-- منطقة المحتوى الرئيسية -->
+        <div class="flex-1 lg:mr-72 flex flex-col min-h-screen w-full">
+
+            <!-- الشريط العلوي -->
+            <header class="sticky top-0 z-30 bg-[#030704]/95 border-b border-[#00ff88]/30 backdrop-blur-md">
+                <div class="px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleMobileSidebar(true)" class="lg:hidden px-3 py-1.5 rounded-lg border border-[#00ff88]/50 text-[#00ff88] font-bold text-lg">
+                            ☰
+                        </button>
+                        <h2 id="header-page-title" class="text-lg sm:text-xl font-black text-white">
+                            1. لوحة القيادة
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 sm:gap-3">
+                        <!-- بطاقة الرتبة و XP -->
+                        <div class="bg-[#08120c] border border-[#00ff88]/35 rounded-xl px-3.5 py-1.5 min-w-[160px] sm:min-w-[200px]">
+                            <div class="flex items-center justify-between text-xs font-bold mb-1">
+                                <span id="hdr-rank" class="text-[#00ff88]">مبتدئ</span>
+                                <span id="hdr-xp" class="mono text-white">0 XP</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-black rounded-full overflow-hidden">
+                                <div id="hdr-xp-bar" class="h-full bg-[#00ff88] transition-all duration-500" style="width: 5%"></div>
+                            </div>
+                        </div>
+
+                        <!-- زر الصوت -->
+                        <button id="btn-sound" onclick="toggleSound()" class="px-3 py-2 rounded-xl border border-[#00ff88]/35 bg-[#08120c] text-[#00ff88] text-sm font-bold hover:bg-[#00ff88]/15 cursor-pointer" title="تشغيل/كتم الصوت">
+                            🔊
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- المحتوى -->
+            <main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+
+                <!-- ==========================================
+                     1. لوحة القيادة (Dashboard)
+                =========================================== -->
+                <section id="page-dashboard" class="space-y-6">
+                    <!-- رسالة الترحيب والصدق التقني -->
+                    <div class="cyber-card p-6 bg-gradient-to-l from-[#0a1c12] to-[#08120c] border-[#00ff88]/50">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="space-y-2">
+                                <span class="inline-block px-3 py-1 rounded-full bg-[#00ff88]/15 border border-[#00ff88]/40 text-[#00ff88] text-xs font-bold">
+                                    Shadow_19 • SHAHOUDA V19 V4.0
+                                </span>
+                                <h1 class="text-2xl sm:text-3xl font-black text-white">معمل الأمن السيبراني المتكامل</h1>
+                                <p class="text-[#caffdf] text-sm sm:text-base max-w-2xl">
+                                    منصة عربية متكاملة تجمع بين <strong>قسم التعلم</strong> (مسار ومكتبة كتب بشرح صوتي) و<strong>قسم التجربة</strong> (6 تطبيقات مصغرة معزولة محليًا لتجربة الفحص وتطبيق الحماية بنفسك).
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-2.5">
+                                <button onclick="navigate('learn')" class="btn-solid-neon whitespace-nowrap">📚 ابدأ التعلم</button>
+                                <button onclick="navigate('practice')" class="btn-neon whitespace-nowrap">🧪 اذهب للتجربة</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- معلومات الجهاز والاتصال الحقيقية -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="text-lg font-black text-white">🖥️ مراقبة النظام والاتصال الحقيقية</h3>
+                            <span class="text-xs px-3 py-1 rounded-full bg-[#00e5ff]/15 border border-[#00e5ff]/40 text-[#00e5ff] font-bold">
+                                بيانات حقيقية مباشرة من المتصفح
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div class="cyber-card p-4">
+                                <div class="text-xs text-[#9fffc8] font-bold">الساعة الرقمية الحقيقية</div>
+                                <div id="tel-clock" class="text-2xl font-black text-white mono mt-1">00:00:00</div>
+                                <div id="tel-date" class="text-xs text-[#b8ffd4] mt-1">...</div>
+                            </div>
+                            <div class="cyber-card p-4">
+                                <div class="text-xs text-[#9fffc8] font-bold">حالة الاتصال بالإنترنت</div>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <span id="tel-net-dot" class="w-3 h-3 rounded-full bg-[#00ff88] pulse-dot"></span>
+                                    <span id="tel-net-status" class="text-xl font-black text-[#00ff88]">متصل</span>
+                                </div>
+                                <div class="text-xs text-[#b8ffd4] mt-1">تُحدَّث تلقائيًا عند تغير الاتصال</div>
+                            </div>
+                            <div class="cyber-card p-4">
+                                <div class="text-xs text-[#9fffc8] font-bold">نوع الاتصال (إن توفر)</div>
+                                <div id="tel-conn-type" class="text-xl font-black text-[#00e5ff] mt-1">غير متاح</div>
+                                <div class="text-xs text-[#b8ffd4] mt-1">يعتمد على دعم المتصفح</div>
+                            </div>
+                            <div class="cyber-card p-4">
+                                <div class="text-xs text-[#9fffc8] font-bold">معلومات الجهاز والمتصفح</div>
+                                <div id="tel-device-info" class="text-base font-bold text-white mt-1">--</div>
+                                <div id="tel-screen" class="text-xs text-[#b8ffd4] mono mt-1">--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ملخص التقدم -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="cyber-card p-4 text-center">
+                            <div class="text-xs text-[#9fffc8] font-bold">الكتب المقروءة</div>
+                            <div id="stat-books" class="text-3xl font-black text-[#00ff88] mono mt-1">0/6</div>
+                        </div>
+                        <div class="cyber-card p-4 text-center">
+                            <div class="text-xs text-[#9fffc8] font-bold">التطبيقات المؤمّنة</div>
+                            <div id="stat-labs" class="text-3xl font-black text-[#00e5ff] mono mt-1">0/6</div>
+                        </div>
+                        <div class="cyber-card p-4 text-center">
+                            <div class="text-xs text-[#9fffc8] font-bold">خطوات الحماية</div>
+                            <div id="stat-checks" class="text-3xl font-black text-[#ffb300] mono mt-1">0/8</div>
+                        </div>
+                        <div class="cyber-card p-4 text-center">
+                            <div class="text-xs text-[#9fffc8] font-bold">نقاط الخبرة (XP)</div>
+                            <div id="stat-xp" class="text-3xl font-black text-white mono mt-1">0</div>
+                        </div>
+                    </div>
+
+                    <!-- الطرفية التفاعلية + سجل الأحداث المباشر -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <!-- Cyber Terminal -->
+                        <div class="lg:col-span-7 cyber-card p-5 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#00ff88]/25 pb-2.5">
+                                <h3 class="text-lg font-black neon-text">💻 طرفية الأوامر التفاعلية (Cyber Terminal)</h3>
+                                <span class="text-xs text-[#9fffc8]">أوامر محلية آمنة</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="runCmd('help')" class="btn-neon !py-1 !px-2.5 text-xs mono">help</button>
+                                <button onclick="runCmd('status')" class="btn-neon !py-1 !px-2.5 text-xs mono">status</button>
+                                <button onclick="runCmd('whoami')" class="btn-neon !py-1 !px-2.5 text-xs mono">whoami</button>
+                                <button onclick="runCmd('scan')" class="btn-neon !py-1 !px-2.5 text-xs mono">scan</button>
+                                <button onclick="runCmd('netinfo')" class="btn-neon !py-1 !px-2.5 text-xs mono">netinfo</button>
+                                <button onclick="runCmd('clear')" class="btn-neon !border-[#ff4757]/60 !text-[#ff8a94] !py-1 !px-2.5 text-xs mono">clear</button>
+                            </div>
+                            <div id="term-out" class="bg-[#020503] border border-[#00ff88]/35 rounded-xl p-3.5 h-56 overflow-y-auto space-y-1.5 text-sm">
+                                <div class="text-[#00ff88]">&gt; مرحبًا بك في طرفية Shadow_19 V4.0. اكتب <span class="mono">help</span> لعرض الأوامر المتاحة.</div>
+                            </div>
+                            <form onsubmit="submitTerminalForm(event)" class="flex gap-2">
+                                <input id="term-in" type="text" placeholder="اكتب أمرًا مثل: help أو scan..." class="flex-1 px-4 py-2 rounded-xl bg-black border border-[#00ff88]/45 text-white mono text-sm focus:outline-none focus:border-[#00ff88]">
+                                <button type="submit" class="btn-solid-neon !py-2 !px-5 text-sm">تنفيذ</button>
+                            </form>
+                        </div>
+
+                        <!-- Live Event Log -->
+                        <div class="lg:col-span-5 cyber-card p-5 space-y-3">
+                            <div class="flex items-center justify-between border-b border-[#00ff88]/25 pb-2.5">
+                                <h3 class="text-lg font-black text-[#00e5ff]">📜 سجل الأحداث المباشر</h3>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#00ff88] pulse-dot"></span>
+                            </div>
+                            <div id="event-log" class="bg-[#020503] border border-[#00ff88]/30 rounded-xl p-3.5 h-[296px] overflow-y-auto space-y-2 text-xs sm:text-sm"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     2. قسم التعلم (Learn Section)
+                =========================================== -->
+                <section id="page-learn" class="hidden space-y-5">
+                    <!-- تبويبا قسم التعلم -->
+                    <div class="cyber-card p-3 flex flex-wrap gap-2">
+                        <button id="learn-tab-books" onclick="switchLearnTab('books')" class="btn-solid-neon !py-2 !px-5 text-sm sm:text-base">
+                            📖 مكتبة الكتب والشروحات
+                        </button>
+                        <button id="learn-tab-roadmap" onclick="switchLearnTab('roadmap')" class="btn-neon !py-2 !px-5 text-sm sm:text-base">
+                            🧭 مسار التعلم خطوة بخطوة (1 إلى 6)
+                        </button>
+                    </div>
+
+                    <!-- تبويب: مسار التعلم -->
+                    <div id="learn-roadmap-view" class="hidden space-y-4">
+                        <div class="cyber-card p-5">
+                            <h3 class="text-xl font-black text-[#00ff88]">🧭 مسار التعلم المنظم من المستوى 1 إلى 6</h3>
+                            <p class="text-sm text-[#caffdf] mt-1">اتبع الخطوات بالترتيب: اقرأ الكتاب ثم طبّق عمليًا في قسم التجربة لتثبيت المعلومة.</p>
+                        </div>
+                        <div id="roadmap-list" class="space-y-3"></div>
+                    </div>
+
+                    <!-- تبويب: مكتبة الكتب -->
+                    <div id="learn-books-view" class="space-y-5">
+                        <!-- البحث والتصفية -->
+                        <div id="library-controls" class="cyber-card p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                            <div class="flex flex-wrap gap-2">
+                                <button onclick="filterBooks('الكل', this)" class="filter-btn btn-neon !py-1.5 !px-4 text-sm !bg-[#00ff88] !text-black">الكل</button>
+                                <button onclick="filterBooks('مبتدئ', this)" class="filter-btn btn-neon !py-1.5 !px-4 text-sm">مبتدئ</button>
+                                <button onclick="filterBooks('متوسط', this)" class="filter-btn btn-neon !py-1.5 !px-4 text-sm">متوسط</button>
+                                <button onclick="filterBooks('متقدم', this)" class="filter-btn btn-neon !py-1.5 !px-4 text-sm">متقدم</button>
+                            </div>
+                            <input id="book-search" type="text" oninput="renderBooks()" placeholder="🔍 ابحث في الكتب (مثال: التشفير، SQL)..." class="md:w-80 px-4 py-2 rounded-xl bg-black border border-[#00ff88]/40 text-white text-sm focus:outline-none focus:border-[#00ff88]">
+                        </div>
+
+                        <!-- شبكة الكتب -->
+                        <div id="books-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+                        <!-- قارئ الكتب المنظم -->
+                        <div id="book-reader" class="hidden space-y-5">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <button onclick="closeReader()" class="btn-neon text-sm !py-2">→ العودة إلى المكتبة</button>
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="speakCurrentBook()" class="btn-neon !border-[#00e5ff] !text-[#00e5ff] hover:!bg-[#00e5ff] hover:!text-black text-sm !py-2">🔊 تشغيل القراءة الصوتية</button>
+                                    <button onclick="stopSpeech()" class="btn-neon !border-[#ffb300] !text-[#ffb300] hover:!bg-[#ffb300] hover:!text-black text-sm !py-2">⏹ إيقاف الصوت</button>
+                                </div>
+                            </div>
+
+                            <div class="cyber-card p-6 sm:p-8 space-y-5">
+                                <div class="border-b border-[#00ff88]/25 pb-4">
+                                    <span id="rd-level" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#00ff88]/15 border border-[#00ff88]/40 text-[#00ff88] mb-2"></span>
+                                    <h2 id="rd-title" class="text-2xl sm:text-3xl font-black text-white"></h2>
+                                </div>
+
+                                <div class="p-5 rounded-xl bg-[#00e5ff]/10 border-r-4 border-[#00e5ff]">
+                                    <h4 class="font-black text-[#00e5ff] text-lg mb-1">💡 ملخص في سطرين</h4>
+                                    <p id="rd-simple" class="text-white text-base"></p>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <h4 class="font-black text-white text-lg">📖 الشرح التفصيلي العميق</h4>
+                                    <div id="rd-details" class="space-y-3"></div>
+                                </div>
+
+                                <div class="p-5 rounded-xl bg-[#00ff88]/10 border-r-4 border-[#00ff88]">
+                                    <h4 class="font-black text-[#00ff88] text-lg mb-1">🛡️ قائمة الحماية العملية</h4>
+                                    <p id="rd-protect" class="text-white text-base"></p>
+                                </div>
+
+                                <div class="pt-4 border-t border-[#00ff88]/25 flex flex-wrap items-center justify-between gap-3">
+                                    <button id="rd-mark-btn" onclick="markBookRead()" class="btn-solid-neon text-base">✅ تحديد كمقروء (+50 XP)</button>
+                                    <button id="rd-lab-btn" class="btn-neon !border-[#00e5ff] !text-[#00e5ff] hover:!bg-[#00e5ff] hover:!text-black text-base">🧪 جرّب عمليًا في قسم التجربة ←</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     3. قسم التجربة - مختبر التطبيقات المصغرة
+                =========================================== -->
+                <section id="page-practice" class="hidden space-y-5">
+                    <div class="p-3.5 rounded-xl bg-[#ffb300]/15 border border-[#ffb300]/60 text-center text-[#ffd166] font-bold text-sm">
+                        ⚠️ بيئة محاكاة معزولة محليًا 100% — جميع التطبيقات المصغرة هنا لأغراض التعلم الدفاعي فقط ولا تتصل بأي خوادم أو حسابات حقيقية.
+                    </div>
+
+                    <!-- الخطوة 1: اختر التطبيق التجريبي المعزول -->
+                    <div class="space-y-2">
+                        <div class="text-sm font-black text-[#00ff88]">① اختر التطبيق التجريبي المعزول:</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                            <button id="lab-tab-login" onclick="selectLab('login')" class="sidebar-link active !justify-center !text-center !p-3 !text-xs sm:!text-sm border border-[#00ff88]/30">🔐 MINI LOGIN</button>
+                            <button id="lab-tab-chat" onclick="selectLab('chat')" class="sidebar-link !justify-center !text-center !p-3 !text-xs sm:!text-sm border border-[#00ff88]/30">💬 RORO CHAT</button>
+                            <button id="lab-tab-shop" onclick="selectLab('shop')" class="sidebar-link !justify-center !text-center !p-3 !text-xs sm:!text-sm border border-[#00ff88]/30">🛒 MINI SHOP</button>
+                            <button id="lab-tab-bank" onclick="selectLab('bank')" class="sidebar-link !justify-center !text-center !p-3 !text-xs sm:!text-sm border border-[#00ff88]/30">🏦 MINI BANK</button>
+                            <button id="lab-tab-server" onclick="selectLab('server')" class="sidebar-link !justify-center !text-center !p-3 !text-xs sm:!text-sm border border-[#00ff88]/30">🖥️ MINI SERVER</button>
+                            <button id="lab-tab-api" onclick="selectLab('api')" class="sidebar-link !justify-center !text-center !p-3 !text-xs sm:!text-sm border border-[#00ff88]/30">🔗 MINI API</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                        <!-- شاشة التطبيق المعزول -->
+                        <div class="lg:col-span-7 cyber-card p-5 sm:p-6 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#00ff88]/25 pb-3">
+                                <h3 id="lab-title" class="text-xl font-black text-white"></h3>
+                                <span id="lab-status-badge" class="px-3 py-1 rounded-full text-xs font-black"></span>
+                            </div>
+                            <div id="lab-stage" class="bg-black/60 border border-[#00ff88]/20 rounded-xl p-5 min-h-[250px]"></div>
+                        </div>
+
+                        <!-- لوحة الفحص والحماية (الخطوتان 2 و 3) -->
+                        <div class="lg:col-span-5 cyber-card p-5 sm:p-6 space-y-4">
+                            <h3 class="text-lg font-black text-[#00ff88] border-b border-[#00ff88]/25 pb-3">🧭 أداة الفحص والحماية الأخلاقية</h3>
+
+                            <!-- ② نفّذ الفحص -->
+                            <div class="p-4 rounded-xl bg-black/50 border border-[#00e5ff]/40 space-y-2">
+                                <div class="font-bold text-[#00e5ff] text-sm">② نفّذ الفحص بالأداة الأخلاقية</div>
+                                <p id="lab-scan-desc" class="text-xs text-[#d4ffe6]"></p>
+                                <button onclick="labRunScan()" class="btn-neon !border-[#00e5ff] !text-[#00e5ff] hover:!bg-[#00e5ff] hover:!text-black w-full !py-2 text-sm">
+                                    🔍 تشغيل أداة الفحص
+                                </button>
+                                <div id="lab-scan-result" class="text-xs sm:text-sm text-[#e0e0e0] pt-1">
+                                    اضغط على "تشغيل أداة الفحص" لتحليل التطبيق المعزول.
+                                </div>
+                            </div>
+
+                            <!-- ③ طبّق الحماية وأعد الفحص -->
+                            <div class="p-4 rounded-xl bg-black/50 border border-[#00ff88]/45 space-y-2">
+                                <div class="font-bold text-[#00ff88] text-sm">③ طبّق الحماية وأعد الفحص للتأكد</div>
+                                <p id="lab-fix-desc" class="text-xs text-[#d4ffe6]"></p>
+                                <button onclick="labApplyFix()" class="btn-solid-neon w-full !py-2.5 text-sm">
+                                    🛡️ تطبيق الحماية وإغلاق الثغرة (+100 XP)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     4. قسم الروابط والمراجع الرسمية
+                =========================================== -->
+                <section id="page-resources" class="hidden space-y-5">
+                    <div class="cyber-card p-5">
+                        <h3 class="text-xl font-black text-[#00ff88]">🌐 الروابط والمراجع الرسمية الموثوقة</h3>
+                        <p class="text-sm text-[#caffdf] mt-1">مصادر عالمية آمنة للتعلم والتوثيق الرسمي، تفتح جميعها في تبويب جديد.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <a href="https://owasp.org/" target="_blank" rel="noopener noreferrer" class="cyber-card p-5 flex flex-col justify-between gap-3 hover:border-[#00ff88]">
+                            <div>
+                                <div class="font-black text-xl text-[#00ff88] mono">OWASP Foundation</div>
+                                <p class="text-sm text-[#d4ffe6] mt-2">المنظمة المرجعية الأولى عالميًا لمعايير أمن تطبيقات الويب وقائمة OWASP Top 10.</p>
+                            </div>
+                            <span class="text-xs font-bold text-[#00e5ff]">فتح الموقع الرسمي ↗</span>
+                        </a>
+                        <a href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer" class="cyber-card p-5 flex flex-col justify-between gap-3 hover:border-[#00ff88]">
+                            <div>
+                                <div class="font-black text-xl text-[#00e5ff] mono">NVD / CVE</div>
+                                <p class="text-sm text-[#d4ffe6] mt-2">قاعدة البيانات الوطنية الرسمية للثغرات الأمنية المنشورة عالميًا (CVE).</p>
+                            </div>
+                            <span class="text-xs font-bold text-[#00e5ff]">فتح الموقع الرسمي ↗</span>
+                        </a>
+                        <a href="https://developer.mozilla.org/en-US/docs/Web/Security" target="_blank" rel="noopener noreferrer" class="cyber-card p-5 flex flex-col justify-between gap-3 hover:border-[#00ff88]">
+                            <div>
+                                <div class="font-black text-xl text-[#ffb300] mono">MDN Web Security</div>
+                                <p class="text-sm text-[#d4ffe6] mt-2">توثيق موزيلا الرسمي لحماية تطبيقات الويب، HTTPS، ملفات Cookies، وCSP.</p>
+                            </div>
+                            <span class="text-xs font-bold text-[#00e5ff]">فتح الموقع الرسمي ↗</span>
+                        </a>
+                        <a href="https://portswigger.net/web-security" target="_blank" rel="noopener noreferrer" class="cyber-card p-5 flex flex-col justify-between gap-3 hover:border-[#00ff88]">
+                            <div>
+                                <div class="font-black text-xl text-[#00ff88] mono">PortSwigger Academy</div>
+                                <p class="text-sm text-[#d4ffe6] mt-2">أكاديمية مجانية ممتازة لفهم ثغرات الويب وطرق تأمينها بمختبرات رسمية.</p>
+                            </div>
+                            <span class="text-xs font-bold text-[#00e5ff]">فتح الموقع الرسمي ↗</span>
+                        </a>
+                        <a href="https://tryhackme.com/" target="_blank" rel="noopener noreferrer" class="cyber-card p-5 flex flex-col justify-between gap-3 hover:border-[#00ff88]">
+                            <div>
+                                <div class="font-black text-xl text-[#00e5ff] mono">TryHackMe</div>
+                                <p class="text-sm text-[#d4ffe6] mt-2">منصة تدريبية تفاعلية للمبتدئين والمتوسطين لتعلم الأمن السيبراني خطوة بخطوة.</p>
+                            </div>
+                            <span class="text-xs font-bold text-[#00e5ff]">فتح الموقع الرسمي ↗</span>
+                        </a>
+                        <a href="https://academy.hackthebox.com/" target="_blank" rel="noopener noreferrer" class="cyber-card p-5 flex flex-col justify-between gap-3 hover:border-[#00ff88]">
+                            <div>
+                                <div class="font-black text-xl text-[#ffb300] mono">Hack The Box Academy</div>
+                                <p class="text-sm text-[#d4ffe6] mt-2">أكاديمية متخصصة بمسارات منهجية للدفاع السيبراني واختبار الاختراق الأخلاقي.</p>
+                            </div>
+                            <span class="text-xs font-bold text-[#00e5ff]">فتح الموقع الرسمي ↗</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     5. التحديات والحماية اليومية
+                =========================================== -->
+                <section id="page-checklist" class="hidden space-y-6">
+                    <div class="cyber-card p-6 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-xl font-black text-white">🛡️ قائمة الحماية اليومية (8 خطوات عملية)</h3>
+                                <p class="text-sm text-[#b8ffd4]">كل خطوة تكملها تمنحك <span class="text-[#00ff88] font-bold">+25 XP</span> وتقربك من الرتبة التالية.</p>
+                            </div>
+                            <span id="check-progress-text" class="mono font-black text-[#00ff88] text-lg">0 / 8</span>
+                        </div>
+                        <div class="w-full h-3 bg-black rounded-full overflow-hidden border border-[#00ff88]/30">
+                            <div id="check-progress-bar" class="h-full bg-[#00ff88] transition-all duration-300" style="width: 0%"></div>
+                        </div>
+                        <div id="checklist-items" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2"></div>
+                    </div>
+
+                    <div class="cyber-card p-6 space-y-4">
+                        <h3 class="text-xl font-black text-[#00e5ff]">🏆 الرتب والإنجازات</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right border-collapse">
+                                <thead>
+                                    <tr class="border-b border-[#00ff88]/30 text-[#9fffc8] text-sm">
+                                        <th class="py-3 px-4">الرتبة</th>
+                                        <th class="py-3 px-4">النقاط المطلوبة</th>
+                                        <th class="py-3 px-4">الحالة</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="ranks-table-body" class="text-sm sm:text-base divide-y divide-[#00ff88]/15"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     6. لوحة المطور (محمية بالرمز: RA123AAA)
+                =========================================== -->
+                <section id="page-dev" class="hidden space-y-6">
+                    <!-- شاشة القفل -->
+                    <div id="dev-lock-screen" class="cyber-card p-8 max-w-md mx-auto text-center space-y-4 border-[#ffb300]/60">
+                        <div class="w-16 h-16 mx-auto rounded-2xl bg-[#ffb300]/15 border-2 border-[#ffb300] flex items-center justify-center text-3xl">
+                            🔐
+                        </div>
+                        <h3 class="text-2xl font-black text-white">لوحة المطور محمية</h3>
+                        <p class="text-sm text-[#caffdf]">أدخل رمز المطور للوصول إلى أدوات التحكم الكاملة في المعمل.</p>
+                        <form onsubmit="unlockDevPanel(event)" class="space-y-3">
+                            <input id="dev-pass-input" type="password" placeholder="أدخل رمز الدخول..." class="w-full px-4 py-3 rounded-xl bg-black border border-[#ffb300]/50 text-white text-center mono text-lg focus:outline-none focus:border-[#00ff88]">
+                            <button type="submit" class="btn-solid-neon w-full py-3">فتح لوحة المطور</button>
+                        </form>
+                        <div id="dev-pass-error" class="text-sm font-bold text-[#ff6b7a] hidden">رمز الدخول غير صحيح!</div>
+                    </div>
+
+                    <!-- محتوى لوحة المطور بعد الفتح -->
+                    <div id="dev-panel-content" class="hidden space-y-6">
+                        <div class="cyber-card p-5 flex flex-wrap items-center justify-between gap-3 border-[#00ff88]">
+                            <div>
+                                <h3 class="text-xl font-black neon-text">⚙️ لوحة تحكم المطور الكاملة</h3>
+                                <p class="text-xs text-[#b8ffd4]">تم فتح الصلاحية بالرمز <span class="mono">RA123AAA</span></p>
+                            </div>
+                            <button onclick="lockDevPanel()" class="btn-neon !border-[#ffb300] !text-[#ffb300] hover:!bg-[#ffb300] hover:!text-black text-sm !py-2">🔒 قفل اللوحة</button>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                            <!-- إظهار/إخفاء الأقسام -->
+                            <div class="cyber-card p-5 space-y-3">
+                                <h4 class="font-black text-[#00e5ff] text-lg">👁️ إظهار أو إخفاء أقسام القائمة الجانبية</h4>
+                                <div class="space-y-2 text-sm">
+                                    <label class="flex items-center justify-between p-2.5 rounded-lg bg-black/50 border border-[#00ff88]/20 cursor-pointer">
+                                        <span>1. لوحة القيادة</span>
+                                        <input type="checkbox" checked onchange="toggleNavVisibility('dashboard', this.checked)" class="w-5 h-5 accent-[#00ff88]">
+                                    </label>
+                                    <label class="flex items-center justify-between p-2.5 rounded-lg bg-black/50 border border-[#00ff88]/20 cursor-pointer">
+                                        <span>2. قسم التعلم</span>
+                                        <input type="checkbox" checked onchange="toggleNavVisibility('learn', this.checked)" class="w-5 h-5 accent-[#00ff88]">
+                                    </label>
+                                    <label class="flex items-center justify-between p-2.5 rounded-lg bg-black/50 border border-[#00ff88]/20 cursor-pointer">
+                                        <span>3. قسم التجربة (المختبر)</span>
+                                        <input type="checkbox" checked onchange="toggleNavVisibility('practice', this.checked)" class="w-5 h-5 accent-[#00ff88]">
+                                    </label>
+                                    <label class="flex items-center justify-between p-2.5 rounded-lg bg-black/50 border border-[#00ff88]/20 cursor-pointer">
+                                        <span>4. الروابط والمراجع الرسمية</span>
+                                        <input type="checkbox" checked onchange="toggleNavVisibility('resources', this.checked)" class="w-5 h-5 accent-[#00ff88]">
+                                    </label>
+                                    <label class="flex items-center justify-between p-2.5 rounded-lg bg-black/50 border border-[#00ff88]/20 cursor-pointer">
+                                        <span>5. التحديات والحماية</span>
+                                        <input type="checkbox" checked onchange="toggleNavVisibility('checklist', this.checked)" class="w-5 h-5 accent-[#00ff88]">
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- التحكم في XP والصوت والتنبيهات -->
+                            <div class="cyber-card p-5 space-y-4">
+                                <h4 class="font-black text-[#00ff88] text-lg">🎛️ التحكم السريع في النظام</h4>
+                                <div class="space-y-2">
+                                    <label class="text-xs text-[#b8ffd4] font-bold">تعديل نقاط الخبرة XP فورًا:</label>
+                                    <div class="flex gap-2">
+                                        <input id="dev-xp-input" type="number" min="0" value="0" class="flex-1 px-3 py-2 rounded-xl bg-black border border-[#00ff88]/40 text-white mono">
+                                        <button onclick="devSetXP()" class="btn-solid-neon !py-2 !px-4 text-sm">تحديث</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-black/50 border border-[#00ff88]/20">
+                                    <span class="text-sm font-bold">المؤثرات الصوتية السيبرانية</span>
+                                    <button onclick="toggleSound()" class="btn-neon !py-1.5 !px-4 text-xs">تبديل الصوت</button>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs text-[#b8ffd4] font-bold">إرسال تنبيه مخصص لسجل الأحداث المباشر:</label>
+                                    <div class="flex gap-2">
+                                        <input id="dev-alert-input" type="text" placeholder="اكتب نص التنبيه..." class="flex-1 px-3 py-2 rounded-xl bg-black border border-[#00ff88]/40 text-white text-sm">
+                                        <button onclick="devSendAlert()" class="btn-neon !py-2 !px-4 text-sm">إرسال</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- إضافة كتاب تعليمي جديد -->
+                            <div class="cyber-card p-5 space-y-3 lg:col-span-2">
+                                <h4 class="font-black text-[#ffb300] text-lg">➕ إضافة كتاب تعليمي جديد مباشرة إلى قسم التعلم</h4>
+                                <form onsubmit="devAddBook(event)" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                    <input id="new-book-title" required type="text" placeholder="عنوان الكتاب (مثال: أساسيات لينكس)" class="px-4 py-2.5 rounded-xl bg-black border border-[#00ff88]/40 text-white text-sm">
+                                    <select id="new-book-level" class="px-4 py-2.5 rounded-xl bg-black border border-[#00ff88]/40 text-white text-sm">
+                                        <option value="مبتدئ">مبتدئ</option>
+                                        <option value="متوسط">متوسط</option>
+                                        <option value="متقدم">متقدم</option>
+                                    </select>
+                                    <input id="new-book-simple" required type="text" placeholder="ملخص في سطرين..." class="md:col-span-2 px-4 py-2.5 rounded-xl bg-black border border-[#00ff88]/40 text-white text-sm">
+                                    <textarea id="new-book-detail" required rows="2" placeholder="الشرح التفصيلي..." class="md:col-span-2 px-4 py-2.5 rounded-xl bg-black border border-[#00ff88]/40 text-white text-sm"></textarea>
+                                    <input id="new-book-protect" required type="text" placeholder="كيف تحمي نفسك؟" class="md:col-span-2 px-4 py-2.5 rounded-xl bg-black border border-[#00ff88]/40 text-white text-sm">
+                                    <button type="submit" class="btn-solid-neon md:col-span-2 py-2.5 text-sm">إضافة الكتاب فورًا إلى المكتبة</button>
+                                </form>
+                            </div>
+
+                            <!-- إعادة ضبط المصنع -->
+                            <div class="cyber-card p-5 border-[#ff4757]/50 lg:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <h4 class="font-black text-[#ff6b7a] text-lg">⚠️ إعادة ضبط جميع بيانات المعمل</h4>
+                                    <p class="text-xs text-[#ffd0d6]">يمسح النقاط، الكتب المقروءة، حالة الثغرات الافتراضية، ويعيد التطبيق للوضع الأولي.</p>
+                                </div>
+                                <button onclick="resetAllLabData()" class="px-5 py-2.5 rounded-xl border-2 border-[#ff4757] bg-[#ff4757]/15 text-[#ff8a94] font-black hover:bg-[#ff4757] hover:text-white cursor-pointer text-sm">
+                                    إعادة ضبط المصنع
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================
+           0. المؤثرات الصوتية (Web Audio API)
+        =========================================== */
+        let soundOn = true;
+        let audioCtx = null;
+
+        function playTone(type) {
+            if (!soundOn) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+                if (type === 'click') {
+                    osc.type = 'sine'; osc.frequency.setValueAtTime(740, now);
+                    gain.gain.setValueAtTime(0.035, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.start(now); osc.stop(now + 0.05);
+                } else if (type === 'success') {
+                    osc.type = 'triangle'; osc.frequency.setValueAtTime(520, now); osc.frequency.setValueAtTime(820, now + 0.09);
+                    gain.gain.setValueAtTime(0.045, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.start(now); osc.stop(now + 0.24);
+                } else if (type === 'alert') {
+                    osc.type = 'square'; osc.frequency.setValueAtTime(240, now); osc.frequency.setValueAtTime(175, now + 0.09);
+                    gain.gain.setValueAtTime(0.035, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                    osc.start(now); osc.stop(now + 0.18);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('btn-sound').textContent = soundOn ? '🔊' : '🔇';
+            logEvent(soundOn ? 'تم تفعيل المؤثرات الصوتية.' : 'تم كتم المؤثرات الصوتية.');
+        }
+
+        /* ==========================================
+           1. سجل الأحداث المباشر + الإشعارات
+        =========================================== */
+        function logEvent(msg, colorClass = 'text-[#caffdf]') {
+            const box = document.getElementById('event-log');
+            if (!box) return;
+            const time = new Date().toLocaleTimeString('en-GB', { hour12: false });
+            const div = document.createElement('div');
+            div.className = `p-2 rounded-lg bg-black/50 border border-[#00ff88]/15 ${colorClass}`;
+            div.innerHTML = `<span class="mono text-[#00ff88] text-xs">[${time}]</span> ${msg}`;
+            box.prepend(div);
+        }
+
+        function showToast(title, msg, icon = '⚡') {
+            const t = document.getElementById('xp-toast');
+            document.getElementById('xp-toast-icon').textContent = icon;
+            document.getElementById('xp-toast-title').textContent = title;
+            document.getElementById('xp-toast-msg').textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2900);
+        }
+
+        /* ==========================================
+           2. الحالة والحفظ المحلي (localStorage)
+        =========================================== */
+        const DEFAULT_BOOKS = [
+            {
+                id: 'server', icon: '🖥️', level: 'مبتدئ', lab: 'server',
+                title: '1. أساسيات السيرفر والـ IP',
+                simple: 'السيرفر جهاز يقدم المواقع والخدمات، وعنوان IP هو عنوانه على الشبكة، والمنافذ (Ports) هي أبواب الخدمات.',
+                details: [
+                    'عند فتح أي موقع، يحوّل نظام DNS الاسم إلى عنوان IP ويتصل بالمنفذ 443 لخدمة HTTPS.',
+                    'إغلاق المنافذ غير المستخدمة مثل SSH العام أو قواعد البيانات يقلل سطح الهجوم بشكل كبير.'
+                ],
+                protect: 'استخدم الجدار الناري، وأغلق المنافذ الحساسة للعامة، وحدّث النظام باستمرار.'
+            },
+            {
+                id: 'network', icon: '🌐', level: 'مبتدئ', lab: 'server',
+                title: '2. الشبكات والبروتوكولات',
+                simple: 'البيانات تنتقل كحزم (Packets) عبر الراوتر، ويحميها بروتوكول HTTPS بالتشفير أثناء النقل.',
+                details: [
+                    'HTTPS يضيف طبقة TLS التي تمنع التنصت على البيانات داخل الشبكات العامة.',
+                    'مراقبة حركة الشبكة تساعد مهندسي الدفاع على رصد أي سلوك غير طبيعي مبكرًا.'
+                ],
+                protect: 'تحقق دائمًا من HTTPS وتجنب إرسال كلمات المرور على شبكات Wi-Fi عامة غير موثوقة.'
+            },
+            {
+                id: 'crypto', icon: '🔒', level: 'متوسط', lab: 'chat',
+                title: '3. التشفير المتقدم',
+                simple: 'التشفير يحمي الرسائل بمفتاح سري، بينما التجزئة (Hashing) تحفظ كلمات المرور ببصمة غير قابلة للعكس.',
+                details: [
+                    'الفرق المهم: Base64 هو ترميز (Encoding) وليس تشفيرًا؛ الحماية الحقيقية تستخدم AES أو TLS.',
+                    'التشفير التام بين الطرفين (E2EE) يمنع أي طرف وسيط من قراءة محتوى المحادثات.'
+                ],
+                protect: 'اعتمد على خوارزميات قياسية حديثة مثل Argon2/bcrypt لكلمات المرور ولا تشارك مفاتيحك.'
+            },
+            {
+                id: 'websec', icon: '🛡️', level: 'متقدم', lab: 'login',
+                title: '4. أمن تطبيقات الويب',
+                simple: 'حماية الجلسات (Cookies) وتعقيم المدخلات هما خط الدفاع الأول ضد سرقة الحسابات وحقن الأكواد.',
+                details: [
+                    'خصائص HttpOnly و Secure و SameSite تحمي ملف تعريف الارتباط من السرقة عبر المتصفح.',
+                    'تنظيف مدخلات المستخدم يمنع تنفيذ نصوص برمجية ضارة (XSS) داخل صفحات الموقع.'
+                ],
+                protect: 'لا تثق بمدخلات المستخدم أبدًا؛ تحقق منها وعقّمها على الخادم قبل العرض أو التخزين.'
+            },
+            {
+                id: 'sql', icon: '🗄️', level: 'متقدم', lab: 'api',
+                title: '5. قواعد البيانات و SQL',
+                simple: 'ثغرات حقن SQL تحدث عند دمج نص المستخدم مباشرة داخل الاستعلام بدلًا من فصله كبيانات.',
+                details: [
+                    'الاستعلامات المُحضرة (Prepared Statements) هي الحل المعتمد عالميًا لمنع حقن SQL.',
+                    'مبدأ أقل الصلاحيات يمنع حساب التطبيق من تعديل أو حذف جداول خارج حاجته.'
+                ],
+                protect: 'استخدم Prepared Statements في كل استعلام وقيّد صلاحيات قاعدة البيانات.'
+            },
+            {
+                id: 'social', icon: '🎣', level: 'مبتدئ', lab: 'bank',
+                title: '6. الهندسة الاجتماعية والحماية الشخصية',
+                simple: 'التصيد (Phishing) يخدع الإنسان برسائل عاجلة أو روابط مزيفة لسرقة بيانات الدخول.',
+                details: [
+                    'المهاجمون يعتمدون على التخويف أو الإغراء لإجبار الضحية على النقر بسرعة.',
+                    'فحص اسم النطاق الرسمي (Domain) وتفعيل التحقق بخطوتين (2FA) يحبطان معظم الهجمات.'
+                ],
+                protect: 'توقف وفكر قبل النقر، تحقق من الرابط الرسمي، وفعّل التحقق بخطوتين على حساباتك.'
+            }
+        ];
+
+        let state = JSON.parse(localStorage.getItem('shadow19_v4_state') || 'null') || {
+            xp: 0,
+            readBooks: [],
+            fixedLabs: [],
+            checks: [],
+            customBooks: []
+        };
+
+        function allBooks() {
+            return [...DEFAULT_BOOKS, ...(state.customBooks || [])];
+        }
+
+        const RANKS = [
+            { name: 'مبتدئ', min: 0 },
+            { name: 'متدرب', min: 100 },
+            { name: 'محلل أمني', min: 300 },
+            { name: 'حارس سيبراني', min: 600 },
+            { name: 'خبير حماية', min: 900 }
+        ];
+
+        function getCurrentRank(xp) {
+            let rName = RANKS[0].name;
+            for (const r of RANKS) if (xp >= r.min) rName = r.name;
+            return rName;
+        }
+
+        function saveState() {
+            localStorage.setItem('shadow19_v4_state', JSON.stringify(state));
+            updateProgressUI();
+        }
+
+        function addXP(amount, msg) {
+            state.xp += amount;
+            saveState();
+            playTone('success');
+            showToast(`+${amount} XP`, msg, '⚡');
+            logEvent(`${msg} (+${amount} XP)`, 'text-[#00ff88]');
+        }
+
+        function updateProgressUI() {
+            const rank = getCurrentRank(state.xp);
+            document.getElementById('hdr-rank').textContent = rank;
+            document.getElementById('hdr-xp').textContent = `${state.xp} XP`;
+            const pct = Math.min(100, Math.max(5, Math.round((state.xp / 900) * 100)));
+            document.getElementById('hdr-xp-bar').style.width = `${pct}%`;
+
+            document.getElementById('stat-books').textContent = `${state.readBooks.length}/${allBooks().length}`;
+            document.getElementById('stat-labs').textContent = `${state.fixedLabs.length}/6`;
+            document.getElementById('stat-checks').textContent = `${state.checks.length}/8`;
+            document.getElementById('stat-xp').textContent = state.xp;
+
+            const devXp = document.getElementById('dev-xp-input');
+            if (devXp) devXp.value = state.xp;
+
+            renderRanksTable();
+        }
+
+        /* ==========================================
+           3. قسم التعلم (مسار + مكتبة كتب)
+        =========================================== */
+        let currentFilter = 'الكل';
+        let activeBook = null;
+
+        function switchLearnTab(tab) {
+            playTone('click');
+            const isBooks = tab === 'books';
+            document.getElementById('learn-books-view').classList.toggle('hidden', !isBooks);
+            document.getElementById('learn-roadmap-view').classList.toggle('hidden', isBooks);
+            document.getElementById('learn-tab-books').className = isBooks ? 'btn-solid-neon !py-2 !px-5 text-sm sm:text-base' : 'btn-neon !py-2 !px-5 text-sm sm:text-base';
+            document.getElementById('learn-tab-roadmap').className = !isBooks ? 'btn-solid-neon !py-2 !px-5 text-sm sm:text-base' : 'btn-neon !py-2 !px-5 text-sm sm:text-base';
+            if (!isBooks) renderRoadmap();
+        }
+
+        function renderRoadmap() {
+            const box = document.getElementById('roadmap-list');
+            box.innerHTML = allBooks().map((b, i) => {
+                const done = state.readBooks.includes(b.id);
+                return `
+                <div class="cyber-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${done ? 'border-[#00ff88]' : ''}">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-full ${done ? 'bg-[#00ff88] text-black' : 'bg-[#00ff88]/15 border border-[#00ff88]/50 text-[#00ff88]'} font-black flex items-center justify-center shrink-0">${i + 1}</span>
+                        <div>
+                            <div class="font-black text-white text-base">${b.icon} ${b.title}</div>
+                            <div class="text-xs text-[#b8ffd4]">المستوى: ${b.level} ${done ? '• ✅ مكتمل' : ''}</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="switchLearnTab('books'); openBook('${b.id}')" class="btn-neon !py-1.5 !px-3 text-xs">اقرأ</button>
+                        <button onclick="navigate('practice'); selectLab('${b.lab}')" class="btn-neon !border-[#00e5ff] !text-[#00e5ff] !py-1.5 !px-3 text-xs">جرّب عمليًا</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function filterBooks(level, btn) {
+            playTone('click');
+            currentFilter = level;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('!bg-[#00ff88]', '!text-black'));
+            btn.classList.add('!bg-[#00ff88]', '!text-black');
+            renderBooks();
+        }
+
+        function renderBooks() {
+            const q = (document.getElementById('book-search').value || '').trim().toLowerCase();
+            const grid = document.getElementById('books-grid');
+            const filtered = allBooks().filter(b => {
+                const matchLevel = currentFilter === 'الكل' || b.level === currentFilter;
+                const matchSearch = !q || b.title.toLowerCase().includes(q) || b.simple.toLowerCase().includes(q);
+                return matchLevel && matchSearch;
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full cyber-card p-8 text-center text-[#b8ffd4]">لا توجد كتب مطابقة للبحث.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(b => {
+                const isRead = state.readBooks.includes(b.id);
+                return `
+                <div class="cyber-card p-5 flex flex-col justify-between gap-4 ${isRead ? 'border-[#00ff88]' : ''}">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-3xl">${b.icon}</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isRead ? 'bg-[#00ff88] text-black' : 'bg-[#00ff88]/15 border border-[#00ff88]/40 text-[#00ff88]'}">
+                                ${isRead ? '✅ مقروء' : b.level}
+                            </span>
+                        </div>
+                        <h3 class="text-lg font-black text-white">${b.title}</h3>
+                        <p class="text-sm text-[#caffdf] mt-2">${b.simple}</p>
+                    </div>
+                    <button onclick="openBook('${b.id}')" class="btn-neon w-full !py-2 text-sm">
+                        ${isRead ? 'مراجعة الكتاب' : 'اقرأ الآن ←'}
+                    </button>
+                </div>`;
+            }).join('');
+        }
+
+        function openBook(id) {
+            playTone('click');
+            activeBook = allBooks().find(b => b.id === id);
+            if (!activeBook) return;
+            document.getElementById('library-controls').classList.add('hidden');
+            document.getElementById('books-grid').classList.add('hidden');
+            document.getElementById('book-reader').classList.remove('hidden');
+
+            document.getElementById('rd-level').textContent = `المستوى: ${activeBook.level}`;
+            document.getElementById('rd-title').textContent = `${activeBook.icon} ${activeBook.title}`;
+            document.getElementById('rd-simple').textContent = activeBook.simple;
+            document.getElementById('rd-details').innerHTML = activeBook.details.map(p =>
+                `<div class="p-4 rounded-xl bg-black/50 border border-[#00ff88]/20 text-[#ecfff5] text-sm sm:text-base">${p}</div>`
+            ).join('');
+            document.getElementById('rd-protect').textContent = activeBook.protect;
+
+            const isRead = state.readBooks.includes(activeBook.id);
+            document.getElementById('rd-mark-btn').textContent = isRead ? '✅ تمت القراءة' : '✅ تحديد كمقروء (+50 XP)';
+            document.getElementById('rd-lab-btn').onclick = () => {
+                stopSpeech();
+                navigate('practice');
+                selectLab(activeBook.lab || 'login');
+            };
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeReader() {
+            stopSpeech();
+            document.getElementById('book-reader').classList.add('hidden');
+            document.getElementById('library-controls').classList.remove('hidden');
+            document.getElementById('books-grid').classList.remove('hidden');
+            renderBooks();
+        }
+
+        function markBookRead() {
+            if (!activeBook) return;
+            if (!state.readBooks.includes(activeBook.id)) {
+                state.readBooks.push(activeBook.id);
+                addXP(50, `إتمام قراءة: ${activeBook.title}`);
+                document.getElementById('rd-mark-btn').textContent = '✅ تمت القراءة';
+            }
+        }
+
+        function speakCurrentBook() {
+            if (!activeBook || !('speechSynthesis' in window)) return;
+            stopSpeech();
+            const txt = `${activeBook.title}. الملخص: ${activeBook.simple}. الشرح: ${activeBook.details.join(' ')}. الحماية: ${activeBook.protect}`;
+            const u = new SpeechSynthesisUtterance(txt);
+            u.lang = 'ar-SA';
+            u.rate = 0.95;
+            window.speechSynthesis.speak(u);
+            logEvent(`تشغيل القراءة الصوتية للكتاب: ${activeBook.title}`);
+        }
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        /* ==========================================
+           4. قسم التجربة (6 تطبيقات مصغرة معزولة)
+        =========================================== */
+        const LABS = {
+            login: {
+                title: 'نظام تسجيل الدخول (MINI LOGIN)',
+                scanDesc: 'يفحص إعدادات جلسة الدخول (Cookie) للتحقق من حمايتها ضد السرقة.',
+                vulnMsg: '⚠️ ثغرة تدريبية: ملف الجلسة لا يحتوي على HttpOnly و Secure و SameSite.',
+                fixDesc: 'تفعيل HttpOnly و Secure و SameSite=Strict لتأمين جلسة المستخدم.'
+            },
+            chat: {
+                title: 'دردشة رورو (RORO CHAT)',
+                scanDesc: 'يتحقق مما إذا كانت الرسائل تُرسل كنص واضح أم بتشفير تام (E2EE).',
+                vulnMsg: '⚠️ ثغرة تدريبية: الرسائل تُرسل كنص واضح (Plaintext) داخل المحاكاة.',
+                fixDesc: 'تفعيل التشفير التام بين الطرفين (E2EE) لحماية خصوصية المحادثات.'
+            },
+            shop: {
+                title: 'المتجر التجريبي (MINI SHOP)',
+                scanDesc: 'يفحص حقل البحث للتأكد من تعقيم المدخلات ضد ثغرة XSS.',
+                vulnMsg: '⚠️ ثغرة تدريبية: المدخلات تُعرض بدون تعقيم مما يسمح بحقن HTML/Script.',
+                fixDesc: 'تفعيل تعقيم المدخلات وترميز المخرجات (Output Encoding).'
+            },
+            bank: {
+                title: 'البنك التجريبي (MINI BANK)',
+                scanDesc: 'يتحقق من وجود رمز تحقق إضافي (OTP) وحماية ضد الطلبات المزيفة (CSRF).',
+                vulnMsg: '⚠️ ثغرة تدريبية: التحويل المالي يتم بدون رمز تحقق OTP أو CSRF Token.',
+                fixDesc: 'تفعيل التحقق بخطوتين (OTP) مع رمز حماية الجلسة (CSRF Token).'
+            },
+            server: {
+                title: 'خادم الويب والـ IP (MINI SERVER)',
+                scanDesc: 'يفحص المنافذ المفتوحة على الخادم الافتراضي 192.168.10.25.',
+                vulnMsg: '⚠️ ثغرة تدريبية: المنفذ 22 (SSH) ومنفذ قاعدة البيانات 3306 مفتوحان للعامة.',
+                fixDesc: 'تفعيل الجدار الناري لإغلاق المنافذ الحساسة وترك 443 (HTTPS) فقط.'
+            },
+            api: {
+                title: 'واجهة برمجة التطبيقات (MINI API)',
+                scanDesc: 'يفحص نقطة النهاية /api/users للتأكد من وجود مصادقة واستعلام آمن.',
+                vulnMsg: '⚠️ ثغرة تدريبية: نقطة النهاية بدون Token ومبنية بدمج SQL مباشر.',
+                fixDesc: 'تفعيل Bearer Token واستخدام Prepared Statements.'
+            }
+        };
+
+        let activeLab = 'login';
+
+        function selectLab(id) {
+            playTone('click');
+            activeLab = id;
+            Object.keys(LABS).forEach(k => {
+                document.getElementById(`lab-tab-${k}`).classList.toggle('active', k === id);
+            });
+            document.getElementById('lab-scan-result').textContent = 'اضغط على "تشغيل أداة الفحص" لتحليل التطبيق المعزول.';
+            renderLab();
+        }
+
+        function renderLab() {
+            const info = LABS[activeLab];
+            const isFixed = state.fixedLabs.includes(activeLab);
+            document.getElementById('lab-title').textContent = info.title;
+            document.getElementById('lab-scan-desc').textContent = info.scanDesc;
+            document.getElementById('lab-fix-desc').textContent = info.fixDesc;
+
+            const badge = document.getElementById('lab-status-badge');
+            badge.className = isFixed
+                ? 'px-3 py-1 rounded-full text-xs font-black bg-[#00ff88]/20 border border-[#00ff88] text-[#00ff88]'
+                : 'px-3 py-1 rounded-full text-xs font-black bg-[#ff4757]/20 border border-[#ff4757] text-[#ff8a94]';
+            badge.textContent = isFixed ? '✅ مؤمّن بالكامل' : '⚠️ يحتوي ثغرة تدريبية';
+
+            const st = document.getElementById('lab-stage');
+            if (activeLab === 'login') {
+                st.innerHTML = `<div class="space-y-3"><div class="text-sm font-bold text-[#caffdf]">رأس جلسة الدخول (Set-Cookie):</div><div class="p-4 rounded-xl border ${isFixed ? 'border-[#00ff88] bg-[#00ff88]/10 text-[#00ff88]' : 'border-[#ff4757] bg-[#ff4757]/10 text-[#ff8a94]'} mono text-xs sm:text-sm break-all">${isFixed ? 'Set-Cookie: session=9a8b7c; HttpOnly; Secure; SameSite=Strict' : 'Set-Cookie: session=12345; Path=/'}</div></div>`;
+            } else if (activeLab === 'chat') {
+                st.innerHTML = `<div class="space-y-3"><div class="p-3 rounded-xl bg-black border border-[#00ff88]/25 text-sm"><strong class="text-[#00ff88]">[مستخدم]:</strong> رسالة سرية للتجربة.</div><div class="p-4 rounded-xl border ${isFixed ? 'border-[#00ff88] bg-[#00ff88]/10 text-[#00ff88]' : 'border-[#ff4757] bg-[#ff4757]/10 text-[#ff8a94]'} mono text-xs break-all">${isFixed ? 'E2EE: a4f8e2...c91d (مشفر)' : 'Plaintext: رسالة سرية للتجربة. (مكشوف)'}</div></div>`;
+            } else if (activeLab === 'shop') {
+                st.innerHTML = `<div class="space-y-3"><div class="p-3 rounded-xl bg-black border border-[#00ff88]/25 mono text-xs text-white">&lt;script&gt;alert('XSS')&lt;/script&gt;</div><div class="p-4 rounded-xl border ${isFixed ? 'border-[#00ff88] bg-[#00ff88]/10 text-[#00ff88]' : 'border-[#ff4757] bg-[#ff4757]/10 text-[#ff8a94]'} text-sm font-bold">${isFixed ? '✅ تم تعقيم المدخل وعرضه كنص آمن.' : '⚠️ المدخل يُمرر بدون تعقيم (XSS).'}</div></div>`;
+            } else if (activeLab === 'bank') {
+                st.innerHTML = `<div class="space-y-3"><div class="flex justify-between p-3 rounded-xl bg-black border border-[#00ff88]/25"><span>الرصيد الافتراضي:</span><span class="mono text-[#00ff88] font-bold">25,000.00 EGP</span></div><div class="p-4 rounded-xl border ${isFixed ? 'border-[#00ff88] bg-[#00ff88]/10 text-[#00ff88]' : 'border-[#ff4757] bg-[#ff4757]/10 text-[#ff8a94]'} text-sm font-bold">${isFixed ? '✅ التحويل محمي بـ OTP + CSRF Token.' : '⚠️ التحويل بدون تحقق إضافي.'}</div></div>`;
+            } else if (activeLab === 'server') {
+                st.innerHTML = `<div class="grid grid-cols-3 gap-3 text-center"><div class="p-4 rounded-xl border border-[#00ff88] bg-[#00ff88]/10"><div class="mono font-black text-lg">443</div><div class="text-xs text-[#00ff88] font-bold">HTTPS آمن</div></div><div class="p-4 rounded-xl border ${isFixed ? 'border-[#00ff88] bg-[#00ff88]/10' : 'border-[#ff4757] bg-[#ff4757]/10'}"><div class="mono font-black text-lg">22</div><div class="text-xs font-bold ${isFixed ? 'text-[#00ff88]' : 'text-[#ff8a94]'}">${isFixed ? 'محجوب' : 'مفتوح!'}</div></div><div class="p-4 rounded-xl border ${isFixed ? 'border-[#00ff88] bg-[#00ff88]/10' : 'border-[#ff4757] bg-[#ff4757]/10'}"><div class="mono font-black text-lg">3306</div><div class="text-xs font-bold ${isFixed ? 'text-[#00ff88]' : 'text-[#ff8a94]'}">${isFixed ? 'معزول' : 'مكشوف!'}</div></div></div>`;
+            } else {
+                st.innerHTML = `<div class="space-y-3"><div class="text-sm font-bold text-[#caffdf]">GET /api/users</div><div class="p-4 rounded-xl border ${isFixed ? 'border-[#00ff88] bg-[#00ff88]/10 text-[#00ff88]' : 'border-[#ff4757] bg-[#ff4757]/10 text-[#ff8a94]'} mono text-xs sm:text-sm break-all">${isFixed ? 'Authorization: Bearer *** | SELECT * FROM users WHERE id = ?' : 'No Auth Header | SELECT * FROM users WHERE id = ' + 'input'}</div></div>`;
+            }
+        }
+
+        function labRunScan() {
+            const isFixed = state.fixedLabs.includes(activeLab);
+            const res = document.getElementById('lab-scan-result');
+            if (isFixed) {
+                playTone('success');
+                res.innerHTML = `<span class="text-[#00ff88] font-bold">✅ الفحص سليم: لا توجد ثغرات تدريبية في هذا التطبيق!</span>`;
+                logEvent(`إعادة فحص ناجحة لمختبر: ${LABS[activeLab].title}`, 'text-[#00ff88]');
+            } else {
+                playTone('alert');
+                res.innerHTML = `<span class="text-[#ff8a94] font-bold">${LABS[activeLab].vulnMsg}</span>`;
+                logEvent(`اكتشاف ثغرة تدريبية في: ${LABS[activeLab].title}`, 'text-[#ffb300]');
+            }
+        }
+
+        function labApplyFix() {
+            if (!state.fixedLabs.includes(activeLab)) {
+                state.fixedLabs.push(activeLab);
+                addXP(100, `تأمين تطبيق: ${LABS[activeLab].title}`);
+            } else {
+                playTone('success');
+            }
+            renderLab();
+            document.getElementById('lab-scan-result').innerHTML = `<span class="text-[#00ff88] font-bold">🛡️ تم تطبيق الحماية! أعد الفحص الآن للتأكد.</span>`;
+        }
+
+        /* ==========================================
+           5. الطرفية التفاعلية (Cyber Terminal)
+        =========================================== */
+        function appendTerm(html, cls = 'text-[#caffdf]') {
+            const out = document.getElementById('term-out');
+            const d = document.createElement('div');
+            d.className = cls;
+            d.innerHTML = html;
+            out.appendChild(d);
+            out.scrollTop = out.scrollHeight;
+        }
+
+        function submitTerminalForm(e) {
+            e.preventDefault();
+            const inp = document.getElementById('term-in');
+            const cmd = inp.value.trim().toLowerCase();
+            inp.value = '';
+            if (cmd) runCmd(cmd);
+        }
+
+        function runCmd(cmd) {
+            appendTerm(`<span class="mono text-[#00ff88]">shadow19@lab:~$</span> ${cmd}`, 'text-white');
+            if (cmd === 'help') {
+                playTone('click');
+                appendTerm('الأوامر: <span class="mono text-[#00ff88]">help, status, whoami, scan, netinfo, clear</span>');
+            } else if (cmd === 'status') {
+                playTone('click');
+                appendTerm(`الاتصال الحقيقي: <strong>${navigator.onLine ? 'متصل' : 'غير متصل'}</strong> | التطبيقات المؤمّنة: ${state.fixedLabs.length}/6`);
+            } else if (cmd === 'whoami') {
+                playTone('click');
+                appendTerm(`المستخدم: <strong>Shadow_19 Trainee</strong> | الرتبة: <strong>${getCurrentRank(state.xp)}</strong> (${state.xp} XP)`);
+            } else if (cmd === 'scan') {
+                playTone('click');
+                appendTerm('[محاكاة معزولة] فحص المختبر المحلي: المنفذ 443 آمن. توجّه لقسم التجربة لتأمين باقي التطبيقات.', 'text-[#ffb300]');
+                logEvent('تنفيذ أمر scan في الطرفية المحلية.');
+            } else if (cmd === 'netinfo') {
+                playTone('click');
+                const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+                appendTerm(`نوع الاتصال الحقيقي: ${c && c.effectiveType ? c.effectiveType.toUpperCase() : 'غير متاح في هذا المتصفح'}`);
+            } else if (cmd === 'clear') {
+                document.getElementById('term-out').innerHTML = '';
+                appendTerm('&gt; تم مسح الطرفية.', 'text-[#00ff88]');
+            } else {
+                playTone('alert');
+                appendTerm(`أمر غير معروف: ${cmd}. اكتب <span class="mono">help</span>.`, 'text-[#ff8a94]');
+            }
+        }
+
+        /* ==========================================
+           6. قائمة الحماية اليومية والرتب
+        =========================================== */
+        const CHECKLIST = [
+            { id: 'c1', text: 'تفعيل التحقق بخطوتين (2FA) على الحسابات المهمة.' },
+            { id: 'c2', text: 'استخدام كلمة مرور قوية وفريدة لكل حساب.' },
+            { id: 'c3', text: 'تحديث النظام والمتصفح والتطبيقات باستمرار.' },
+            { id: 'c4', text: 'تغيير كلمة مرور الراوتر الافتراضية وتعطيل WPS.' },
+            { id: 'c5', text: 'التأكد من HTTPS قبل إدخال أي بيانات شخصية.' },
+            { id: 'c6', text: 'عدم النقر على الروابط المجهولة أو رسائل التخويف.' },
+            { id: 'c7', text: 'أخذ نسخ احتياطية دورية للملفات المهمة.' },
+            { id: 'c8', text: 'مراجعة أذونات التطبيقات على الهاتف بانتظام.' }
+        ];
+
+        function renderChecklist() {
+            const box = document.getElementById('checklist-items');
+            box.innerHTML = CHECKLIST.map(item => {
+                const done = state.checks.includes(item.id);
+                return `
+                <label class="flex items-start gap-3 p-4 rounded-xl border ${done ? 'border-[#00ff88] bg-[#00ff88]/10' : 'border-[#00ff88]/25 bg-black/40'} cursor-pointer hover:border-[#00ff88] transition">
+                    <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="mt-1 w-5 h-5 accent-[#00ff88] cursor-pointer">
+                    <span class="text-sm sm:text-base ${done ? 'text-[#00ff88] font-bold' : 'text-white'}">${item.text}</span>
+                </label>`;
+            }).join('');
+            const pct = Math.round((state.checks.length / CHECKLIST.length) * 100);
+            document.getElementById('check-progress-text').textContent = `${state.checks.length} / ${CHECKLIST.length}`;
+            document.getElementById('check-progress-bar').style.width = `${pct}%`;
+        }
+
+        function toggleCheck(id) {
+            if (!state.checks.includes(id)) {
+                state.checks.push(id);
+                addXP(25, 'إنجاز خطوة من قائمة الحماية اليومية');
+            } else {
+                state.checks = state.checks.filter(x => x !== id);
+                saveState();
+                playTone('click');
+            }
+            renderChecklist();
+        }
+
+        function renderRanksTable() {
+            const tbody = document.getElementById('ranks-table-body');
+            if (!tbody) return;
+            const current = getCurrentRank(state.xp);
+            tbody.innerHTML = RANKS.map(r => {
+                const unlocked = state.xp >= r.min;
+                const isNow = current === r.name;
+                return `<tr class="${isNow ? 'bg-[#00ff88]/10' : ''}"><td class="py-3 px-4 font-bold ${isNow ? 'text-[#00ff88]' : 'text-white'}">${r.name} ${isNow ? '(رتبتك الحالية)' : ''}</td><td class="py-3 px-4 mono">${r.min} XP</td><td class="py-3 px-4">${unlocked ? '<span class="text-[#00ff88] font-bold">✅ مكتسب</span>' : '<span class="text-[#9fffc8]/50">🔒 قادم</span>'}</td></tr>`;
+            }).join('');
+        }
+
+        /* ==========================================
+           7. لوحة المطور (الرمز: RA123AAA)
+        =========================================== */
+        function unlockDevPanel(e) {
+            e.preventDefault();
+            const val = document.getElementById('dev-pass-input').value.trim();
+            const err = document.getElementById('dev-pass-error');
+            if (val === 'RA123AAA') {
+                err.classList.add('hidden');
+                document.getElementById('dev-lock-screen').classList.add('hidden');
+                document.getElementById('dev-panel-content').classList.remove('hidden');
+                document.getElementById('dev-xp-input').value = state.xp;
+                playTone('success');
+                showToast('تم الفتح', 'مرحبًا بك في لوحة تحكم المطور.', '🔓');
+                logEvent('تم فتح لوحة المطور بنجاح.', 'text-[#ffb300]');
+            } else {
+                err.classList.remove('hidden');
+                playTone('alert');
+                logEvent('محاولة فاشلة للدخول إلى لوحة المطور.', 'text-[#ff6b7a]');
+            }
+        }
+
+        function lockDevPanel() {
+            document.getElementById('dev-pass-input').value = '';
+            document.getElementById('dev-panel-content').classList.add('hidden');
+            document.getElementById('dev-lock-screen').classList.remove('hidden');
+            playTone('click');
+        }
+
+        function toggleNavVisibility(id, visible) {
+            const btn = document.getElementById(`nav-${id}`);
+            if (btn) btn.classList.toggle('hidden', !visible);
+            logEvent(`${visible ? 'إظهار' : 'إخفاء'} قسم: ${id}`, 'text-[#00e5ff]');
+        }
+
+        function devSetXP() {
+            const val = Math.max(0, parseInt(document.getElementById('dev-xp-input').value || '0', 10));
+            state.xp = val;
+            saveState();
+            showToast('تحديث XP', `تم تعديل النقاط إلى ${val} XP`, '🎛️');
+            logEvent(`المطور عدّل نقاط الخبرة إلى ${val} XP`, 'text-[#ffb300]');
+        }
+
+        function devSendAlert() {
+            const inp = document.getElementById('dev-alert-input');
+            const msg = inp.value.trim();
+            if (!msg) return;
+            inp.value = '';
+            logEvent(`[تنبيه المطور] ${msg}`, 'text-[#ffb300] font-bold');
+            showToast('تنبيه المطور', msg, '📢');
+            playTone('alert');
+        }
+
+        function devAddBook(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-book-title').value.trim();
+            const level = document.getElementById('new-book-level').value;
+            const simple = document.getElementById('new-book-simple').value.trim();
+            const detail = document.getElementById('new-book-detail').value.trim();
+            const protect = document.getElementById('new-book-protect').value.trim();
+            if (!title) return;
+
+            state.customBooks = state.customBooks || [];
+            state.customBooks.push({
+                id: 'custom_' + Date.now(),
+                icon: '📘',
+                level,
+                lab: 'login',
+                title,
+                simple,
+                details: [detail],
+                protect
+            });
+            saveState();
+            renderBooks();
+            e.target.reset();
+            showToast('تمت الإضافة', `تم نشر الكتاب: ${title}`, '📚');
+            logEvent(`المطور أضاف كتابًا جديدًا: ${title}`, 'text-[#00ff88]');
+        }
+
+        function resetAllLabData() {
+            state = { xp: 0, readBooks: [], fixedLabs: [], checks: [], customBooks: [] };
+            saveState();
+            renderBooks();
+            renderLab();
+            renderChecklist();
+            playTone('alert');
+            showToast('إعادة ضبط', 'تمت إعادة ضبط جميع بيانات المعمل.', '⚠️');
+            logEvent('المطور قام بإعادة ضبط جميع بيانات المعمل.', 'text-[#ff6b7a]');
+        }
+
+        /* ==========================================
+           8. التنقل + المعلومات الحقيقية + Matrix
+        =========================================== */
+        const PAGE_TITLES = {
+            dashboard: '1. لوحة القيادة',
+            learn: '2. قسم التعلم',
+            practice: '3. قسم التجربة (المختبر)',
+            resources: '4. الروابط والمراجع الرسمية',
+            checklist: '5. التحديات والحماية اليومية',
+            dev: '6. لوحة المطور'
+        };
+
+        function navigate(page) {
+            playTone('click');
+            stopSpeech();
+            Object.keys(PAGE_TITLES).forEach(k => {
+                document.getElementById(`page-${k}`).classList.toggle('hidden', k !== page);
+                document.getElementById(`nav-${k}`).classList.toggle('active', k === page);
+            });
+            document.getElementById('header-page-title').textContent = PAGE_TITLES[page];
+            toggleMobileSidebar(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileSidebar(open) {
+            const sb = document.getElementById('sidebar');
+            const ov = document.getElementById('sidebar-overlay');
+            sb.classList.toggle('translate-x-full', !open);
+            ov.classList.toggle('open', open);
+        }
+
+        function updateTelemetry() {
+            const now = new Date();
+            document.getElementById('tel-clock').textContent = now.toLocaleTimeString('en-GB', { hour12: false });
+            document.getElementById('tel-date').textContent = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            const online = navigator.onLine;
+            const ns = document.getElementById('tel-net-status');
+            ns.textContent = online ? 'متصل' : 'غير متصل';
+            ns.className = online ? 'text-xl font-black text-[#00ff88]' : 'text-xl font-black text-[#ff4757]';
+            document.getElementById('tel-net-dot').className = online ? 'w-3 h-3 rounded-full bg-[#00ff88] pulse-dot' : 'w-3 h-3 rounded-full bg-[#ff4757]';
+
+            const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+            document.getElementById('tel-conn-type').textContent = (conn && conn.effectiveType) ? conn.effectiveType.toUpperCase() : 'غير متاح';
+
+            const ua = navigator.userAgent;
+            let browser = 'متصفح ويب';
+            if (ua.includes('Chrome')) browser = 'Chrome';
+            else if (ua.includes('Firefox')) browser = 'Firefox';
+            else if (ua.includes('Safari')) browser = 'Safari';
+            else if (ua.includes('Edg')) browser = 'Edge';
+            document.getElementById('tel-device-info').textContent = `${browser} • ${navigator.hardwareConcurrency || '?'} أنوية`;
+            document.getElementById('tel-screen').textContent = `${window.innerWidth} × ${window.innerHeight}`;
+        }
+
+        function initMatrix() {
+            const canvas = document.getElementById('matrix-canvas');
+            const ctx = canvas.getContext('2d');
+            let w, h, cols, drops;
+            const chars = '01SHADOW19ابتثجحخدذرزسشصضطظعغفقكلمنهوي';
+            function resize() {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+                cols = Math.floor(w / 20);
+                drops = Array(cols).fill(1);
+            }
+            resize();
+            window.addEventListener('resize', resize);
+            setInterval(() => {
+                ctx.fillStyle = 'rgba(3, 7, 4, 0.08)';
+                ctx.fillRect(0, 0, w, h);
+                ctx.fillStyle = '#00ff88';
+                ctx.font = 'bold 15px monospace';
+                for (let i = 0; i < drops.length; i++) {
+                    ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 20, drops[i] * 20);
+                    if (drops[i] * 20 > h && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                }
+            }, 50);
+        }
+
+        function runBootLog() {
+            const box = document.getElementById('boot-log');
+            const lines = [
+                'تهيئة قسم التعلم (6 كتب شاملة + قراءة صوتية)...',
+                'تجهيز قسم التجربة (6 تطبيقات مصغرة معزولة)...',
+                'تفعيل لوحة المطور المحمية...',
+                'النظام جاهز! اضغط "دخول إلى المعمل السيبراني".'
+            ];
+            lines.forEach((l, i) => {
+                setTimeout(() => {
+                    const d = document.createElement('div');
+                    d.innerHTML = `&gt; ${l}`;
+                    box.appendChild(d);
+                    box.scrollTop = box.scrollHeight;
+                }, (i + 1) * 420);
+            });
+        }
+
+        function enterApp() {
+            playTone('success');
+            document.getElementById('boot-screen').classList.add('hidden-boot');
+            logEvent('تم تسجيل الدخول إلى معمل Shadow_19 V4.0 بنجاح.', 'text-[#00ff88]');
+        }
+
+        window.addEventListener('load', () => {
+            initMatrix();
+            runBootLog();
+            updateTelemetry();
+            setInterval(updateTelemetry, 1000);
+            window.addEventListener('online', () => { updateTelemetry(); logEvent('تم استعادة الاتصال بالإنترنت.', 'text-[#00ff88]'); });
+            window.addEventListener('offline', () => { updateTelemetry(); logEvent('انقطع الاتصال بالإنترنت.', 'text-[#ff6b7a]'); });
+            renderBooks();
+            selectLab('login');
+            renderChecklist();
+            updateProgressUI();
+            logEvent('تم تشغيل جميع وحدات المعمل المحلي بنجاح.');
+        });
+    </script>
+</body>
+</html>
