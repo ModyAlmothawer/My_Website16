@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شركة الجمال للمقاولات والتركيبات | أعمال الكهرباء - المقاول فارس الجمال</title>
+<meta name="description" content="شركة الجمال للمقاولات والتركيبات بإدارة المقاول فارس الجمال: تأسيس كهرباء، إكسبوز، سحب كابلات، تركيب لوحات ومعدات، وتسليم مشاريع. سجل تجاري وبطاقة ضريبية سارية.">
+<meta name="theme-color" content="#070b14">
+<meta property="og:title" content="شركة الجمال للمقاولات والتركيبات">
+<meta property="og:description" content="كافة أعمال الكهرباء من التأسيس حتى التسليم. اطلب معاينة عبر واتساب.">
+<meta property="og:image" content="https://files.catbox.moe/3uxk0y.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f59e0b' d='M13 2 4 14h7l-1 8 9-12h-7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b14;--bg2:#0d1526;--gold:#f59e0b;--gold2:#fbbf24;--cyan:#06b6d4;
+  --text:#e8edf6;--muted:#9aa7bd;--line:rgba(255,255,255,.1);--glass:rgba(13,21,38,.62);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Cairo',system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+svg{flex:none}
+#circuit{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.container{width:min(1140px,100% - 32px);margin-inline:auto}
+section{padding:76px 0}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.gold{color:var(--gold2)}
+.head{text-align:center;max-width:640px;margin:0 auto 42px}
+.head span{color:var(--cyan);font-weight:700;font-size:.9rem}
+.head h2{font-size:clamp(1.6rem,4vw,2.3rem);font-weight:900;line-height:1.45}
+.head p{color:var(--muted)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:10px 24px;border:1px solid transparent;border-radius:14px;font:700 1rem 'Cairo',sans-serif;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn svg{width:20px;height:20px}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#140e02;box-shadow:0 8px 28px rgba(245,158,11,.3)}
+.btn-wa{background:#25d366;color:#04230f;box-shadow:0 8px 28px rgba(37,211,102,.22)}
+.btn-ghost{background:rgba(255,255,255,.04);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+
+/* Navbar */
+header{position:fixed;top:0;inset-inline:0;z-index:50;background:rgba(7,11,20,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;line-height:1.35}
+.brand small{display:block;color:var(--muted);font-weight:400;font-size:.75rem}
+.bolt{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#140e02;box-shadow:0 0 22px rgba(251,191,36,.45)}
+.bolt svg{width:24px;height:24px}
+.links{display:flex;gap:26px;list-style:none;font-weight:600;font-size:.95rem}
+.links a:hover{color:var(--gold2)}
+.nav .btn{min-height:42px;padding:6px 16px;font-size:.9rem}
+
+/* Hero */
+.hero{padding-top:124px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:50px;border:1px solid rgba(251,191,36,.4);background:rgba(245,158,11,.1);color:var(--gold2);font-weight:700;font-size:.85rem}
+.badge svg{width:16px;height:16px}
+h1{font-size:clamp(2rem,5.4vw,3.4rem);font-weight:900;line-height:1.4;margin-bottom:14px}
+h1 .gold{text-shadow:0 0 30px rgba(251,191,36,.45)}
+.lead{color:var(--muted);font-size:1.1rem;margin-bottom:28px;max-width:560px}
+.lead b{color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.poster{padding:14px;box-shadow:0 0 60px rgba(245,158,11,.14)}
+.frame{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 35%,rgba(245,158,11,.22),transparent 60%),var(--bg2)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.placeholder{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:20px}
+.placeholder svg{width:96px;height:96px;color:var(--gold2);filter:drop-shadow(0 0 20px rgba(251,191,36,.6))}
+.placeholder strong{font-size:1.5rem;font-weight:900}
+.poster-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:12px}
+.poster-tools .btn{min-height:42px;font-size:.9rem;padding:6px 16px}
+.poster-tools small{color:var(--muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:24px 8px}
+.stat b{display:block;font-size:2.4rem;font-weight:900;color:var(--gold2);line-height:1.3}
+.stat span{color:var(--muted);font-size:.92rem}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{position:relative;padding:28px;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s,opacity .7s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(251,191,36,.16),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{transform:translateY(-6px);border-color:rgba(251,191,36,.55);box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.card:hover::before{opacity:1}
+.icon{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.35);color:var(--cyan);margin-bottom:14px}
+.icon svg{width:28px;height:28px}
+.card h3{font-size:1.18rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.95rem}
+.card a{display:inline-block;margin-top:14px;color:var(--gold2);font-weight:700;font-size:.92rem}
+.card.cta{background:linear-gradient(150deg,rgba(245,158,11,.2),rgba(13,21,38,.7))}
+.why .icon{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.4);color:var(--gold2)}
+.why ul{list-style:none;margin-top:12px;font-size:.93rem}
+.why li::before{content:"✓";color:var(--cyan);font-weight:900;margin-inline-end:8px}
+
+/* Form */
+.quote{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;padding:36px}
+.quote h2{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:900;line-height:1.5;margin-bottom:10px}
+.quote aside p{color:var(--muted);margin-bottom:20px}
+.quote aside .actions{flex-direction:column;align-items:stretch}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field.full,form .full{grid-column:1/-1}
+label{font-weight:700;font-size:.9rem}
+input,select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(7,11,20,.75);color:var(--text);font:400 1rem 'Cairo',sans-serif}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,158,11,.2)}
+.error{color:#fca5a5;font-size:.82rem;min-height:1.2em}
+[aria-invalid="true"]{border-color:#f87171}
+#status{text-align:center;color:var(--gold2);font-size:.92rem}
+#status a{text-decoration:underline}
+
+/* Footer */
+footer{border-top:1px solid var(--line);background:rgba(13,21,38,.9);padding:52px 0 24px;margin-top:40px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+.foot h4{color:var(--gold2);margin-bottom:10px}
+.foot p,.foot li{color:var(--muted);list-style:none;font-size:.95rem}
+.foot a:hover{color:var(--gold2)}
+.copy{border-top:1px solid var(--line);margin-top:30px;padding-top:18px;text-align:center;color:var(--muted);font-size:.85rem}
+.floating{display:none}
+
+/* Reveal (works only when JS runs) */
+.js .reveal{opacity:0;translate:0 30px;transition:opacity .7s,translate .7s,transform .3s,border-color .3s,box-shadow .3s}
+.js .reveal.show{opacity:1;translate:0 0}
+
+@media (max-width:900px){
+  .links{display:none}
+  .hero-grid,.quote{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  section{padding:54px 0}
+  .hero{padding-top:100px}
+  .hero .actions .btn{flex:1 1 100%}
+  .grid,form{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;row-gap:18px}
+  .quote{padding:22px 16px}
+  .brand{font-size:.85rem}
+  .nav .btn span{display:none}
+  .floating{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;z-index:60;inset-inline:12px;bottom:calc(10px + env(safe-area-inset-bottom))}
+  footer{padding-bottom:100px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- Icons -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.2.2 2.500.6 3.600.1.4 0 .8-.2 1.100z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3 21l1.6-4.6A9 9 0 1 1 8 19.6z"/><path fill="currentColor" d="M8.4 7.6c.3-.3.8-.3 1 .1l.9 2.100-.8 1c.8 1.7 2.100 2.900 3.800 3.700l.9-1 2.100 1c.3.200.2 1.200-.4 1.700-1 .9-2.600.8-4.600-.3-2.200-1.300-3.900-3.400-4.200-5.200-.2-1.400.6-2.500 1.3-3.100z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5zM8.500 12l2.500 2.500 4.500-5"/></symbol>
+</svg>
+
+<canvas id="circuit" aria-hidden="true"></canvas>
+
+<header>
+  <nav class="container nav" aria-label="القائمة الرئيسية">
+    <a class="brand" href="#top">
+      <span class="bolt"><svg><use href="#i-bolt"/></svg></span>
+      <span>شركة الجمال<small>للمقاولات والتركيبات</small></span>
+    </a>
+    <ul class="links">
+      <li><a href="#services">خدماتنا</a></li>
+      <li><a href="#why">لماذا نحن</a></li>
+      <li><a href="#quote">اطلب معاينة</a></li>
+      <li><a href="#contact">تواصل معنا</a></li>
+    </ul>
+    <a class="btn btn-wa" href="https://wa.me/201003832903" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">
+      <svg><use href="#i-wa"/></svg><span>واتساب</span>
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <div class="badges">
+        <span class="badge"><svg><use href="#i-check"/></svg>سجل تجاري ساري</span>
+        <span class="badge"><svg><use href="#i-check"/></svg>بطاقة ضريبية سارية</span>
+      </div>
+      <h1>أعمال كهرباء <span class="gold">باحتراف</span><br>من التأسيس حتى التسليم</h1>
+      <p class="lead"><b>شركة الجمال للمقاولات والتركيبات</b> بإدارة المقاول <b>فارس الجمال</b>: تأسيس، إكسبوز، سحب كابلات، تركيب لوحات ومعدات، وتسليم مشاريع سكنية وتجارية وصناعية.</p>
+      <div class="actions">
+        <a class="btn btn-gold" href="tel:+201003832903"><svg><use href="#i-phone"/></svg>اتصل: <bdi dir="ltr">01003832903</bdi></a>
+        <a class="btn btn-wa" href="https://wa.me/201003832903" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>راسلنا واتساب</a>
+        <a class="btn btn-ghost" href="#quote">اطلب عرض سعر</a>
+      </div>
+    </div>
+
+    <div class="poster glass reveal">
+      <div class="frame">
+        <div class="placeholder">
+          <svg><use href="#i-bolt"/></svg>
+          <strong>شركة الجمال</strong>
+          <span class="gold">المقاول فارس الجمال</span>
+        </div>
+        <img id="posterImg" src="https://files.catbox.moe/3uxk0y.jpg" referrerpolicy="no-referrer" alt="بوستر شركة الجمال للمقاولات والتركيبات">
+      </div>
+      <!-- أداة المعاينة تظهر فقط عند إضافة ?edit في آخر الرابط -->
+      <div class="poster-tools" id="posterTools" hidden>
+        <label class="btn btn-ghost" for="posterInput" tabindex="0" role="button" id="posterLabel">معاينة صورة من جهازك</label>
+        <input class="sr-only" type="file" id="posterInput" accept="image/*" tabindex="-1">
+        <small id="posterNote" aria-live="polite">المعاينة تظهر على جهازك فقط</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <!-- عدّل الأرقام من data-count (مثلاً سنوات الخبرة وعدد المشاريع الحقيقية) -->
+  <div class="stats glass reveal">
+    <div class="stat"><b data-count="5">5</b><span>تخصصات كهربائية</span></div>
+    <div class="stat"><b data-count="4">4</b><span>مراحل تنفيذ واضحة</span></div>
+    <div class="stat"><b data-count="2">2</b><span>مستندات رسمية سارية</span></div>
+    <div class="stat"><b data-count="3">3</b><span>قطاعات: سكني وتجاري وصناعي</span></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="container">
+    <div class="head reveal">
+      <span>تخصصاتنا</span>
+      <h2>كل أعمال الكهرباء <span class="gold">تحت إدارة واحدة</span></h2>
+      <p>اختر الخدمة وسنجهزها لك في نموذج طلب المعاينة.</p>
+    </div>
+    <div class="grid">
+      <article class="card glass reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h9a3 3 0 0 1 3 3v12M3 11h7v10M7 4v4M13 16h4"/></svg></div>
+        <h3>أعمال الإكسبوز</h3>
+        <p>تمديدات ظاهرة بمواسير وحوامل كابلات بخطوط مستقيمة وتثبيت متين، مناسبة للمصانع والمخازن والمحلات.</p>
+        <a href="#quote" data-service="أعمال الإكسبوز">اطلب الخدمة ←</a>
+      </article>
+      <article class="card glass reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 4 6 6-3 1-6-6zM12.500 8.500 3 18l3 3 9.500-9.500"/></svg></div>
+        <h3>الدق والتأسيس</h3>
+        <p>تحديد نقاط الإنارة والمآخذ، تكسير منظم، وتركيب المواسير والعلب وتوزيع الدوائر حسب الأحمال.</p>
+        <a href="#quote" data-service="الدق والتأسيس">اطلب الخدمة ←</a>
+      </article>
+      <article class="card glass reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 3v5M8 3v5M3 8h6v3a3 3 0 0 1-6 0zM6 14v3a4 4 0 0 0 8 0V7a3.500 3.500 0 0 1 7 0v14"/></svg></div>
+        <h3>سحب الكابلات والأسلاك</h3>
+        <p>سحب منظم بمقاطع مناسبة للأحمال، مع تمييز الدوائر واختبارها قبل التقفيل.</p>
+        <a href="#quote" data-service="سحب الكابلات والأسلاك">اطلب الخدمة ←</a>
+      </article>
+      <article class="card glass reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 7v4M12 7v4M16 7v4M8 15h8M8 18h5"/></svg></div>
+        <h3>تركيب اللوحات والمعدات</h3>
+        <p>تركيب لوحات التوزيع والقواطع وأجهزة الحماية والمعدات، مع ترتيب وتعريف كل خط.</p>
+        <a href="#quote" data-service="تركيب اللوحات والمعدات">اطلب الخدمة ←</a>
+      </article>
+      <article class="card glass reveal">
+        <div class="icon"><svg><use href="#i-check"/></svg></div>
+        <h3>تسليم المشاريع</h3>
+        <p>اختبار وتشغيل كامل، مراجعة البنود مع العميل، ثم تسليم الأعمال جاهزة للاستخدام.</p>
+        <a href="#quote" data-service="تسليم مشروع متكامل">اطلب الخدمة ←</a>
+      </article>
+      <article class="card cta glass reveal">
+        <div class="icon"><svg><use href="#i-bolt"/></svg></div>
+        <h3>محتاج حاجة مختلفة؟</h3>
+        <p>صف لنا المطلوب أو ابعت صور الموقع على واتساب.</p>
+        <a href="https://wa.me/201003832903" target="_blank" rel="noopener">كلمنا الآن ←</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="head reveal">
+      <span>لماذا شركة الجمال</span>
+      <h2>شغل <span class="gold">آمن وقانوني</span> وفي ميعاده</h2>
+    </div>
+    <div class="grid why">
+      <article class="card glass reveal">
+        <div class="icon"><svg><use href="#i-check"/></svg></div>
+        <h3>السلامة المهنية</h3>
+        <p>السلامة قبل السرعة في كل موقع.</p>
+        <ul><li>فصل التيار والتأكد قبل العمل</li><li>حماية وتأريض مناسبين</li><li>اختبار الدوائر قبل التشغيل</li></ul>
+      </article>
+      <article class="card glass reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6zM14 2v5h5M9 12h7M9 16h7"/></svg></div>
+        <h3>الجاهزية القانونية</h3>
+        <p>تعامل رسمي يناسب الأفراد والشركات.</p>
+        <ul><li>سجل تجاري ساري</li><li>بطاقة ضريبية سارية</li><li>المستندات متاحة عند التعاقد</li></ul>
+      </article>
+      <article class="card glass reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>الالتزام بالتسليم</h3>
+        <p>خطوات واضحة من أول يوم.</p>
+        <ul><li>معاينة وتحديد البنود</li><li>عرض سعر وجدول زمني</li><li>تنفيذ ثم اختبار وتسليم</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="container">
+    <div class="quote glass reveal">
+      <aside>
+        <h2>اطلب <span class="gold">معاينة</span> أو عرض سعر</h2>
+        <p>املأ البيانات، وستفتح لك رسالة جاهزة على واتساب. راجعها ثم اضغط إرسال.</p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="tel:+201003832903"><svg><use href="#i-phone"/></svg><bdi dir="ltr">01003832903</bdi></a>
+        </div>
+      </aside>
+
+      <form id="quoteForm" novalidate>
+        <div class="field">
+          <label for="name">الاسم *</label>
+          <input id="name" name="name" autocomplete="name" required aria-describedby="e-name">
+          <span class="error" id="e-name"></span>
+        </div>
+        <div class="field">
+          <label for="phone">رقم الموبايل *</label>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required aria-describedby="e-phone">
+          <span class="error" id="e-phone"></span>
+        </div>
+        <div class="field">
+          <label for="type">نوع الطلب</label>
+          <select id="type" name="type"><option>معاينة بالموقع</option><option>عرض سعر</option></select>
+        </div>
+        <div class="field">
+          <label for="service">الخدمة المطلوبة *</label>
+          <select id="service" name="service" required aria-describedby="e-service">
+            <option value="">اختر الخدمة</option>
+            <option>أعمال الإكسبوز</option>
+            <option>الدق والتأسيس</option>
+            <option>سحب الكابلات والأسلاك</option>
+            <option>تركيب اللوحات والمعدات</option>
+            <option>تسليم مشروع متكامل</option>
+            <option>خدمة أخرى</option>
+          </select>
+          <span class="error" id="e-service"></span>
+        </div>
+        <div class="field">
+          <label for="place">نوع المكان</label>
+          <select id="place" name="place"><option>شقة</option><option>فيلا</option><option>عمارة</option><option>محل أو مكتب</option><option>مصنع أو مخزن</option><option>أخرى</option></select>
+        </div>
+        <div class="field">
+          <label for="area">المنطقة / العنوان *</label>
+          <input id="area" name="area" required aria-describedby="e-area">
+          <span class="error" id="e-area"></span>
+        </div>
+        <div class="field full">
+          <label for="details">تفاصيل إضافية</label>
+          <textarea id="details" name="details" maxlength="600" placeholder="المساحة، مرحلة التشطيب، الموعد المناسب..."></textarea>
+        </div>
+        <button class="btn btn-wa full" type="submit"><svg><use href="#i-wa"/></svg>إرسال الطلب عبر واتساب</button>
+        <p id="status" class="full" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="foot">
+      <div>
+        <h4>شركة الجمال للمقاولات والتركيبات</h4>
+        <p>بإدارة المقاول فارس الجمال. متخصصون في كافة أعمال الكهرباء من التأسيس حتى التسليم.</p>
+        <p>سجل تجاري وبطاقة ضريبية سارية.</p>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="#services">خدماتنا</a></li>
+          <li><a href="#why">لماذا نحن</a></li>
+          <li><a href="#quote">طلب معاينة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul>
+          <li>هاتف: <a href="tel:+201003832903"><bdi dir="ltr">01003832903</bdi></a></li>
+          <li>واتساب: <a href="https://wa.me/201003832903" target="_blank" rel="noopener">ابدأ المحادثة</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copy">© <span id="year">2026</span> شركة الجمال للمقاولات والتركيبات. جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<div class="floating">
+  <a class="btn btn-gold" href="tel:+201003832903"><svg><use href="#i-phone"/></svg>اتصال</a>
+  <a class="btn btn-wa" href="https://wa.me/201003832903" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>واتساب</a>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s){ return document.querySelector(s); };
+  var all = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  $('#year').textContent = new Date().getFullYear();
+
+  /* ===== Scroll reveal + counters ===== */
+  function count(el){
+    var target = +el.dataset.count, start = null;
+    if (reduced) return;
+    el.textContent = '0';
+    requestAnimationFrame(function step(t){
+      if (start === null) start = t;
+      var p = Math.min((t - start) / 1400, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }
+  if ('IntersectionObserver' in window){
+    document.documentElement.classList.add('js');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.classList.add('show');
+        Array.prototype.forEach.call(e.target.querySelectorAll('[data-count]'), count);
+        io.unobserve(e.target);
+      });
+    }, {threshold:0.1});
+    all('.reveal').forEach(function(el){ io.observe(el); });
+  }
+
+  /* ===== Card glow ===== */
+  all('.card').forEach(function(card){
+    card.addEventListener('pointermove', function(e){
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--x', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--y', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  all('[data-service]').forEach(function(link){
+    link.addEventListener('click', function(){ $('#service').value = link.dataset.service; });
+  });
+
+  /* ===== Poster preview ===== */
+  var img = $('#posterImg'), input = $('#posterInput'), note = $('#posterNote');
+  if (/[?&]edit\b/.test(location.search)) $('#posterTools').hidden = false;
+  var triedLocal = false;
+  function posterFailed(){
+    /* لو الرابط الخارجي وقع، جرّب poster.jpg اللي جنب الملف */
+    if (!triedLocal){ triedLocal = true; img.src = 'poster.jpg'; }
+    else img.hidden = true;
+  }
+  function posterLoaded(){
+    img.hidden = false;
+    img.parentNode.style.aspectRatio = img.naturalWidth + ' / ' + img.naturalHeight;
+  }
+  img.addEventListener('error', posterFailed);
+  img.addEventListener('load', posterLoaded);
+  if (img.complete){ if (img.naturalWidth) posterLoaded(); else posterFailed(); }
+  $('#posterLabel').addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); input.click(); }
+  });
+  input.addEventListener('change', function(){
+    var file = input.files[0];
+    if (!file) return;
+    if (file.type.indexOf('image/') !== 0){ note.textContent = 'اختر ملف صورة فقط'; return; }
+    var reader = new FileReader();
+    reader.onload = function(){ img.src = reader.result; note.textContent = 'تمت المعاينة (على جهازك فقط)'; };
+    reader.onerror = function(){ note.textContent = 'تعذرت قراءة الصورة'; };
+    reader.readAsDataURL(file);
+  });
+
+  /* ===== Quote form -> WhatsApp ===== */
+  var form = $('#quoteForm');
+  function latinDigits(s){
+    return s.replace(/[٠-٩]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+            .replace(/[۰-۹]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); });
+  }
+  function val(n){ return form.elements.namedItem(n).value.trim(); }
+  function setError(n, msg){
+    var el = form.elements.namedItem(n);
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    $('#e-' + n).textContent = msg;
+    return msg ? el : null;
+  }
+  form.addEventListener('input', function(e){
+    if (e.target.getAttribute('aria-invalid') === 'true') setError(e.target.name, '');
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var phone = latinDigits(val('phone')).replace(/[\s\-()]/g, '');
+    var bad = [
+      setError('name', val('name') ? '' : 'اكتب اسمك'),
+      setError('phone', /^(\+?20|0020|0)1[0125]\d{8}$/.test(phone) ? '' : 'اكتب رقم موبايل مصري صحيح'),
+      setError('service', val('service') ? '' : 'اختر الخدمة'),
+      setError('area', val('area') ? '' : 'اكتب المنطقة')
+    ].filter(Boolean);
+    if (bad.length){ bad[0].focus(); return; }
+
+    var lines = [
+      'السلام عليكم، شركة الجمال للمقاولات والتركيبات',
+      'أ/ فارس الجمال، أرغب في: *' + val('type') + '*',
+      '',
+      '👤 الاسم: ' + val('name'),
+      '📞 الموبايل: ' + phone,
+      '⚡ الخدمة: ' + val('service'),
+      '🏢 نوع المكان: ' + val('place'),
+      '📍 المنطقة: ' + val('area')
+    ];
+    if (val('details')) lines.push('📝 التفاصيل: ' + val('details'));
+
+    var url = 'https://wa.me/201003832903?text=' + encodeURIComponent(lines.join('\n'));
+    var win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    var status = $('#status');
+    status.textContent = 'رسالتك جاهزة. لو واتساب لم يفتح ';
+    var a = document.createElement('a');
+    a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'اضغط هنا';
+    status.appendChild(a);
+  });
+
+  /* ===== Circuit background ===== */
+  var canvas = $('#circuit'), ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  var W = 0, H = 0, traces = [], frame = 0, last = 0;
+  var GRID = 40;
+
+  function makeTrace(){
+    var x = Math.round(Math.random() * W / GRID) * GRID;
+    var y = Math.round(Math.random() * H / GRID) * GRID;
+    var pts = [[x, y]], segs = [], len = 0, horizontal = Math.random() < 0.5;
+    for (var i = 0; i < 5; i++){
+      var d = GRID * (1 + Math.floor(Math.random() * 4)) * (Math.random() < 0.5 ? -1 : 1);
+      if (horizontal) x += d; else y += d;
+      horizontal = !horizontal;
+      pts.push([x, y]); segs.push(Math.abs(d)); len += Math.abs(d);
+    }
+    return {pts:pts, segs:segs, len:len, pos:Math.random() * len, speed:50 + Math.random() * 90,
+            color:Math.random() < 0.75 ? '251,191,36' : '6,182,212'};
+  }
+  function pointAt(t, dist){
+    for (var i = 0; i < t.segs.length; i++){
+      if (dist <= t.segs[i]){
+        var k = dist / t.segs[i], a = t.pts[i], b = t.pts[i + 1];
+        return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+      }
+      dist -= t.segs[i];
+    }
+    return t.pts[t.pts.length - 1];
+  }
+  function draw(dt){
+    ctx.clearRect(0, 0, W, H);
+    traces.forEach(function(t){
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(' + t.color + ',.13)';
+      ctx.beginPath();
+      t.pts.forEach(function(p, i){ if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
+      ctx.stroke();
+      [t.pts[0], t.pts[t.pts.length - 1]].forEach(function(p){
+        ctx.beginPath(); ctx.arc(p[0], p[1], 3, 0, 6.283); ctx.stroke();
+      });
+      t.pos = (t.pos + t.speed * dt) % (t.len + 80);
+      for (var i = 0; i < 12; i++){
+        var d = t.pos - i * 5;
+        if (d < 0 || d > t.len) continue;
+        var p = pointAt(t, d);
+        ctx.fillStyle = 'rgba(' + t.color + ',' + (0.8 * (1 - i / 12)) + ')';
+        ctx.beginPath(); ctx.arc(p[0], p[1], i ? 1.4 : 2.6, 0, 6.283); ctx.fill();
+      }
+    });
+  }
+  function loop(now){
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    draw(dt);
+    frame = requestAnimationFrame(loop);
+  }
+  function start(){
+    cancelAnimationFrame(frame);
+    if (reduced) { draw(0); return; }
+    last = performance.now();
+    frame = requestAnimationFrame(loop);
+  }
+  function resize(){
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var rebuild = w !== W || Math.abs(h - H) > 150; /* ignore mobile address bar */
+    W = w; H = h;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (rebuild){
+      traces = [];
+      var n = Math.min(Math.round(w * h / 30000), 45);
+      for (var i = 0; i < n; i++) traces.push(makeTrace());
+    }
+    start();
+  }
+  var timer;
+  window.addEventListener('resize', function(){ clearTimeout(timer); timer = setTimeout(resize, 150); });
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) cancelAnimationFrame(frame); else start();
+  });
+  resize();
+})();
+</script>
+</body>
+</html>
