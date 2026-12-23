@@ -1,0 +1,12 @@
+@media(max-width:900px){
+ .sidebar{width:220px}.main{padding:0 22px}.stats-grid{grid-template-columns:repeat(2,1fr)}.module-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+ .sidebar{position:fixed;z-index:10;right:-270px;top:0;bottom:0;width:250px;transition:right .22s}.sidebar.open{right:0}
+ .main{padding:0 15px}.menu-btn{display:block}.topbar{min-height:86px}.topbar h1{font-size:18px}
+ .live-pill{display:none}.hero{padding:24px 20px;min-height:220px}.hero-orb{width:100px;height:100px;margin-left:0;opacity:.45}
+ .orb-core{width:60px;height:60px;font-size:19px}.orbit{width:95px;height:48px}.orbit-two{width:100px;height:55px}
+ .hero p:not(.eyebrow){font-size:12px}.stats-grid{gap:8px}.stat-card{padding:13px}.stat-card strong{font-size:22px}
+ .module-grid,.tool-list{grid-template-columns:1fr}.section-heading{align-items:start;gap:8px;flex-direction:column}.muted{font-size:10px}
+ .page-panel{padding:17px}.input-row{flex-direction:column}
+}
