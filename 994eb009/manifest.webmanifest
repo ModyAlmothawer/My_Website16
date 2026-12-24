@@ -1,0 +1,15 @@
+{
+  "name": "Shadow_19 Cyber Operations",
+  "short_name": "Shadow_19",
+  "description": "منصة تعليم الأمن السيبراني والمختبرات الدفاعية الآمنة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d12",
+  "theme_color": "#080d12",
+  "icons": [
+    { "src": "assets/shadow.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
