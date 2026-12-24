@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d12">
+  <meta name="description" content="Shadow_19 — منصة تعليم الأمن السيبراني والمختبرات الدفاعية الآمنة.">
+  <title>Shadow_19 | Cyber Operations & ROROAI</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/shadow.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="matrixRain" class="matrix-rain" aria-hidden="true"></canvas>
+  <div class="scanline" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">S<span>19</span></div>
+        <div><strong>SHADOW_19</strong><small>CYBER OPERATIONS</small></div>
+      </div>
+      <div class="profile-chip">
+        <div class="avatar">S</div>
+        <div><strong>CADET / LEVEL 01</strong><small>مسار المتعلم المبتدئ</small></div>
+        <span class="online-dot" title="واجهة محلية"></span>
+      </div>
+      <nav class="side-nav" aria-label="القائمة الرئيسية">
+        <p class="nav-caption">مركز العمليات</p>
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> لوحة القيادة</button>
+        <button class="nav-link" data-page="academy"><span>▤</span> الأكاديمية والمكتبة</button>
+        <button class="nav-link" data-page="labs"><span>⌘</span> المختبرات العملية</button>
+        <button class="nav-link" data-page="tools"><span>⚙</span> الأدوات الدفاعية</button>
+        <button class="nav-link" data-page="catalog"><span>▦</span> مكتبة 200 أداة دفاعية</button>
+        <button class="nav-link" data-page="weather"><span>☼</span> شاشة الطقس الحية</button>
+        <button class="nav-link" data-page="clock"><span>◷</span> شاشة الساعة العالمية</button>
+        <button class="nav-link" data-page="seismic"><span>〰</span> مركز الزلازل</button>
+        <button class="nav-link" data-page="localmap"><span>⌖</span> خريطة الشوارع والمباني</button>
+        <button class="nav-link" data-page="media"><span>♫</span> مشغل موسيقى الهاتف</button>
+        <button class="nav-link" data-page="intel"><span>◎</span> مركز المعلومات المباشرة</button>
+        <button class="nav-link" data-page="map"><span>◉</span> خريطة الأحداث العالمية</button>
+        <p class="nav-caption nav-caption-gap">الذكاء الاصطناعي</p>
+        <button class="nav-link roro-nav-link" data-page="roroai"><span>✦</span> ROROAI الذكي</button>
+        <p class="nav-caption nav-caption-gap">النظام</p>
+        <button class="nav-link" data-page="roroai-settings"><span>⚙</span> إعدادات ROROAI</button>
+        <button class="nav-link" data-page="settings"><span>☷</span> إعدادات المنصة والثيمات</button>
+        <p class="nav-caption nav-caption-gap">التصميم والإدارة</p>
+        <button class="nav-link studio-nav-link" data-page="theme-editor"><span>✎</span> محرر الخلفيات والعلامات</button>
+        <button class="nav-link admin-nav-link" data-page="admin"><span>♜</span> غرفة الإدارة</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-state"><span class="pulse"></span><span>النظام يعمل محليًا</span><b>LOCAL</b></div>
+        <small>SHADOW_19 • BUILD 3.1.0</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="icon-btn menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+          <div><div class="eyebrow">SECURE LEARNING ENVIRONMENT</div><h1 id="pageTitle">لوحة القيادة</h1></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="clock-box"><span class="live-dot"></span><strong id="clock">--:--:--</strong><small id="dateLine">--</small></div>
+          <button class="icon-btn" id="notifyBtn" title="تفعيل الإشعارات" aria-label="الإشعارات">♧</button>
+          <button class="icon-btn" id="themeQuickBtn" title="تبديل المظهر" aria-label="تبديل المظهر">◐</button>
+        </div>
+      </header>
+      <section class="update-notice" id="updateNotice" hidden aria-live="polite">
+        <div class="update-notice-icon">⬆</div>
+        <div class="update-notice-copy"><b id="updateNoticeTitle">تحديث جديد متاح</b><p id="updateNoticeText">يمكنك مراجعة تفاصيل التحديث قبل تثبيته.</p><small id="updateNoticeVersion"></small></div>
+        <div class="update-notice-actions"><button class="btn btn-primary" id="updateNowBtn" type="button">تحديث الآن</button><button class="btn btn-ghost" id="updateLaterBtn" type="button">لاحقًا</button></div>
+      </section>
+
+      <section class="page active" id="page-dashboard">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <div class="tagline"><span class="pulse"></span> TRAINING ENVIRONMENT / ONLINE</div>
+            <h2>مرحبًا بك في <em>SHADOW_19</em></h2>
+            <p>غرفة عمليات تعليمية لتتعلم الأمن السيبراني خطوة بخطوة، وتختبر مهاراتك داخل مختبرات آمنة ومصرح بها.</p>
+            <div class="hero-actions"><button class="btn btn-primary" data-goto="academy">ابدأ مسار التعلم <b>←</b></button><button class="btn btn-ghost" data-goto="labs">افتح المختبرات</button></div>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="radar"><i></i><i></i><i></i><b>19</b></div><div class="radar-coord">31.2000° N / 29.9000° E</div></div>
+          <div class="hero-id">S19 / TRAINING NODE / 001</div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>مستوى التعلم</span><span class="stat-icon">⌁</span></div><strong id="statLevel">01</strong><small>رحلتك تبدأ من الأساسيات</small></article>
+          <article class="stat-card"><div class="stat-top"><span>الدروس المكتملة</span><span class="stat-icon">▤</span></div><strong id="statLessons">0</strong><small>يتم حفظ تقدمك تلقائيًا</small></article>
+          <article class="stat-card"><div class="stat-top"><span>أدوات جاهزة</span><span class="stat-icon">⚙</span></div><strong>06</strong><small>أدوات دفاعية تعمل داخل المتصفح</small></article>
+          <article class="stat-card"><div class="stat-top"><span>حالة المختبر</span><span class="stat-icon">◉</span></div><strong class="green-text">READY</strong><small>تدريب محلي آمن</small></article>
+        </div>
+
+        <div class="content-grid dashboard-grid">
+          <section class="panel map-preview-panel">
+            <div class="panel-head"><div><span class="section-kicker">GLOBAL MONITOR</span><h3>رصد العالم</h3></div><button class="text-btn" data-goto="map">فتح الخريطة ←</button></div>
+            <div id="dashboardMap" class="map-box"></div>
+            <div class="map-legend"><span><i class="legend-dot nasa-dot"></i> أحداث طبيعية من NASA EONET</span><span id="mapEventCount">في انتظار البيانات</span></div>
+          </section>
+          <section class="panel weather-panel">
+            <div class="panel-head"><div><span class="section-kicker">LIVE WEATHER</span><h3>حالة الطقس</h3></div><div class="panel-head-actions"><button class="text-btn" data-goto="weather">الشاشة الحية ←</button><button class="icon-btn small" id="locateWeather" title="استخدم موقعي">⌖</button></div></div>
+            <div class="weather-location" id="weatherLocation">القاهرة — موقع افتراضي</div>
+            <div class="weather-main"><div><strong id="weatherTemp">--°</strong><small id="weatherCondition">جارٍ تحميل البيانات</small></div><div class="weather-symbol" id="weatherIcon">☁</div></div>
+            <div class="weather-details"><div><small>الرطوبة</small><b id="weatherHumidity">--%</b></div><div><small>الرياح</small><b id="weatherWind">-- km/h</b></div><div><small>الإحساس</small><b id="weatherFeels">--°</b></div></div>
+            <div class="source-note">البيانات: Open-Meteo • <span id="weatherUpdated">--</span></div>
+          </section>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <section class="panel"><div class="panel-head"><div><span class="section-kicker">YOUR TRAINING</span><h3>استكمال رحلتك</h3></div><span class="mini-badge">LEARN</span></div><div id="continueLearning" class="continue-card"></div></section>
+          <section class="panel"><div class="panel-head"><div><span class="section-kicker">SECURITY FEED</span><h3>آخر تنبيهات الثغرات</h3></div><button class="text-btn" data-goto="intel">كل التنبيهات ←</button></div><div id="dashboardThreats" class="feed-list"><div class="loading-line">جارٍ الاتصال بمصدر CISA...</div></div></section>
+        </div>
+      </section>
+
+      <section class="page" id="page-academy">
+        <div class="page-intro"><div><span class="section-kicker">CYBERSECURITY ACADEMY</span><h2>الأكاديمية والمكتبة</h2><p>من الصفر إلى فهم منهجي للأمن السيبراني. اقرأ الدرس، نفّذ المثال، ثم علّم الدرس كمكتمل.</p></div><div class="progress-box"><div class="progress-meta"><span>تقدمك العام</span><b id="academyProgressText">0%</b></div><div class="progress-track"><i id="academyProgressBar"></i></div></div></div>
+        <div id="academyLevels" class="academy-levels"></div>
+        <section class="panel cloud-lessons-panel"><div class="panel-head"><div><span class="section-kicker">PUBLISHED LIBRARY</span><h3>دروس وملفات منشورة من الإدارة</h3></div><span class="mini-badge" id="cloudLessonCount">CLOUD</span></div><p class="panel-desc">أي ملف تنشره الإدارة يظهر هنا لكل المستخدمين بعد نجاح الرفع والنشر.</p><div id="publishedCloudLessons" class="published-cloud-lessons"><div class="empty-state">جارٍ الاتصال بمكتبة المحتوى…</div></div></section>
+        <section class="panel arabic-pronunciation-panel">
+          <div class="panel-head"><div><span class="section-kicker">ARABIC LETTER SOUND LAB</span><h3>المعلّم الصوتي للحروف العربية</h3></div><span class="mini-badge">28 LETTERS</span></div>
+          <p class="panel-desc">اضغط على أي حرف لسماع اسمه ومثال عليه، أو شغّل الحروف كلها بالترتيب. يعتمد الصوت على محرك النطق والأصوات العربية المتاحة في جهازك.</p>
+          <div class="pronunciation-actions"><button type="button" class="btn btn-primary" data-speak-action="all">▶ اقرأ الحروف كلها</button><button type="button" class="btn btn-secondary" data-speak-action="stop">■ إيقاف الصوت</button></div>
+          <div class="arabic-letter-grid" id="arabicLetterGrid" aria-label="الحروف العربية وأصواتها"></div>
+          <p class="pronunciation-note">لأفضل نتيجة، فعّل أو نزّل صوتًا عربيًا من إعدادات تحويل النص إلى كلام في هاتفك.</p>
+        </section>
+      </section>
+
+      <section class="page" id="page-labs">
+        <div class="page-intro"><div><span class="section-kicker">AUTHORIZED PRACTICE ONLY</span><h2>المختبرات العملية</h2><p>تدريبات تفاعلية تعمل محليًا داخل المتصفح، دون إرسال هجمات إلى مواقع أو أجهزة حقيقية.</p></div><span class="status-pill safe-pill">● SAFE SANDBOX</span></div>
+        <div class="lab-grid">
+          <article class="lab-card"><div class="lab-card-top"><span class="lab-symbol">01</span><span class="mini-badge">WEB</span></div><h3>مختبر فهم مدخلات الويب</h3><p>شاهد الفرق بين عرض النص بأمان وتفسيره كـ HTML. التجربة محلية ولا تنفذ كودًا ضارًا.</p><button class="btn btn-secondary" data-lab="xss">دخول المختبر ←</button></article>
+          <article class="lab-card"><div class="lab-card-top"><span class="lab-symbol">02</span><span class="mini-badge">NETWORK</span></div><h3>مختبر عناوين IP والشبكات</h3><p>حوّل عنوان IPv4 إلى معلومات الشبكة باستخدام CIDR، وتعرّف على عنوان الشبكة والبث.</p><button class="btn btn-secondary" data-lab="subnet">دخول المختبر ←</button></article>
+          <article class="lab-card"><div class="lab-card-top"><span class="lab-symbol">03</span><span class="mini-badge">IDENTITY</span></div><h3>مختبر كلمات المرور</h3><p>اختبر قوة كلمة مرور تجريبية وافهم لماذا الطول والتنوع مهمان.</p><button class="btn btn-secondary" data-lab="password">دخول المختبر ←</button></article>
+          <article class="lab-card"><div class="lab-card-top"><span class="lab-symbol">04</span><span class="mini-badge">CRYPTO</span></div><h3>مختبر البصمات الرقمية</h3><p>أنشئ SHA-256 لنص تختاره محليًا، وقارن كيف يتغير الملخص بتغيير حرف واحد.</p><button class="btn btn-secondary" data-lab="hash">دخول المختبر ←</button></article>
+        </div>
+        <div class="notice-banner"><span>ⓘ</span><div><b>قاعدة المختبر</b><p>استخدم هذه التجارب للتعلم فقط. أي اختبار خارج بيئة تملكها أو لديك تصريح مكتوب لاختبارها غير مسموح.</p></div></div>
+      </section>
+
+      <section class="page" id="page-tools">
+        <div class="page-intro"><div><span class="section-kicker">DEFENSIVE TOOLKIT</span><h2>الأدوات الدفاعية</h2><p>أدوات حقيقية مفيدة للتحليل المحلي والتحقق الأساسي وحماية البيانات.</p></div><span class="status-pill safe-pill">LOCAL FIRST</span></div>
+        <div class="tool-grid">
+          <article class="tool-card"><span class="tool-icon">⌁</span><h3>مولّد كلمات مرور</h3><p>أنشئ كلمة عشوائية باستخدام مولد التشفير الآمن في المتصفح.</p><button class="btn btn-secondary" data-tool="password">فتح الأداة</button></article>
+          <article class="tool-card"><span class="tool-icon">#</span><h3>SHA-256 Hash</h3><p>أنشئ بصمة SHA-256 لأي نص محليًا باستخدام Web Crypto.</p><button class="btn btn-secondary" data-tool="hash">فتح الأداة</button></article>
+          <article class="tool-card"><span class="tool-icon">IP</span><h3>محلل IPv4 / CIDR</h3><p>احسب الشبكة والمدى وعدد العناوين لعنوان IP تملكه أو تتعلم عليه.</p><button class="btn btn-secondary" data-tool="subnet">فتح الأداة</button></article>
+          <article class="tool-card"><span class="tool-icon">URL</span><h3>فاحص بنية الرابط</h3><p>حلل مكونات الرابط محليًا واكتشف مؤشرات شائعة تستحق الحذر.</p><button class="btn btn-secondary" data-tool="url">فتح الأداة</button></article>
+          <article class="tool-card"><span class="tool-icon">Aa</span><h3>Base64 Encoder</h3><p>حوّل النص إلى Base64 أو أعده إلى نص، مع دعم UTF-8.</p><button class="btn btn-secondary" data-tool="base64">فتح الأداة</button></article>
+          <article class="tool-card"><span class="tool-icon">▦</span><h3>محلل سجلات بسيط</h3><p>صنّف أسطر سجل تجريبية وابحث عن الأخطاء والتحذيرات محليًا.</p><button class="btn btn-secondary" data-tool="logs">فتح الأداة</button></article>
+        </div>
+        <div class="catalog-launch"><div><b>كتالوج مركز العمليات</b><p>200 أداة وإجراء دفاعي وقائمة تحقق منظمة حسب المهمة.</p></div><button type="button" class="btn btn-primary" data-page="catalog">افتح الكتالوج الكامل ←</button></div>
+      </section>
+
+      <section class="page" id="page-intel">
+        <div class="page-intro"><div><span class="section-kicker">OPEN SOURCE INTELLIGENCE</span><h2>مركز المعلومات المباشرة</h2><p>بيانات عامة من مصادر مؤسسية. هذه ليست معلومات سرية ولا وصولًا إلى أنظمة داخلية.</p></div><button class="btn btn-secondary" id="refreshFeeds">↻ تحديث البيانات</button></div>
+        <div class="intel-grid">
+          <section class="panel"><div class="panel-head"><div><span class="section-kicker">CISA / KEV</span><h3>ثغرات مستغلة ومعروفة</h3></div><span class="mini-badge">LIVE DATA</span></div><p class="panel-desc">كتالوج CISA للثغرات التي رُصد استغلالها فعليًا. راجع المصدر الرسمي لمعرفة التفاصيل والإجراءات.</p><div id="kevFeed" class="feed-list"><div class="loading-line">جارٍ تحميل كتالوج الثغرات...</div></div><div class="source-note">المصدر: CISA KEV / CISAGov GitHub</div></section>
+          <section class="panel"><div class="panel-head"><div><span class="section-kicker">NASA / EONET</span><h3>أحداث الأرض المفتوحة</h3></div><span class="mini-badge">NASA DATA</span></div><p class="panel-desc">أحداث طبيعية مفتوحة مثل الحرائق والعواصف. ليست نشرة أخبار فضائية.</p><div id="nasaFeed" class="feed-list"><div class="loading-line">جارٍ تحميل بيانات NASA...</div></div><div class="source-note">المصدر: NASA Earth Observatory Natural Event Tracker</div></section>
+        </div>
+      </section>
+
+      <section class="page" id="page-map">
+        <div class="page-intro"><div><span class="section-kicker">GLOBAL SITUATIONAL AWARENESS</span><h2>خريطة العالم</h2><p>خريطة تفاعلية تعرض مواقع الأحداث الطبيعية التي توفرها NASA EONET. حرّك الخريطة واضغط على العلامات للتفاصيل.</p></div><button class="btn btn-secondary" id="refreshMap">↻ تحديث الأحداث</button></div>
+        <section class="panel full-map-panel"><div id="worldMap" class="world-map"></div><div class="map-footer"><span><i class="legend-dot nasa-dot"></i> علامة: حدث طبيعي من NASA EONET</span><span id="worldMapStatus">جارٍ تحميل البيانات...</span><a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA EONET ↗</a></div></section>
+      </section>
+
+      <section class="page roroai-page" id="page-roroai">
+        <div class="roroai-banner">
+          <div class="roroai-banner-copy">
+            <span class="section-kicker">PERSONAL AI / MULTI-MODEL POWERED</span>
+            <h2><span class="roroai-mark">✦</span> ROROAI</h2>
+            <p>مساعدك الذكي داخل Shadow_19 — يفهم سؤالك، يتابع سياق المحادثة، ويشرح خطوة بخطوة.</p>
+            <div class="roroai-meta"><span class="ai-live-dot"></span><span id="aiConnectionBadge">جاهز للإعداد</span><i></i><span>CREATED BY RORO</span></div>
+          </div>
+          <div class="roroai-orb" aria-hidden="true"><span>R</span><i></i><b></b></div>
+        </div>
+
+        <div class="roroai-layout">
+          <aside class="ai-rail">
+            <button class="btn btn-primary ai-new-chat" id="aiNewChat"><span>＋</span> محادثة جديدة</button>
+            <div class="ai-rail-heading"><span>محادثاتك</span><small>محفوظة على جهازك</small></div>
+            <div class="ai-history" id="aiHistory"><div class="ai-history-empty">لا توجد محادثات محفوظة بعد.</div></div>
+            <div class="ai-rail-tip"><span>✦</span><div><b>ROROAI يتذكّر السياق</b><p>يستخدم رسائل هذه المحادثة للرد بشكل مترابط. يمكنك مسحها في أي وقت.</p></div></div>
+            <button class="ai-settings-shortcut" data-page="roroai-settings">⚙ إعدادات الذكاء الاصطناعي</button>
+          </aside>
+
+          <section class="ai-workspace" aria-label="محادثة ROROAI">
+            <header class="ai-toolbar">
+              <div class="ai-toolbar-title"><span class="ai-avatar-small">R</span><div><b>ROROAI ASSISTANT</b><small id="aiModelLabel">AI MODEL NOT SELECTED</small></div></div>
+              <div class="ai-toolbar-actions"><span class="ai-stream-label"><i></i> STREAMING</span><button class="icon-btn small" id="aiCopyLast" title="نسخ آخر إجابة" aria-label="نسخ آخر إجابة">▣</button><button class="icon-btn small" id="aiClearChat" title="مسح المحادثة" aria-label="مسح المحادثة">⌫</button></div>
+            </header>
+
+            <div class="ai-messages" id="aiMessages" aria-live="polite">
+              <div class="ai-welcome" id="aiWelcome">
+                <div class="ai-welcome-symbol">✦</div>
+                <span class="section-kicker">YOUR INTELLIGENCE PARTNER</span>
+                <h3>أهلاً، أنا <em>ROROAI</em>.</h3>
+                <p>اسألني في أي موضوع، أو خلّيني أساعدك تتعلم الأمن السيبراني والبرمجة من البداية. هشرح لك بالمصري وبأمثلة واضحة.</p>
+                <div class="ai-suggestion-grid">
+                  <button class="ai-suggestion" data-ai-prompt="ابدأ معي تعلم الأمن السيبراني من الصفر، واعمل لي خطة مستويات أسبوعية."><b>ابدأ من الصفر</b><small>خطة تعلم منظمة للأمن السيبراني</small></button>
+                  <button class="ai-suggestion" data-ai-prompt="اشرح لي الفرق بين IP وDNS وDomain وServer بمثال عملي بسيط."><b>افهم الشبكات</b><small>IP وDNS والسيرفرات ببساطة</small></button>
+                  <button class="ai-suggestion" data-ai-prompt="اكتب لي صفحة HTML وCSS وJavaScript كاملة واشرح تركيب الملفات."><b>ساعدني في البرمجة</b><small>كود مفهوم مع شرح خطوة بخطوة</small></button>
+                  <button class="ai-suggestion" data-ai-prompt="علّمني كيف أحلل رابطًا مشبوهًا بشكل دفاعي دون فتحه."><b>تحليل أمني دفاعي</b><small>افهم المخاطر وطرق الحماية</small></button>
+                </div>
+                <div class="ai-welcome-footer">المطوّر: <strong>RORO / رورو</strong> <span>•</span> Powered by Groq / Gemini API</div>
+              </div>
+            </div>
+
+            <div class="ai-composer-wrap">
+              <form class="ai-composer" id="aiComposer">
+                <textarea id="aiPrompt" rows="1" maxlength="12000" placeholder="اكتب رسالتك إلى ROROAI..." aria-label="اكتب رسالتك"></textarea>
+                <div class="ai-composer-bottom"><div class="ai-composer-hints"><span>Enter للإرسال</span><span>Shift + Enter لسطر جديد</span></div><div class="ai-composer-actions"><span id="aiCharCount">0 / 12000</span><button class="ai-stop-btn" type="button" id="aiStop" hidden>إيقاف</button><button class="ai-send-btn" id="aiSend" type="submit" aria-label="إرسال الرسالة">➤</button></div></div>
+              </form>
+              <p class="ai-disclaimer">قد يخطئ الذكاء الاصطناعي؛ راجع المعلومات المهمة. لا ترسل كلمات مرور أو بيانات سرية.</p>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-roroai-settings">
+        <div class="page-intro"><div><span class="section-kicker">ROROAI / MODEL CONTROL</span><h2>إعدادات ROROAI</h2><p>اختر مزود الذكاء الاصطناعي Groq أو Gemini، واحفظ مفتاح كل مزود بشكل منفصل. الإعدادات منفصلة عن شاشة المحادثة.</p></div><button class="btn btn-secondary" data-page="roroai">العودة إلى المحادثة ←</button></div>
+        <div class="ai-settings-grid">
+          <section class="panel ai-settings-main">
+            <div class="panel-head"><div><span class="section-kicker">API CONNECTION</span><h3>إعداد مزود الذكاء الاصطناعي</h3></div><span class="mini-badge">PERSONAL KEY</span></div>
+            <p class="panel-desc">اختار Groq أو Gemini أو OpenRouter كنقطة اتصال للنماذج المتاحة. كل مفتاح بيتحفظ محليًا في المتصفح فقط، ومش بيتكتب داخل ملفات المشروع.</p>
+            <label class="ai-field-label" for="aiProviderSelect">مزود الذكاء الاصطناعي</label>
+            <select id="aiProviderSelect" class="ai-select"><option value="groq">Groq API — سريع</option><option value="gemini">Google Gemini API</option><option value="openrouter">OpenRouter — نماذج متعددة</option></select>
+            <div id="groqKeyPanel">
+              <label class="ai-field-label" for="aiGroqApiKey">Groq API Key</label>
+              <div class="ai-key-field"><input id="aiGroqApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="ألصق مفتاح Groq هنا"><button class="btn btn-secondary" type="button" id="aiToggleGroqKey">إظهار</button></div>
+              <a class="ai-external-link" href="https://console.groq.com/keys" target="_blank" rel="noopener noreferrer">إنشاء مفتاح Groq ↗</a>
+            </div>
+            <div id="geminiKeyPanel" hidden>
+              <label class="ai-field-label" for="aiGeminiApiKey">Gemini API Key</label>
+              <div class="ai-key-field"><input id="aiGeminiApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="ألصق مفتاح Gemini هنا"><button class="btn btn-secondary" type="button" id="aiToggleGeminiKey">إظهار</button></div>
+              <a class="ai-external-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">إنشاء مفتاح Gemini ↗</a>
+            </div>
+            <div id="openrouterKeyPanel" hidden>
+              <label class="ai-field-label" for="aiOpenRouterApiKey">OpenRouter API Key</label>
+              <div class="ai-key-field"><input id="aiOpenRouterApiKey" type="password" autocomplete="off" spellcheck="false" placeholder="ألصق مفتاح OpenRouter هنا"><button class="btn btn-secondary" type="button" id="aiToggleOpenRouterKey">إظهار</button></div>
+              <a class="ai-external-link" href="https://openrouter.ai/keys" target="_blank" rel="noopener noreferrer">إنشاء مفتاح OpenRouter ↗</a>
+              <label class="ai-field-label" for="aiOpenRouterModel">معرّف النموذج (Model Slug)</label>
+              <input id="aiOpenRouterModel" class="ai-select" type="text" value="openrouter/free" placeholder="provider/model">
+              <small class="studio-hint">مثال: openrouter/free. اختار نموذجًا من كتالوج OpenRouter وتأكد من السعر والتوفر قبل الاستخدام.</small>
+            </div>
+            <div class="ai-settings-actions"><button class="btn btn-primary" type="button" id="aiSaveSettings">حفظ الإعدادات</button><button class="btn btn-secondary" type="button" id="aiTestConnection">اختبار الاتصال</button><button class="btn btn-danger" type="button" id="aiClearKey">مسح مفتاح المزود الحالي</button></div>
+            <div class="ai-connection-result" id="aiSettingsStatus" role="status">لم يتم اختبار الاتصال بعد.</div>
+            <div class="ai-security-note"><b>تنبيه أمان مهم</b><p>دي نسخة تجريبية على المتصفح: أي مفتاح محفوظ هنا (Groq أو Gemini أو OpenRouter) ممكن يتكشف من نفس الجهاز أو أدوات المطور. ما ترفعش مفتاحك على GitHub وما تستخدمش مفتاحًا مشتركًا. للنشر العام لازم Backend آمن. كمان حدود Groq المجانية بتختلف حسب الحساب والموديل ومش مضمونة بلا حدود.</p></div>
+          </section>
+
+          <section class="panel ai-model-settings">
+            <div class="panel-head"><div><span class="section-kicker">MODEL CONFIGURATION</span><h3>مستوى الذكاء والسرعة</h3></div></div>
+            <label class="ai-field-label" for="aiModelSelect">النموذج</label>
+            <select id="aiModelSelect" class="ai-select"></select>
+            <div class="ai-model-description" id="aiModelDescription">نموذج متوازن للشرح والبرمجة والمحادثات الطويلة.</div>
+            <label class="ai-field-label" for="aiTemperature">تنوع الإجابة <b id="aiTemperatureValue">0.7</b></label>
+            <input id="aiTemperature" class="ai-range" type="range" min="0" max="1.5" step="0.1" value="0.7">
+            <div class="ai-range-labels"><span>دقيق ومباشر</span><span>إبداعي ومتنوّع</span></div>
+            <label class="ai-field-label" for="aiMaxTokens">أقصى طول للرد</label>
+            <select id="aiMaxTokens" class="ai-select"><option value="2048">2048 — ردود سريعة</option><option value="4096" selected>4096 — متوازن</option><option value="8192">8192 — ردود مطوّلة</option></select>
+            <div class="ai-settings-divider"></div>
+            <div class="ai-setting-switch-row"><div><b>ذاكرة المحادثات على الجهاز</b><small>حفظ سجل المحادثات محليًا لتقدر ترجع له.</small></div><label class="switch"><input type="checkbox" id="aiRemember" checked><span></span></label></div>
+            <div class="ai-setting-switch-row"><div><b>إرسال سياق المحادثة</b><small>إرسال آخر الرسائل ليحافظ المساعد على سياق الحوار.</small></div><label class="switch"><input type="checkbox" id="aiContext" checked><span></span></label></div>
+            <div class="ai-settings-actions"><button class="btn btn-secondary" type="button" id="aiClearHistory">حذف كل المحادثات المحفوظة</button></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div><span class="section-kicker">SYSTEM CONFIGURATION</span><h2>الإعدادات والثيمات</h2><p>خصّص مظهر غرفة العمليات وإعدادات التنبيه. الاختيارات تُحفظ على هذا الجهاز.</p></div></div>
+        <section class="panel settings-panel"><div class="settings-row"><div><h3>المظهر العام</h3><p>اختر لون واجهة Shadow_19.</p></div><div class="theme-choices"><button class="theme-choice theme-green selected" data-theme="green"><i></i> أخضر تكتيكي</button><button class="theme-choice theme-blue" data-theme="blue"><i></i> أزرق ليلي</button><button class="theme-choice theme-red" data-theme="red"><i></i> أحمر إنذار</button><button class="theme-choice theme-amber" data-theme="amber"><i></i> ذهبي داكن</button></div></div><div class="settings-row"><div><h3>تقليل الحركة</h3><p>تقليل المؤثرات البصرية المتحركة.</p></div><label class="switch"><input type="checkbox" id="reduceMotion"><span></span></label></div><div class="settings-row"><div><h3>الإشعارات</h3><p>إظهار إشعارات المتصفح عند دعمها وبعد موافقتك.</p></div><button class="btn btn-secondary" id="enableNotifications">تفعيل الإشعارات</button></div><div class="settings-row"><div><h3>تقدم التعلم</h3><p>إعادة الدروس إلى حالتها الأولى على هذا الجهاز.</p></div><button class="btn btn-danger" id="resetProgress">إعادة ضبط التقدم</button></div><div class="settings-row"><div><h3>عن المنصة</h3><p>Shadow_19 — منصة تعليمية مستقلة. لا تتصل بأنظمة سرية أو تنفذ هجمات.</p></div><span class="version-label">VERSION 3.2.0</span></div></section>
+      </section>
+
+      <section class="page" id="page-theme-editor">
+        <div class="page-intro"><div><span class="section-kicker">VISUAL OPERATIONS STUDIO</span><h2>محرر الخلفيات والعلامات</h2><p>ارفع صورة من جهازك أو ضع رابط صورة مباشر، أضف شعارًا أو علامة مائية ونصًا فوق الخلفية، وعاين النتيجة قبل حفظها على هذا الجهاز.</p></div><span class="status-pill safe-pill">LOCAL CUSTOMIZER</span></div>
+        <div class="studio-grid">
+          <section class="panel studio-panel">
+            <div class="panel-head"><div><span class="section-kicker">01 / WALLPAPER</span><h3>الخلفية الرئيسية</h3></div><span class="mini-badge">IMAGE</span></div>
+            <label class="studio-label" for="wallpaperFile">اختيار صورة من الهاتف أو الكمبيوتر</label>
+            <input class="studio-file" id="wallpaperFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <input id="wallpaperUrl" type="hidden" value="">
+            <p class="studio-hint">اختار الصورة من موبايلك مباشرة؛ مش محتاج تكتب أي رابط.</p>
+            <div class="studio-actions"><button class="btn btn-primary" id="applyWallpaperBtn" type="button">تطبيق الخلفية</button><button class="btn btn-danger" id="clearWallpaperBtn" type="button">إزالة الخلفية</button></div>
+            <p class="studio-hint">الصورة المختارة تُضغط قبل حفظها لتقليل المساحة. الصور المحلية تظهر على نفس المتصفح والجهاز فقط حتى تصدّرها وتضيفها إلى ملفات المشروع.</p>
+          </section>
+          <section class="panel studio-panel">
+            <div class="panel-head"><div><span class="section-kicker">02 / BRANDING</span><h3>علامة أو شعار فوق الخلفية</h3></div><span class="mini-badge">OVERLAY</span></div>
+            <label class="studio-label" for="overlayTextInput">النص الذي تريد ظهوره</label>
+            <input class="studio-input" id="overlayTextInput" maxlength="48" placeholder="مثال: SHADOW_19 • AHMED EMAD">
+            <label class="studio-label" for="overlaySymbolInput">علامة أو رمز</label>
+            <input class="studio-input" id="overlaySymbolInput" maxlength="5" placeholder="مثال: ⛨ أو ⚡ أو S19">
+            <label class="studio-label" for="overlayImageFile">إضافة شعار أو صورة شفافة فوق الخلفية</label>
+            <input class="studio-file" id="overlayImageFile" type="file" accept="image/png,image/jpeg,image/webp">
+            <label class="studio-label" for="overlayImagePath">أو مسار شعار مرفوع داخل assets/custom</label>
+            <input class="studio-input" id="overlayImagePath" type="text" placeholder="assets/custom/shadow-overlay.webp" inputmode="url">
+            <div class="studio-control-row"><label class="studio-label" for="overlayPosition">مكان العلامة</label><select class="studio-input" id="overlayPosition"><option value="top-left">أعلى اليسار</option><option value="top-right">أعلى اليمين</option><option value="bottom-left">أسفل اليسار</option><option value="bottom-right">أسفل اليمين</option><option value="center">المنتصف</option></select></div>
+            <label class="studio-label" for="overlaySize">حجم العلامة <b id="overlaySizeLabel">100%</b></label><input class="studio-range" id="overlaySize" type="range" min="60" max="180" value="100">
+            <div class="studio-actions"><button class="btn btn-primary" id="saveOverlayBtn" type="button">حفظ العلامة</button><button class="btn btn-secondary" id="removeOverlayBtn" type="button">إزالة العلامة</button></div>
+          </section>
+          <section class="panel studio-preview-panel">
+            <div class="panel-head"><div><span class="section-kicker">03 / LIVE PREVIEW</span><h3>معاينة غرفة العمليات</h3></div><span class="live-pill"><i></i> LIVE</span></div>
+            <div class="studio-preview" id="studioPreview"><div class="studio-preview-sticker" id="studioPreviewSticker"><b id="studioPreviewSymbol">⛨</b><span id="studioPreviewText">SHADOW_19 • OPERATIONS CENTER</span></div><div class="studio-preview-caption">SHADOW_19 / VISUAL CONTROL</div></div>
+            <p class="studio-hint">المعاينة تقريبية. الخلفية والعلامة تُطبّقان على واجهة التطبيق كلها بعد الحفظ.</p>
+            <div class="studio-actions"><button class="btn btn-primary" id="saveStudioBtn" type="button">حفظ كل التعديلات</button><button class="btn btn-secondary" id="exportStudioImagesBtn" type="button">تنزيل الصور للمشروع</button><button class="btn btn-ghost" id="resetStudioBtn" type="button">إرجاع التصميم الأصلي</button></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-admin">
+        <div class="page-intro"><div><span class="section-kicker">SHADOW_19 COMMAND / ADMIN CONSOLE</span><h2>غرفة الإدارة والتحكم</h2><p>إدارة محلية للمحتوى والمظهر وإعدادات الإصدار. تقدر تضيف الدروس، ترفع الملفات إلى السحابة، وتنشر المحتوى للمستخدمين بعد نجاح الرفع.</p></div><span class="status-pill danger-pill"><i></i> RESTRICTED CONSOLE</span></div>
+        <section class="panel admin-login-panel" id="adminLoginPanel">
+          <div class="admin-lock-orb">♜</div><span class="section-kicker">AUTHENTICATED ACCESS</span><h3>بوابة مدير Shadow_19</h3><p class="panel-desc">أدخل رمز الإدارة لفتح أدوات التحكم.</p>
+          <form id="adminLoginForm" class="admin-login-form"><input id="adminAccessCode" class="studio-input" type="password" autocomplete="off" placeholder="رمز الدخول" aria-label="رمز الإدارة"><button class="btn btn-primary" type="submit">فتح غرفة الإدارة ↗</button></form>
+          <small class="studio-hint">تنبيه: هذا قفل واجهة محلي. لا يُعتبر مصادقة آمنة ضد من يستطيع فحص ملفات JavaScript المنشورة.</small>
+        </section>
+        <div id="adminWorkspace" hidden>
+          <div class="admin-status-strip"><span><i></i> ADMIN SESSION ACTIVE</span><span id="adminSessionTime">LOCAL CONTROL</span><button class="btn btn-danger" id="adminLogoutBtn" type="button">إنهاء الجلسة</button></div>
+          <div class="admin-dashboard-grid">
+            <section class="panel admin-panel">
+              <div class="panel-head"><div><span class="section-kicker">CONTENT MANAGEMENT</span><h3>إضافة درس جديد</h3></div><span class="admin-panel-icon">▤</span></div>
+              <label class="studio-label" for="newLessonTitle">عنوان الدرس</label><input class="studio-input" id="newLessonTitle" maxlength="100" placeholder="مثال: أساسيات تحليل السجلات">
+              <label class="studio-label" for="newLessonDuration">مدة الدرس</label><input class="studio-input" id="newLessonDuration" maxlength="30" value="15 دقيقة">
+              <label class="studio-label" for="newLessonBody">الشرح الأساسي بالتفصيل</label><textarea class="studio-textarea" id="newLessonBody" rows="5" placeholder="اكتب الشرح بشكل واضح ومفصل..."></textarea>
+              <label class="studio-label" for="newLessonPractice">خطوات أو تطبيق عملي آمن</label><textarea class="studio-textarea" id="newLessonPractice" rows="4" placeholder="اشرح التطبيق خطوة بخطوة..."></textarea>
+              <label class="studio-label" for="newLessonExample">مثال وملخص</label><textarea class="studio-textarea" id="newLessonExample" rows="3" placeholder="اكتب مثالًا وملخصًا للدرس..."></textarea>
+              <button class="btn btn-primary btn-wide" id="addLessonBtn" type="button">＋ إضافة الدرس إلى الأكاديمية</button>
+              <button class="btn btn-secondary btn-wide" id="exportLessonsBtn" type="button">تنزيل نسخة احتياطية من الدروس</button>
+              <small class="studio-hint">هذا الخيار نسخة احتياطية محلية. للنشر المباشر استخدم لوحة رفع Firebase الموجودة في نفس غرفة الإدارة.</small>
+            </section>
+            <section class="panel admin-panel">
+              <div class="panel-head"><div><span class="section-kicker">RELEASE MANAGEMENT</span><h3>إعلان تحديث جديد</h3></div><span class="admin-panel-icon red">⬆</span></div>
+              <label class="studio-label" for="releaseVersion">رقم الإصدار الجديد</label><input class="studio-input" id="releaseVersion" value="3.1.1" placeholder="3.1.1">
+              <label class="studio-label" for="releaseTitle">عنوان التحديث</label><input class="studio-input" id="releaseTitle" value="تحديث غرفة العمليات" maxlength="100">
+              <label class="studio-label" for="releaseNotes">ملاحظات التحديث للمستخدمين</label><textarea class="studio-textarea" id="releaseNotes" rows="6" placeholder="ما الجديد؟ وما الذي تم إصلاحه؟"></textarea>
+              <button class="btn btn-primary btn-wide" id="exportUpdateBtn" type="button">تنزيل ملف updates.json</button>
+              <div class="lesson-callout"><p>زر «نشر إشعار التحديث للمستخدمين» ينشر الإشعار إلى Firebase. ملاحظة: تحديث ملفات التطبيق نفسها يتطلب نشر إصدار جديد على الاستضافة.</p></div>
+            </section>
+            <section class="panel admin-panel">
+              <div class="panel-head"><div><span class="section-kicker">OPERATIONS LIGHTS</span><h3>إعداد غرفة العمليات</h3></div><span class="admin-panel-icon green">◉</span></div>
+              <label class="studio-label" for="adminThemeSelect">لون النظام</label><select class="studio-input" id="adminThemeSelect"><option value="green">أخضر تكتيكي</option><option value="red">أحمر إنذار</option><option value="blue">أزرق ليلي</option><option value="amber">ذهبي داكن</option></select>
+              <label class="studio-label" for="matrixIntensity">قوة ظهور Matrix <b id="matrixIntensityLabel">90%</b></label><input class="studio-range" id="matrixIntensity" type="range" min="20" max="100" value="90">
+              <div class="admin-light-control"><span class="admin-light green-light"></span><span>مؤشر النظام الأخضر</span><label class="switch"><input type="checkbox" id="greenLightToggle" checked><span></span></label></div>
+              <div class="admin-light-control"><span class="admin-light red-light"></span><span>مؤشر التنبيه الأحمر</span><label class="switch"><input type="checkbox" id="redLightToggle" checked><span></span></label></div>
+              <button class="btn btn-primary btn-wide" id="saveAdminSettingsBtn" type="button">حفظ إعدادات الغرفة</button>
+            </section>
+            <section class="panel admin-panel">
+              <div class="panel-head"><div><span class="section-kicker">SYSTEM PACKAGE</span><h3>ملفات المشروع</h3></div><span class="admin-panel-icon">▣</span></div>
+              <p class="panel-desc">الإدارة داخل النسخة الثابتة تجهّز ملفات التحديث؛ نشرها يتم برفع الملفات الناتجة إلى GitHub أو بوت الرفع.</p>
+              <div class="admin-file-line"><b>بيانات الدروس</b><code>data/custom-lessons.json</code></div>
+              <div class="admin-file-line"><b>بيانات التحديث</b><code>updates.json</code></div>
+              <div class="admin-file-line"><b>محرر الخلفيات</b><code>js/studio.js</code></div>
+              <button class="btn btn-secondary btn-wide" id="downloadSiteSettingsBtn" type="button">تصدير إعدادات التصميم</button>
+              <button class="btn btn-ghost btn-wide" id="adminCheckUpdateBtn" type="button">فحص التحديثات الآن</button>
+              <button class="btn btn-danger btn-wide" id="clearLocalStudioBtn" type="button">مسح التخصيص المحلي</button>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <footer class="app-footer"><span>SHADOW_19 / EDUCATION • DEFENSE • ETHICS</span><span>لا تختبر إلا ما تملكه أو تملك تصريحًا باختباره.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><span class="section-kicker" id="modalKicker">SHADOW_19 MODULE</span><h2 id="modalTitle">عنوان الوحدة</h2></div><button class="icon-btn" id="closeModal" aria-label="إغلاق">✕</button></div>
+      <div class="modal-content" id="modalContent"></div>
+    </section>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/firebase-content.js"></script>
+  <script src="js/expansion.js"></script>
+  <script src="js/roroai.js"></script>
+  <script src="js/studio.js"></script>
+  <script src="js/effects.js"></script>
+</body>
+</html>
