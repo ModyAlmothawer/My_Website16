@@ -1,0 +1,97 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['uid','name']) && newData.child('uid').val() === $uid && newData.child('name').isString() && newData.child('name').val().length <= 24"
+      }
+    },
+    "status": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['online','lastChanged']) && newData.child('online').isBoolean()"
+      }
+    },
+    "rooms": {
+      ".read": "auth != null",
+      "$roomId": {
+        ".write": "auth != null && ((!data.exists() && newData.child('createdBy').val() === auth.uid) || (data.exists() && data.child('createdBy').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['name','createdBy','createdAt','isPublic']) && newData.child('name').isString() && newData.child('name').val().length <= 32 && newData.child('isPublic').val() === true"
+      }
+    },
+    "roomPresence": {
+      ".read": "auth != null",
+      "$roomId": {
+        "$uid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['name','joinedAt']) && newData.child('name').isString()"
+        }
+      }
+    },
+    "roomMessages": {
+      "$roomId": {
+        ".read": "auth != null && root.child('rooms').child($roomId).exists()",
+        ".indexOn": [
+          "createdAt"
+        ],
+        "$messageId": {
+          ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['uid','name','text','createdAt']) && newData.child('uid').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 1500"
+        }
+      }
+    },
+    "roomReactions": {
+      "$roomId": {
+        ".read": "auth != null && root.child('rooms').child($roomId).exists()",
+        "$messageId": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('rooms').child($roomId).exists()",
+            ".validate": "newData.isString() && (newData.val() === '👍' || newData.val() === '❤️' || newData.val() === '😂' || newData.val() === '🔥')"
+          }
+        }
+      }
+    },
+    "privateChats": {
+      "$chatId": {
+        ".read": "auth != null && data.child('members').child(auth.uid).val() === true",
+        ".write": "auth != null && ((!data.exists() && newData.child('members').child(auth.uid).val() === true && newData.child('members').numChildren() === 2) || (data.exists() && data.child('members').child(auth.uid).val() === true))"
+      }
+    },
+    "userChats": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$chatId": {
+          ".write": "auth != null && root.child('privateChats').child($chatId).child('members').child(auth.uid).val() === true && root.child('privateChats').child($chatId).child('members').child($uid).val() === true",
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "privateMessages": {
+      "$chatId": {
+        ".read": "auth != null && root.child('privateChats').child($chatId).child('members').child(auth.uid).val() === true",
+        ".indexOn": [
+          "createdAt"
+        ],
+        "$messageId": {
+          ".write": "auth != null && root.child('privateChats').child($chatId).child('members').child(auth.uid).val() === true && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['uid','name','text','createdAt']) && newData.child('uid').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 1500"
+        }
+      }
+    },
+    "privateReactions": {
+      "$chatId": {
+        ".read": "auth != null && root.child('privateChats').child($chatId).child('members').child(auth.uid).val() === true",
+        "$messageId": {
+          "$uid": {
+            ".write": "auth != null && auth.uid === $uid && root.child('privateChats').child($chatId).child('members').child(auth.uid).val() === true",
+            ".validate": "newData.isString() && (newData.val() === '👍' || newData.val() === '❤️' || newData.val() === '😂' || newData.val() === '🔥')"
+          }
+        }
+      }
+    }
+  }
+}
