@@ -1,0 +1,201 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true) && !root.child('userBans').child(auth.uid).exists()",
+        ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+        ".validate": "newData.hasChildren(['uid','name']) && newData.child('uid').val() === $uid && newData.child('name').isString() && newData.child('name').val().length <= 24 && (!newData.child('nameKey').exists() || !root.child('blockedNames').child(newData.child('nameKey').val()).exists())"
+      }
+    },
+    "status": {
+      "$uid": {
+        ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['online','lastChanged']) && newData.child('online').isBoolean()",
+        ".read": "auth != null && !root.child('userBans').child(auth.uid).exists()"
+      }
+    },
+    "rooms": {
+      ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && query.orderByChild === 'createdAt' && query.limitToLast <= 60",
+      "$roomId": {
+        ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && ((!data.exists() && newData.child('createdBy').val() === auth.uid) || (data.exists() && data.child('createdBy').val() === auth.uid) || root.child('admins').child(auth.uid).val() === true)",
+        ".validate": "newData.hasChildren(['name','createdBy','createdAt','isPublic']) && newData.child('name').isString() && newData.child('name').val().length <= 32 && newData.child('isPublic').val() === true"
+      },
+      ".indexOn": [
+        "createdAt"
+      ]
+    },
+    "roomPresence": {
+      "$roomId": {
+        ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && root.child('roomMemberships').child($roomId).child(auth.uid).exists()",
+        "$uid": {
+          ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && auth.uid === $uid",
+          ".validate": "newData.hasChildren(['name','joinedAt']) && newData.child('name').isString()"
+        }
+      }
+    },
+    "roomMessages": {
+      "$roomId": {
+        ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && root.child('rooms').child($roomId).exists() && root.child('roomMemberships').child($roomId).child(auth.uid).exists() && query.orderByChild === 'createdAt' && query.startAt >= root.child('roomMemberships').child($roomId).child(auth.uid).child('joinedAt').val() && query.limitToLast <= 100",
+        ".indexOn": [
+          "createdAt"
+        ],
+        "$messageId": {
+          ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && root.child('roomMemberships').child($roomId).child(auth.uid).exists() && ((!data.exists() && newData.child('uid').val() === auth.uid && newData.child('createdAt').val() >= root.child('roomMemberships').child($roomId).child(auth.uid).child('joinedAt').val()) || (data.exists() && data.child('uid').val() === auth.uid && (!newData.exists() || newData.child('uid').val() === auth.uid)))",
+          ".validate": "newData.hasChildren(['uid','name','text','createdAt']) && newData.child('uid').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 1500"
+        }
+      }
+    },
+    "roomReactions": {
+      "$roomId": {
+        ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && root.child('rooms').child($roomId).exists() && root.child('roomMemberships').child($roomId).child(auth.uid).exists()",
+        "$messageId": {
+          "$uid": {
+            ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && auth.uid === $uid && root.child('roomMemberships').child($roomId).child(auth.uid).exists()",
+            ".validate": "newData.isString() && (newData.val() === '👍' || newData.val() === '❤️' || newData.val() === '😂' || newData.val() === '🔥')"
+          }
+        }
+      }
+    },
+    "privateChats": {
+      "$chatId": {
+        ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && data.child('members').child(auth.uid).val() === true",
+        ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && (((!data.exists()) && (auth.uid === newData.child('memberA').val() || auth.uid === newData.child('memberB').val()) && $chatId === newData.child('memberA').val() + '_' + newData.child('memberB').val() && (root.child('friendRequests').child(newData.child('memberA').val()).child(newData.child('memberB').val()).child('status').val() === 'accepted' || root.child('friendRequests').child(newData.child('memberB').val()).child(newData.child('memberA').val()).child('status').val() === 'accepted')) || (data.exists() && data.child('members').child(auth.uid).val() === true && newData.child('memberA').val() === data.child('memberA').val() && newData.child('memberB').val() === data.child('memberB').val()))",
+        ".validate": "newData.hasChildren(['members','memberA','memberB','createdAt']) && newData.child('memberA').isString() && newData.child('memberB').isString() && newData.child('memberA').val() !== newData.child('memberB').val() && $chatId === newData.child('memberA').val() + '_' + newData.child('memberB').val() && newData.child('members').hasChild(newData.child('memberA').val()) && newData.child('members').hasChild(newData.child('memberB').val()) && newData.child('members').child(newData.child('memberA').val()).val() === true && newData.child('members').child(newData.child('memberB').val()).val() === true && newData.child('createdAt').isNumber()",
+        "members": {
+          ".validate": "newData.hasChild(newData.parent().child('memberA').val()) && newData.hasChild(newData.parent().child('memberB').val())",
+          "$memberUid": {
+            ".validate": "newData.val() === true && ($memberUid === newData.parent().parent().child('memberA').val() || $memberUid === newData.parent().parent().child('memberB').val())"
+          }
+        },
+        "memberA": {
+          ".validate": "newData.isString() && (!data.exists() || newData.val() === data.val())"
+        },
+        "memberB": {
+          ".validate": "newData.isString() && (!data.exists() || newData.val() === data.val())"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "userChats": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && !root.child('userBans').child(auth.uid).exists()",
+        "$chatId": {
+          ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && root.child('privateChats').child($chatId).child('members').child(auth.uid).val() === true && root.child('privateChats').child($chatId).child('members').child($uid).val() === true",
+          ".validate": "newData.val() === true"
+        }
+      }
+    },
+    "privateMessages": {
+      "$chatId": {
+        ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && root.child('privateChats').child($chatId).child('members').child(auth.uid).val() === true",
+        ".indexOn": [
+          "createdAt"
+        ],
+        "$messageId": {
+          ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && root.child('privateChats').child($chatId).child('members').child(auth.uid).val() === true && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && newData.child('uid').val() === auth.uid))",
+          ".validate": "newData.hasChildren(['uid','name','text','createdAt']) && newData.child('uid').val() === auth.uid && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 1500"
+        }
+      }
+    },
+    "privateReactions": {
+      "$chatId": {
+        ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && root.child('privateChats').child($chatId).child('members').child(auth.uid).val() === true",
+        "$messageId": {
+          "$uid": {
+            ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && auth.uid === $uid && root.child('privateChats').child($chatId).child('members').child(auth.uid).val() === true",
+            ".validate": "newData.isString() && (newData.val() === '👍' || newData.val() === '❤️' || newData.val() === '😂' || newData.val() === '🔥')"
+          }
+        }
+      }
+    },
+    "voiceRooms": {
+      "$roomId": {
+        ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && root.child('rooms').child($roomId).exists() && root.child('roomMemberships').child($roomId).child(auth.uid).exists()",
+        "$uid": {
+          ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && auth.uid === $uid && root.child('roomPresence').child($roomId).child(auth.uid).exists()",
+          ".validate": "newData.hasChildren(['name','joinedAt']) && newData.child('name').isString()"
+        }
+      }
+    },
+    "voiceSignals": {
+      "$roomId": {
+        "$from": {
+          ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && (auth.uid === $from || root.child('roomPresence').child($roomId).child(auth.uid).exists())",
+          "$to": {
+            ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && (auth.uid === $from || auth.uid === $to) && root.child('roomPresence').child($roomId).child(auth.uid).exists()",
+            ".validate": "newData.hasChildren()"
+          }
+        }
+      }
+    },
+    "publicProfiles": {
+      ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && query.orderByChild === 'nameKey' && query.startAt != null && query.limitToFirst <= 20",
+      ".indexOn": [
+        "nameKey"
+      ],
+      "$uid": {
+        ".read": "auth != null && !root.child('userBans').child(auth.uid).exists()",
+        ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+        ".validate": "newData.hasChildren(['uid','name','nameKey']) && newData.child('uid').val() === $uid && newData.child('name').isString() && newData.child('nameKey').isString() && !root.child('blockedNames').child(newData.child('nameKey').val()).exists()"
+      }
+    },
+    "roomMemberships": {
+      "$roomId": {
+        "$uid": {
+          ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+          ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && auth.uid === $uid && root.child('rooms').child($roomId).exists()",
+          ".validate": "newData.hasChildren(['joinedAt','name']) && newData.child('joinedAt').isNumber() && newData.child('name').isString()"
+        }
+      }
+    },
+    "friendRequests": {
+      "$toUid": {
+        "$fromUid": {
+          ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && (auth.uid === $toUid || auth.uid === $fromUid)",
+          ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && ((auth.uid === $fromUid && !data.exists() && newData.child('status').val() === 'pending') || (auth.uid === $toUid && data.exists() && (!newData.exists() || newData.child('status').val() === 'accepted')))",
+          ".validate": "newData.hasChildren(['from','to','status','createdAt']) && newData.child('from').val() === $fromUid && newData.child('to').val() === $toUid && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'accepted') && newData.child('createdAt').isNumber()"
+        },
+        ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && auth.uid === $toUid"
+      }
+    },
+    "blockedNames": {
+      "$nameKey": {
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+        ".validate": "newData.hasChildren(['name','at']) && newData.child('name').isString()",
+        ".read": "auth != null && !root.child('userBans').child(auth.uid).exists()"
+      }
+    },
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "false"
+      }
+    },
+    "userBans": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).val() === true)",
+        ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+      }
+    },
+    "adminSettings": {
+      ".read": "auth != null && !root.child('userBans').child(auth.uid).exists()",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "roomAdmins": {
+      "$roomId": {
+        ".read": "auth != null && !root.child('userBans').child(auth.uid).exists() && (root.child('roomMemberships').child($roomId).child(auth.uid).exists() || root.child('admins').child(auth.uid).val() === true)",
+        "$uid": {
+          ".write": "auth != null && !root.child('userBans').child(auth.uid).exists() && (root.child('rooms').child($roomId).child('createdBy').val() === auth.uid || root.child('admins').child(auth.uid).val() === true)",
+          ".validate": "newData.val() === true"
+        }
+      }
+    }
+  }
+}
