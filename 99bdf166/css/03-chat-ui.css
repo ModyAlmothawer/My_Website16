@@ -1,0 +1,123 @@
+/* BLACK PLUS — core product features, separate from BLACK HUB */
+.black-plus-screen{max-width:980px;margin:0 auto;min-height:calc(100svh - 75px);background:radial-gradient(circle at top,#171c26,#080a0e 58%);color:#f5f2ea}
+.plus-header{display:flex;align-items:center;gap:10px;padding:8px 0 14px;border-bottom:1px solid #343b46}
+.plus-header>button,.plus-search-row button,.plus-categories button,.plus-footer button{border:1px solid #51452e;background:#1b2029;color:#f0d18b;border-radius:10px;padding:10px}
+.plus-header>div{display:grid;gap:3px;flex:1}.plus-header strong{font-size:20px;letter-spacing:2px;color:#f0d18b}.plus-header small{font-size:10px;color:#a5adba}
+#plusEnabledBadge{font-size:10px;border:1px solid #326a4a;border-radius:20px;color:#8fe0b0;padding:6px 9px;white-space:nowrap}
+.plus-intro{padding:18px 0 12px}.plus-intro h2{color:#f0d18b;margin-bottom:6px}.plus-intro p{color:#aab3c1;font-size:12px;line-height:1.8}
+.plus-search-row{display:flex;gap:8px}.plus-search-row input{flex:1;min-width:0;margin:0;background:#0a0d12;border:1px solid #3b4350;color:#fff;border-radius:11px;padding:12px}
+.plus-quiet-config{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:10px;padding:10px;border:1px solid #343b46;border-radius:12px;background:#10151d}
+.plus-quiet-config label{display:grid;gap:5px;color:#e8ca8c;font-size:11px;font-weight:700;flex:1;min-width:120px}.plus-quiet-config input{margin:0;padding:8px;background:#090d13;color:#fff;border:1px solid #404957;border-radius:8px}.plus-quiet-config small{width:100%;color:#98a3b1;font-size:10px;line-height:1.6}
+.plus-categories{display:flex;gap:7px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}.plus-categories button{white-space:nowrap;font-size:11px}.plus-categories button.active{background:#3a2e19;border-color:#c59a4a;color:#ffe2a0}
+.plus-results-count{color:#abb5c3;font-size:11px;padding:3px 2px 9px}
+.plus-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.plus-feature-card{min-width:0;display:flex;flex-direction:column;gap:9px;padding:12px;border:1px solid #333c49;border-radius:14px;background:linear-gradient(145deg,#191f29,#10151c);box-shadow:0 6px 18px #0004}
+.plus-feature-top{display:flex;gap:8px;align-items:flex-start}.plus-feature-icon{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#302716;color:#f2d38f;display:grid;place-items:center;font-size:17px}.plus-feature-copy{min-width:0;flex:1}.plus-feature-copy strong{display:block;color:#f0d18b;font-size:12px;line-height:1.5}.plus-feature-copy p{color:#aab3c1;font-size:10px;line-height:1.6;margin-top:4px}
+.plus-feature-control{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #2b333f;padding-top:8px}.plus-feature-control small{font-size:10px;color:#a6afbc}.plus-switch{position:relative;display:inline-flex;align-items:center;gap:7px;cursor:pointer}.plus-switch input{width:38px;height:21px;margin:0;appearance:none;background:#343b46;border:1px solid #525b69;border-radius:20px;position:relative;cursor:pointer;flex:0 0 38px}.plus-switch input:checked{background:#8a6a2e;border-color:#e0b65c}.plus-switch input:before{content:"";position:absolute;width:15px;height:15px;top:2px;right:2px;border-radius:50%;background:#f6f2e9;transition:transform .16s}.plus-switch input:checked:before{transform:translateX(-17px)}.plus-feature-action{border:1px solid #80632d;border-radius:9px;background:#2b2316;color:#f3d48c;padding:8px 12px;font-size:11px;font-weight:800}
+.plus-action-result{margin-top:12px;padding:12px;border:1px solid #55472f;border-radius:12px;background:#0b1017;color:#e7edf5;font-size:11px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}
+.plus-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 0 4px;margin-top:16px;border-top:1px solid #303744;color:#8994a3;font-size:9px;letter-spacing:.8px}.plus-muted{display:block;color:#9ba5b3;font-size:10px;margin:4px 0 8px}.local-chat-filter{margin:5px 0 10px!important;padding:10px!important;background:#0b0d11!important;border:1px solid #343b46!important;font-size:12px!important}
+.plus-call-timer{color:#f0d18b;font-size:16px;letter-spacing:2px}
+.plus-lock-overlay{position:fixed;inset:0;z-index:20000;background:#05070bf5;backdrop-filter:blur(16px);display:grid;place-items:center;padding:18px}.plus-lock-overlay[hidden]{display:none!important}.plus-lock-card{width:min(100%,380px);padding:24px;border:1px solid #80632d;border-radius:20px;background:linear-gradient(150deg,#171c25,#090c11);text-align:center;box-shadow:0 20px 70px #000c}.plus-lock-mark{width:64px;height:64px;margin:0 auto 14px;border:2px solid #e0b65c;border-radius:18px;display:grid;place-items:center;color:#e0b65c;font-size:30px;font-weight:900}.plus-lock-card h2{color:#f0d18b}.plus-lock-card p{color:#a6afbc;font-size:12px;margin:8px 0}.plus-lock-card input{margin:8px 0;background:#090d13;color:#fff;border:1px solid #3b4350;border-radius:10px;padding:13px;text-align:center;letter-spacing:5px}.plus-lock-card button{width:100%;border:0;border-radius:10px;padding:13px;background:linear-gradient(135deg,#d4a84e,#f0d18a);color:#17130a;font-weight:900}.plus-lock-card small{display:block;color:#ffaaaa;margin-top:9px;min-height:16px}
+/* Message and list presentation switches */
+html.plus-msgCompact #messages .message{padding:6px 9px;margin:4px 0;border-radius:10px}
+html.plus-msgLargeText #messages .message-text{font-size:17px;line-height:1.9}
+html.plus-msgHideReactions #messages .message-reactions{display:none!important}
+html.plus-msgHideReceipts #messages .message-status{display:none!important}
+html.plus-chatBlurPreview #chatList .chat-item p{filter:blur(3px);transition:filter .15s}html.plus-chatBlurPreview #chatList .chat-item:focus p,html.plus-chatBlurPreview #chatList .chat-item:active p{filter:none}
+html.plus-chatCompactRows #chatList .chat-item{padding:8px;min-height:50px}
+html:not(.plus-chatShowAvatars) #chatList .chat-avatar{display:none!important}
+html.plus-profileHidePhone #profilePhone{display:none!important}
+html.plus-profileHideAvatar #avatarPreview,html.plus-profileHideAvatar #avatarInput{display:none!important}
+html.plus-groupCompactRows #groupList .group-item{padding:8px;min-height:48px}
+html.plus-storyHideCaption #storyViewerCaption{display:none!important}
+html.plus-accessLargeTargets button,html.plus-accessLargeTargets .plus-feature-card input{min-height:46px}
+html.plus-accessHighContrast{--muted:#d6dce6;--border:#687383}
+html.plus-accessReducedMotion *,html.plus-accessReducedMotion *:before,html.plus-accessReducedMotion *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+html.plus-accessTextScale body{font-size:17px}html.plus-accessLineSpacing body{line-height:1.85}
+html.plus-accessFocusMode #chatScreen .chat-header{opacity:.18;transition:opacity .2s}html.plus-accessFocusMode #chatScreen .chat-header:focus-within{opacity:1}
+html.plus-accessOneHanded #chatScreen .message-tools{padding-inline:18px 4px}html.plus-accessReaderMode .message-text{user-select:text;line-height:2;font-size:16px}
+html.plus-dataSaver #messages .message-media{max-height:180px}html.plus-callShowSelfPreview #localCallVideo{opacity:1}html:not(.plus-callShowSelfPreview) #localCallVideo{display:none!important}
+html.plus-profileCompact #profileScreen .form-card{padding:12px}html.plus-profileCompact #profileScreen input{padding:10px;margin:5px 0}html.plus-profileCompact .profile-code{font-size:12px;padding:8px}
+html:not(.plus-profileShowCode) #profileUserCode{display:none!important}
+html.plus-accessColorAssist button,html.plus-accessColorAssist input,html.plus-accessColorAssist textarea{border-color:#8b9bae!important}
+html.plus-accessColorAssist button:focus-visible,html.plus-accessColorAssist input:focus-visible{outline:3px solid var(--gold)!important}
+html.plus-callBackgroundAudio #remoteCallAudio{position:fixed;left:-2px;bottom:0;width:1px;height:1px;opacity:.01}
+.story-viewer-media{position:relative}
+.plus-story-progress{position:absolute;z-index:8;top:8px;left:10px;right:10px;height:4px;border-radius:9px;background:#ffffff55;overflow:hidden;pointer-events:none}
+.plus-story-progress>span{display:block;width:100%;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:right center}
+html.plus-storyViewProgress .plus-story-progress{display:block}
+html:not(.plus-storyViewProgress) .plus-story-progress{display:none!important}
+.plus-chat-activity{display:block;color:#8792a1;font-size:10px;margin-top:3px}
+.plus-unread-badge{display:inline-block;margin-inline-start:6px;border-radius:12px;background:#1d8455;color:#fff;font-size:10px;padding:2px 7px}
+.plus-role-badge{display:inline-block;margin-inline-start:6px;padding:2px 7px;border-radius:8px;border:1px solid #80632d;color:#e8ca8c;font-size:10px}
+.plus-call-history-panel,.plus-local-record-panel{margin-top:10px;padding:12px;border:1px solid #3b4350;border-radius:12px;background:#0e1219;color:#e9edf4;font-size:12px;line-height:1.8;white-space:pre-wrap;max-height:260px;overflow:auto}
+.plus-local-record-panel a{color:#f0d18b;display:block;overflow-wrap:anywhere;margin:5px 0}
+html.plus-chatActivity .chat-item-copy{align-items:flex-start}
+body.plus-hidden-private{filter:blur(16px)!important;pointer-events:none!important;user-select:none!important}
+@media(max-width:520px){.plus-grid{grid-template-columns:1fr}.plus-header strong{font-size:17px}.plus-header{gap:7px}.plus-header>button{padding:8px}.plus-footer{align-items:flex-start;flex-direction:column}}
+
+
+/* BLACK CHAT message alignment reliability patch.
+   Flex layout is LTR so flex-end is always the right side; bubble text remains RTL. */
+#chatScreen #messages {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  direction: ltr !important;
+}
+#chatScreen #messages > .message {
+  width: fit-content;
+  max-width: min(76%, 460px);
+  direction: rtl !important;
+  text-align: right !important;
+  box-sizing: border-box;
+}
+#chatScreen #messages > .message.sent {
+  align-self: flex-end !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+#chatScreen #messages > .message.received {
+  align-self: flex-start !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Developer control room */
+.black-admin-backdrop{position:fixed;inset:0;z-index:2500;background:#020306eF;backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:12px}
+.black-admin-backdrop[hidden],.black-admin-panel[hidden],#blackAdminDashboard[hidden],#blackAdminLogin[hidden]{display:none!important}
+.black-admin-card{width:min(100%,620px);max-height:min(92dvh,850px);overflow:auto;background:linear-gradient(155deg,#171b22,#090b10);border:1px solid #8d6d34;border-radius:20px;padding:15px;color:#f1f3f6;box-shadow:0 20px 70px #000d;display:flex;flex-direction:column;gap:13px}
+.black-admin-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #393329;padding-bottom:12px}
+.black-admin-head small{color:#d6ad55;letter-spacing:1px;font-size:9px;font-weight:800}
+.black-admin-head h2{color:#f0d18b;font-size:20px;margin:4px 0}
+.black-admin-head p{font-size:11px;color:#aab1bc;margin:0}
+.black-admin-head>button{border:1px solid #414854;background:#242a34;color:#fff;border-radius:10px;padding:8px 12px}
+.black-admin-login{display:grid;gap:9px;max-width:380px;width:100%;margin:12px auto 18px;text-align:center}
+.black-admin-lock{width:56px;height:56px;border:1px solid #9a783d;border-radius:18px;display:grid;place-items:center;margin:auto;color:#f0cf80;font-size:32px;background:#241d12}
+.black-admin-login h3{margin:2px 0;color:#f0d18b}.black-admin-login p{margin:0;color:#aeb5c0;font-size:12px;line-height:1.7}
+.black-admin-login label,.black-admin-label{color:#f0cf80;text-align:right;font-size:12px;font-weight:700}
+.black-admin-login input,.black-admin-panel select{width:100%;min-width:0;margin:0;padding:12px;border:1px solid #424958;border-radius:11px;background:#090c11;color:#fff}
+.black-admin-primary{border:1px solid #a27c39;border-radius:11px;padding:11px 14px;background:linear-gradient(130deg,#b88736,#f0d18b);color:#17130a;font-weight:800}
+.black-admin-error{color:#ff9b9b!important;min-height:18px}
+.black-admin-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.black-admin-tabs button,.black-admin-system-actions button{border:1px solid #3c4451;border-radius:10px;padding:9px 7px;background:#1b222c;color:#e4e8ee;font-size:12px}
+.black-admin-tabs button.active{border-color:#c59a4d;background:#302514;color:#f0d18b}
+.black-admin-panel{padding:2px 0;display:grid;gap:12px}
+.black-admin-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.black-admin-stats article,.black-admin-info{display:grid;gap:5px;padding:12px;background:#121821;border:1px solid #303947;border-radius:12px;min-width:0}
+.black-admin-stats small,.black-admin-info small{font-size:10px;color:#a3adba}.black-admin-stats strong,.black-admin-info strong{color:#f0d18b;font-size:13px;overflow-wrap:anywhere}
+.black-admin-info code{font-size:10px;overflow-wrap:anywhere;color:#c9d2de;white-space:normal}
+.black-admin-warning{padding:12px;border:1px solid #80602e;border-radius:12px;background:#241d12;color:#e7dfcf}
+.black-admin-warning strong{color:#f3cf7d;font-size:12px}.black-admin-warning p,.black-admin-description{margin:5px 0 0;color:#b5bdc8;font-size:11px;line-height:1.8}
+.black-admin-switch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.black-admin-switch-grid label{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;background:#121821;border:1px solid #303947;border-radius:11px;min-width:0}
+.black-admin-switch-grid label span{display:grid;gap:3px;min-width:0}.black-admin-switch-grid strong{font-size:12px;color:#f0d18b}.black-admin-switch-grid small{font-size:10px;color:#9ba6b5}
+.black-admin-switch-grid input{flex:0 0 auto;width:20px;height:20px;accent-color:#d6ad55}
+.black-admin-panel select{margin-top:5px}.black-admin-system-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.black-admin-system-actions button{min-height:42px}.black-admin-system-actions .danger{border-color:#813e3e;color:#ffb0b0;background:#32191c}
+html.black-admin-off-ai #homeBlackAiBtn,html.black-admin-off-ai #openBlackAiBtn,
+html.black-admin-off-calls #callBtn,html.black-admin-off-videoCalls #videoCallBtn,
+html.black-admin-off-groups #createGroupBtn,html.black-admin-off-stories #addStoryBtn,
+html.black-admin-off-media #attachBtn,html.black-admin-off-media #voiceRecordBtn,html.black-admin-off-media #stickerToggleBtn,
+html.black-admin-off-plus #blackPlusOpenBtn,html.black-admin-off-hub #blackHubOpenBtn,html.black-admin-off-hub #blackHubDeveloperBtn,
+html.black-admin-off-signup #toggleAuthModeBtn{display:none!important}
+@media(max-width:480px){.black-admin-card{padding:12px}.black-admin-switch-grid{grid-template-columns:1fr}.black-admin-tabs button{font-size:10px;padding:9px 4px}.black-admin-system-actions{grid-template-columns:1fr}}
