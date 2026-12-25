@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="WESAM CHAT - دردشة وسام قحطان">
+  <title>WESAM CHAT | شات وسام قحطان</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css?v=4.3">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="bootScreen" class="boot-screen"><div class="boot-mark">W</div><strong>WESAM CHAT</strong><span>جاري استعادة جلسة الدخول...</span></div>
+  <main id="authView" class="auth-shell hidden">
+    <section class="brand-panel">
+      <div class="brand-mark">W</div>
+      <p class="eyebrow">WESAM QAHTAN</p>
+      <h1>شات وسام قحطان</h1>
+      <p class="muted">مساحتك للتواصل والتعارف في غرف عامة ومحادثات خاصة.</p>
+      <div class="brand-pills"><span>غرف عامة</span><span>رسائل خاصة</span><span>مجتمع عربي</span></div>
+    </section>
+    <section class="auth-card">
+      <div class="auth-tabs"><button class="tab active" data-auth-tab="login">تسجيل الدخول</button><button class="tab" data-auth-tab="register">إنشاء حساب</button></div>
+      <form id="loginForm" class="auth-form">
+        <label>البريد الإلكتروني<input id="loginEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label>كلمة المرور<input id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••"></label>
+        <button class="primary wide" type="submit">دخول إلى الشات</button>
+        <button class="text-button" id="forgotPassword" type="button">نسيت كلمة المرور؟</button>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <label>اسم العرض<input id="registerName" type="text" maxlength="24" required placeholder="الاسم اللي هيظهر للناس"></label>
+        <label>البريد الإلكتروني<input id="registerEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label>كلمة المرور<input id="registerPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="6 أحرف على الأقل"></label>
+        <button class="primary wide" type="submit">إنشاء الحساب</button>
+      </form>
+      <p class="tiny muted">بإنشاء حسابك أنت توافق على الالتزام بقواعد المجتمع واحترام الآخرين.</p>
+    </section>
+  </main>
+
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand-inline"><div class="mini-mark">W</div><div><strong>WESAM CHAT</strong><small>شات وسام قحطان</small></div></div>
+      <div class="top-user"><span id="headerName">عضو</span><button id="devAccessBtn" class="ghost small" type="button">المطور</button><button id="desktopModeBtn" class="ghost small" type="button" aria-pressed="false">وضع الكمبيوتر</button><button id="logoutBtn" class="ghost small">خروج</button></div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="welcome-box"><span class="online-dot"></span><div><b id="sideName">أهلاً بيك</b><small>متصل الآن</small></div></div>
+        <div class="progress-card"><div class="progress-top"><strong id="levelLabel">المستوى 1</strong><small id="xpLabel">0/20 XP</small></div><div class="xp-track"><span id="xpFill"></span></div><small id="messagesSentLabel">0 رسالة</small></div>
+        <nav class="main-nav" aria-label="التنقل">
+          <button class="nav-btn active" data-view="rooms"><span>◉</span> الغرف</button>
+          <button class="nav-btn" data-view="private"><span>✉</span> المحادثات الخاصة</button>
+          <button class="nav-btn" data-view="people"><span>♙</span> البحث والأصدقاء</button>
+          <button class="nav-btn" data-view="store"><span>✦</span> المتجر</button>
+          <button class="nav-btn" data-view="profile"><span>⚙</span> حسابي</button>
+          <button class="nav-btn hidden" id="developerNav" data-view="developer"><span>♜</span> لوحة المطور</button>
+        </nav>
+        <div class="side-note"><b>مجتمع WESAM</b><p>خليك لطيف، واحترم خصوصية كل عضو.</p></div>
+      </aside>
+      <section class="content-area">
+        <section id="roomsView" class="page-view">
+          <div class="page-heading"><div><p class="eyebrow">COMMUNITY</p><h2>الغرف</h2><p class="muted">اختار الغرفة اللي حابب تدخلها.</p></div><button id="createRoomBtn" class="primary">＋ إنشاء غرفة</button></div>
+          <div id="roomList" class="room-grid"><div class="empty-state">جاري تحميل الغرف...</div></div>
+          <section id="roomChat" class="chat-panel hidden">
+            <div class="chat-heading"><button id="closeRoom" class="ghost back-rooms" type="button">← الغرف</button><div class="room-title"><h3 id="activeRoomName">الغرفة</h3><small id="activeRoomMeta">محادثة عامة</small></div><div class="room-chat-actions"><button id="voiceMuteBtn" class="ghost hidden" type="button">إيقاف المايك</button><button id="voiceRoomBtn" class="primary" type="button">🎙️ تشغيل المايك</button></div></div>
+            <section id="voicePanel" class="voice-panel hidden"><div class="voice-panel-head"><strong>المتحدثون الآن</strong><span>الصوت المباشر • 6 مقاعد</span></div><div id="micSeatGrid" class="mic-seat-grid"></div><div id="voiceParticipants" class="voice-participants"><div class="voice-empty">لا يوجد أعضاء على المايك حاليًا.</div></div></section>
+            <div id="roomMessages" class="messages"></div>
+            <form id="roomMessageForm" class="composer"><div id="roomReplyPreview" class="reply-preview hidden"></div><button id="roomStickerBtn" class="sticker-toggle" type="button" aria-label="الملصقات">☺</button><textarea id="roomMessageInput" rows="1" maxlength="1500" placeholder="اكتب رسالتك في الغرفة..." autocomplete="off" required></textarea><button class="primary" type="submit">إرسال</button><div id="roomStickerPicker" class="sticker-picker hidden"></div></form>
+          </section>
+        </section>
+        <section id="privateView" class="page-view hidden">
+          <div class="page-heading"><div><p class="eyebrow">PRIVATE</p><h2>المحادثات الخاصة</h2><p class="muted">محادثاتك الخاصة لا تظهر ضمن الغرف العامة.</p></div></div>
+          <div class="split-panel"><div id="privateList" class="people-list"><div class="empty-state">لسه مفيش محادثات خاصة.</div></div><section id="privateChat" class="chat-panel private-chat"><div class="empty-state">اختار محادثة من القائمة.</div></section></div>
+        </section>
+        <section id="peopleView" class="page-view hidden">
+          <div class="page-heading"><div><p class="eyebrow">MEMBERS</p><h2>الأعضاء</h2><p class="muted">الأسماء لا تظهر للجميع؛ ابحث أولًا وأرسل طلب صداقة.</p></div></div>
+          <input id="peopleSearch" class="search-input" placeholder="اكتب اسم العضو للبحث (حرفان على الأقل)..." autocomplete="off">
+          <div id="peopleList" class="people-list"><div class="empty-state">اكتب اسمًا للبحث عن الأعضاء.</div></div>
+          <div class="section-divider"></div><h3>طلبات الصداقة والأصدقاء</h3><div id="friendRequestsList" class="people-list"><div class="empty-state">لا توجد طلبات جديدة.</div></div>
+        </section>
+        <section id="storeView" class="page-view hidden">
+          <div class="page-heading"><div><p class="eyebrow">WESAM PREMIUM STORE</p><h2>متجر الشات</h2><p class="muted">ثيمات، ألقاب، تأثيرات أسماء، صور شخصية وملصقات.</p></div><div class="store-balance" id="storeBalance">0 نقطة</div></div>
+          <div id="storeContent" class="store-sections"></div>
+        </section>
+        <section id="profileView" class="page-view hidden">
+          <div class="page-heading"><div><p class="eyebrow">MY ACCOUNT</p><h2>حسابي</h2><p class="muted">إدارة بيانات ملفك الشخصي.</p></div></div>
+          <form id="profileForm" class="profile-card">
+            <div class="profile-hero"><img id="profileAvatarPreview" alt="الصورة الشخصية"><div><b id="profileLevelInfo">المستوى 1</b><small id="profileLastSeen">متصل الآن</small><small id="profileUserId"></small></div></div>
+            <label>اسم العرض<input id="profileName" maxlength="24" required></label>
+            <label>نبذة عنك<textarea id="profileBio" maxlength="160" rows="3" placeholder="اكتب نبذة قصيرة..."></textarea></label>
+            <label>لون الاسم<input id="profileColor" type="color" value="#d6ad55"></label>
+            <label>اللقب الظاهر تحت الاسم<select id="profileTitle"><option value="">بدون لقب</option><option>أسطورة WESAM</option><option>ملك الضحك</option><option>صاحب السمو</option><option>نجم الغرف</option><option>المحاور الذهبي</option></select></label>
+            <label>تأثير الاسم<select id="profileNameEffect"><option value="plain">عادي</option><option value="shine">بريق لامع</option><option value="gradient">متدرج متحرك</option><option value="crown">اسم متوج</option><option value="neon">نيون</option></select></label>
+            <div class="avatar-picker-wrap"><b>صور البروفايل الكرتونية</b><div id="avatarChoices" class="avatar-grid"></div></div>
+            <label>خلفية الدردشة من جهازك<input id="chatBackgroundFile" type="file" accept="image/*"></label><button id="clearChatBackground" class="ghost" type="button">إزالة خلفية الدردشة</button>
+            <button class="primary" type="submit">حفظ التعديلات</button>
+          </form>
+        </section>
+        <section id="developerView" class="page-view hidden">
+          <div class="page-heading"><div><p class="eyebrow">DEVELOPER CONTROL</p><h2>لوحة المطور</h2><p class="muted">إدارة الحسابات والحظر والثيمات والمقاعد الصوتية.</p></div><span class="admin-indicator" id="adminIndicator">التحقق من الصلاحيات</span></div>
+          <div id="developerSetup" class="admin-card hidden"><h3>تفعيل صلاحية المطور</h3><p>رقم حسابك الحالي:</p><code id="adminUidValue"></code><p>أضف المسار admins/رقم-حسابك بقيمة true في Realtime Database، ثم أعد فتح اللوحة.</p></div>
+          <div id="developerControls" class="admin-grid hidden">
+            <section class="admin-card"><h3>حظر / فك حظر حساب</h3><input id="adminTargetUid" placeholder="UID المستخدم"><div class="admin-actions"><button id="adminBanUser" class="danger-btn" type="button">حظر</button><button id="adminUnbanUser" class="ghost" type="button">فك الحظر</button></div></section>
+            <section class="admin-card"><h3>حظر اسم</h3><input id="blockedNameInput" placeholder="الاسم الممنوع"><button id="adminBlockName" class="danger-btn" type="button">إضافة لقائمة الحظر</button></section>
+            <section class="admin-card"><h3>تعديل نقاط ومستوى حساب</h3><input id="adminCoinsInput" type="number" min="0" placeholder="النقاط الجديدة"><input id="adminLevelInput" type="number" min="1" placeholder="المستوى الجديد"><button id="adminUpdateAccount" class="primary" type="button">تحديث الحساب</button></section>
+            <section class="admin-card"><h3>تحكم عام</h3><label>الثيم العام<select id="adminGlobalTheme"></select></label><label>مستويات المايكات الستة (مثال: 1,3,5,10,15,20)<input id="adminMicLevels" value="1,3,5,10,15,20"></label><button id="adminSaveSettings" class="primary" type="button">حفظ الإعدادات العامة</button></section>
+            <section class="admin-card"><h3>إدارة الغرفة</h3><input id="adminRoomId" placeholder="معرّف الغرفة"><input id="adminRoomUserUid" placeholder="UID المشرف"><button id="adminAssignRoomAdmin" class="primary" type="button">تعيين أدمن للغرفة</button></section>
+          </div>
+        </section>
+      </section>
+    </div>
+    <footer class="footer">WESAM CHAT <span>•</span> V4.3 PREMIUM COMMUNITY</footer>
+  </div>
+
+  <dialog id="roomDialog" class="modal"><form id="createRoomForm" method="dialog"><div class="modal-head"><h3>إنشاء غرفة عامة</h3><button type="button" class="icon-btn" id="cancelRoom">×</button></div><label>اسم الغرفة<input id="newRoomName" maxlength="32" required placeholder="مثال: مجلس الأصدقاء"></label><label>وصف الغرفة<input id="newRoomDescription" maxlength="90" placeholder="وصف بسيط للغرفة"></label><button class="primary wide" type="submit">إنشاء الغرفة</button></form></dialog>
+  <script type="module" src="app.js?v=4.3"></script>
+</body>
+</html>
