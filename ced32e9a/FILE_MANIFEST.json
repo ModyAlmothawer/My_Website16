@@ -1,0 +1,78 @@
+{
+  "README.md": {
+    "bytes": 6493,
+    "sha256": "8902cb3b39aef3a06762361852f6f67fd0174c177f67bb6ba60cf6da2b135155"
+  },
+  "TEST_REPORT.md": {
+    "bytes": 3873,
+    "sha256": "9391b318c5d98710ebb8185861cb36db52050a3b6442135a7e114aa264484c30"
+  },
+  "css/01-base-layout.css": {
+    "bytes": 48855,
+    "sha256": "34445515b1cb16f24b906bb550c92049b430d61c69659b7bbaa6fe9f8393f0ce"
+  },
+  "css/02-components.css": {
+    "bytes": 3884,
+    "sha256": "7d6891427d7b92d624e4aee6f4567ca7812ef36de9d2631d5f9ede939f97b4b2"
+  },
+  "css/03-chat-ui.css": {
+    "bytes": 20538,
+    "sha256": "103681e07adc8b3c92b2a00bd1fb79c211dc0fa61a647b6b6ad864d543ddc05e"
+  },
+  "css/04-black-plus.css": {
+    "bytes": 6101,
+    "sha256": "e524c2ad7317bd1461779ac3e883611d58ecd1970359051b23b5c44de0702cac"
+  },
+  "css/05-utilities.css": {
+    "bytes": 711,
+    "sha256": "c17a60c23e02b21ac8b93738324a5b807fc3c53b4e35b3b22dced698ad114d2b"
+  },
+  "css/06-mobile-viewport.css": {
+    "bytes": 1742,
+    "sha256": "e667eb34eedf00175a427b225689c9fb8b8b6f202a594b891b2d764be1b2e0cf"
+  },
+  "css/07-premium.css": {
+    "bytes": 25152,
+    "sha256": "86481ce2fbe9aeaa6c895157b390541306fd09a2a6532823d0a2cbd743ef9a6e"
+  },
+  "css/08-global-network.css": {
+    "bytes": 7538,
+    "sha256": "262013bc63ee69f81935362bed91fd4c7346b227a640f47ecef15c7dabb5555d"
+  },
+  "css/09-standalone-tools.css": {
+    "bytes": 315,
+    "sha256": "0cc6899ee5f9ca8fc42c890ee3dc87748e96ac2355cdad73859d9b9e602f0747"
+  },
+  "firebase/database.rules.json": {
+    "bytes": 10039,
+    "sha256": "829fb8991b9aee72c2b48ae0f74c37259c75534faf5692069a2255bfd94b4ff6"
+  },
+  "icons/icon-192.png": {
+    "bytes": 2754,
+    "sha256": "e99e9b5af5351f115829a0827729b0a1f03b88e83e21ce4b3685373649a94f7e"
+  },
+  "icons/icon-512.png": {
+    "bytes": 8605,
+    "sha256": "3d41bbdf14773aa96e2fc8fdac9583377c13685d4534d99d3a4ca69fdc32c66b"
+  },
+  "index.html": {
+    "bytes": 68883,
+    "sha256": "f4cd8ad82afa61501281546fb170805185fcd789da539101feba8043db93a43e"
+  },
+  "js/app.js": {
+    "bytes": 898593,
+    "sha256": "e2e9c1abf4ff9a05abee9979029aa49bbe7668fd3c756437c07915a6b10bb85c"
+  },
+  "js/global-network.js": {
+    "bytes": 32977,
+    "sha256": "8201ad1e9ad25bbc971a6ce63517bb9039b39daac5d3d7307a99e05d67ef240b"
+  },
+  "manifest.webmanifest": {
+    "bytes": 604,
+    "sha256": "4efbd2dc88979fcea58df04e1bbabe3d676dd2119205fe02abdff8c9330b1355"
+  },
+  "sw.js": {
+    "bytes": 1467,
+    "sha256": "4af3896c509f44032700e2d3427cb7c22bc24517ea0b499ec3b9e60bdc7c51c9"
+  }
+}
