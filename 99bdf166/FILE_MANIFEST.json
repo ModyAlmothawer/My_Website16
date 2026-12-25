@@ -1,0 +1,62 @@
+{
+  "README.md": {
+    "bytes": 5240,
+    "sha256": "4b363888020faa86494a363324091965b289180c2f7bd54149052e4279f413b8"
+  },
+  "TEST_REPORT.md": {
+    "bytes": 1746,
+    "sha256": "29ae9f5ddfa7e3a0e1d92b9063392328251382c2e82957e75f472315870c24de"
+  },
+  "css/01-base-layout.css": {
+    "bytes": 48855,
+    "sha256": "34445515b1cb16f24b906bb550c92049b430d61c69659b7bbaa6fe9f8393f0ce"
+  },
+  "css/02-components.css": {
+    "bytes": 3884,
+    "sha256": "7d6891427d7b92d624e4aee6f4567ca7812ef36de9d2631d5f9ede939f97b4b2"
+  },
+  "css/03-chat-ui.css": {
+    "bytes": 15228,
+    "sha256": "e78cd632c25b73a0ecc074e9876dfc23597be7b573fb3c6642843279d68b7e9e"
+  },
+  "css/04-black-plus.css": {
+    "bytes": 6101,
+    "sha256": "e524c2ad7317bd1461779ac3e883611d58ecd1970359051b23b5c44de0702cac"
+  },
+  "css/05-utilities.css": {
+    "bytes": 711,
+    "sha256": "c17a60c23e02b21ac8b93738324a5b807fc3c53b4e35b3b22dced698ad114d2b"
+  },
+  "css/06-mobile-viewport.css": {
+    "bytes": 1742,
+    "sha256": "e667eb34eedf00175a427b225689c9fb8b8b6f202a594b891b2d764be1b2e0cf"
+  },
+  "css/07-premium.css": {
+    "bytes": 25152,
+    "sha256": "86481ce2fbe9aeaa6c895157b390541306fd09a2a6532823d0a2cbd743ef9a6e"
+  },
+  "css/08-global-network.css": {
+    "bytes": 7538,
+    "sha256": "262013bc63ee69f81935362bed91fd4c7346b227a640f47ecef15c7dabb5555d"
+  },
+  "css/09-standalone-tools.css": {
+    "bytes": 315,
+    "sha256": "0cc6899ee5f9ca8fc42c890ee3dc87748e96ac2355cdad73859d9b9e602f0747"
+  },
+  "firebase/FIREBASE_RULES_CHECK.md": {
+    "bytes": 3068,
+    "sha256": "a38c968a18ef08cda0f3a9967a3dcac41d68a6d6a4899723deaa956125485d06"
+  },
+  "index.html": {
+    "bytes": 68624,
+    "sha256": "cc8874a928ea9346acced8232c4d189d006b47bab42c9d76bfe082661add1c76"
+  },
+  "js/app.js": {
+    "bytes": 878883,
+    "sha256": "6d54c852189f16817574820233543748f2228ab1705a48614a5a61a1bc7a6161"
+  },
+  "js/global-network.js": {
+    "bytes": 32977,
+    "sha256": "8201ad1e9ad25bbc971a6ce63517bb9039b39daac5d3d7307a99e05d67ef240b"
+  }
+}
