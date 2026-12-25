@@ -1,0 +1,13 @@
+{
+  "name": "WESAM CHAT - شات وسام قحطان",
+  "short_name": "WESAM CHAT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d1018",
+  "theme_color": "#10131c",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "مجتمع WESAM CHAT للغرف والدردشة والأصدقاء"
+}
