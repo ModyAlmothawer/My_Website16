@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>BLACK CHAT</title>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <link rel="stylesheet" href="css/01-base-layout.css">
+  <link rel="stylesheet" href="css/02-components.css">
+  <link rel="stylesheet" href="css/03-chat-ui.css">
+  <link rel="stylesheet" href="css/04-black-plus.css">
+  <link rel="stylesheet" href="css/05-utilities.css">
+  <link rel="stylesheet" href="css/06-mobile-viewport.css">
+  <link rel="stylesheet" href="css/07-premium.css">
+  <link rel="stylesheet" href="css/08-global-network.css">
+  <link rel="stylesheet" href="css/09-standalone-tools.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">B</div>
+      <div>
+        <h2>BLACK CHAT</h2>
+        <small>PRIVATE MESSAGING</small>
+      </div>
+    </div>
+    <button id="blackAdminOpenBtn" class="icon-btn" type="button" title="لوحة إدارة BLACK CHAT" aria-label="لوحة إدارة BLACK CHAT">⚙️</button>
+    <button id="profileBtn" class="icon-btn">👤</button>
+  </header>
+
+  <main>
+
+    <!-- تسجيل الدخول -->
+    <section id="authScreen" class="screen">
+      <div class="auth-card">
+        <div class="big-logo">B</div>
+        <h1>BLACK CHAT</h1>
+        <p>مرحباً بك في عالم المحادثات الخاصة</p>
+
+        <form id="emailAuthForm" autocomplete="on">
+          <input id="displayNameInput" name="displayName" type="text" autocomplete="name"
+            placeholder="اسمك" maxlength="60" hidden>
+          <input id="emailInput" name="email" type="email" inputmode="email" autocapitalize="off" spellcheck="false" autocomplete="username"
+            placeholder="البريد الإلكتروني" required>
+          <input id="passwordInput" name="password" type="password" autocomplete="current-password"
+            placeholder="كلمة المرور" required>
+          <button id="authSubmitBtn" class="main-btn" type="submit">
+            تسجيل الدخول
+          </button>
+          <button id="toggleAuthModeBtn" class="icon-btn" type="button" style="width:100%;margin-top:10px">
+            إنشاء حساب جديد
+          </button>
+          <button id="resetPasswordBtn" class="icon-btn" type="button" style="width:100%;margin-top:10px">
+            نسيت كلمة المرور؟
+          </button>
+        </form>
+
+        <p id="authMessage" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- التطبيق -->
+    <section id="mainScreen" class="screen" hidden>
+
+      <div class="welcome">
+        <div>
+          <h2 id="welcomeName">أهلاً بك</h2>
+          <p>ابدأ محادثتك الآن</p>
+        </div>
+        <div class="welcome-tools"><button id="homeBlackAiBtn" class="theme-open-btn" type="button" title="اسأل BLACK AI من الصفحة الرئيسية">✨ BLACK AI</button><button id="blackToolsBtn" class="theme-open-btn" type="button" title="مركز أدوات BLACK CHAT">✦ الأدوات</button><button id="blackPlusOpenBtn" class="theme-open-btn" type="button" title="600 ميزة داخل BLACK PLUS: 200 مجانية و400 Premium">✦ BLACK PLUS</button><button id="blackHubOpenBtn" class="theme-open-btn" type="button" title="مركز الأدوات المستقلة · 500 أداة">🧰 BLACK HUB · 500</button><button id="blackGlobalOpenBtn" class="theme-open-btn" type="button" title="الشبكة المعلوماتية الدولية">🌐 BLACK GLOBAL</button><button id="themePickerBtn" class="theme-open-btn" type="button" title="تغيير مظهر التطبيق">🎨 المظهر</button><button id="soundSettingsBtn" class="theme-open-btn" type="button" title="الإشعارات والنغمات">🔔 الصوت</button><span class="online-dot" id="networkStatusDot" title="حالة الاتصال"></span></div>
+      </div>
+
+      <div class="code-card">
+        <div><small>كود حسابك — شاركه ليبدأ الآخرون محادثتك</small><div class="user-code" id="myUserCode">جارٍ إنشاء الكود...</div></div>
+        <button id="copyUserCodeBtn" type="button">نسخ الكود</button>
+      </div>
+
+      <div class="search-box">
+        <input id="searchInput"
+          placeholder="ابحث برقم الهاتف المصري أو كود المستخدم أو الاسم">
+        <button id="searchBtn">⌕</button>
+      </div>
+
+      <p class="search-hint">يمكنك الوصول لأي شخص برقم هاتفه أو كود BLACK CHAT الخاص به. لا يشترط تبادل الأكواد.</p>
+      <div class="tabs">
+        <button class="tab active" data-tab="chats">المحادثات</button>
+        <button class="tab" data-tab="groups">الجروبات</button>
+        <button class="tab" data-tab="stories">الحالات</button>
+      </div>
+
+      <div id="chatsTab" class="tab-content">
+        <div class="section-title">
+          <h3>محادثاتك</h3>
+          <button id="newChatBtn">＋</button>
+        </div>
+        <input id="localChatFilter" class="local-chat-filter" type="search" placeholder="بحث سريع داخل محادثاتك..." autocomplete="off" aria-label="بحث داخل المحادثات"><div id="chatList"></div>
+      </div>
+
+      <div id="groupsTab" class="tab-content" hidden>
+        <div class="section-title">
+          <h3>جروبات BLACK CHAT</h3>
+          <button id="createGroupBtn">＋</button>
+        </div>
+        <div id="groupList"></div>
+      </div>
+
+      <div id="storiesTab" class="tab-content" hidden>
+        <div class="section-title">
+          <h3>الحالات</h3>
+          <button id="addStoryBtn">＋</button>
+        </div>
+        <div id="storyList" class="story-list"></div>
+      </div>
+
+    </section>
+
+    <!-- شاشة المحادثة -->
+    <section id="chatScreen" class="screen" hidden>
+      <div class="chat-header">
+        <button id="backBtn">←</button>
+        <div>
+          <h3 id="chatTitle">المحادثة</h3>
+          <small id="chatStatus">متصل</small>
+        </div>
+        <div class="chat-extra-actions"><button id="openBlackAiBtn" type="button" title="مساعد BLACK الذكي" aria-label="مساعد BLACK الذكي">✨</button><button id="callBtn" title="مكالمة صوتية">📞</button><button id="videoCallBtn" title="مكالمة فيديو">🎥</button><button id="chatBackgroundBtn" title="خلفية المحادثة">🎨</button><button id="chatMoreBtn">⋮</button><button id="chatExportBtn" type="button" title="تصدير أو نسخ المحادثة">⇩</button><button id="chatToolsBtn" type="button" title="مركز أدوات المحادثة">⚙</button></div>
+      </div>
+
+      <button id="loadOlderMessagesBtn" type="button" class="mini-action" style="display:block;width:100%;margin:7px 0" hidden>تحميل الرسائل الأقدم</button>
+      <div id="messages" class="messages"></div>
+
+      <div class="message-tools">
+        <button id="attachBtn" type="button" title="إرفاق صورة أو فيديو أو ملف">📎</button>
+        <button id="voiceRecordBtn" type="button" title="تسجيل رسالة صوتية" aria-label="تسجيل رسالة صوتية">🎙️</button>
+        <button id="stickerToggleBtn" type="button" title="الملصقات">😊</button>
+        <div id="stickerPanel" class="sticker-panel" hidden aria-label="ملصقات"><button type="button" data-sticker="😂">😂</button><button type="button" data-sticker="❤️">❤️</button><button type="button" data-sticker="🔥">🔥</button><button type="button" data-sticker="😍">😍</button><button type="button" data-sticker="🥰">🥰</button><button type="button" data-sticker="😭">😭</button><button type="button" data-sticker="😎">😎</button><button type="button" data-sticker="🤍">🤍</button><button type="button" data-sticker="💀">💀</button><button type="button" data-sticker="👏">👏</button><button type="button" data-sticker="🫶">🫶</button><button type="button" data-sticker="⚡">⚡</button><button type="button" data-sticker="👑">👑</button><button type="button" data-sticker="🚀">🚀</button><button type="button" data-sticker="💎">💎</button><button type="button" data-sticker="🖤">🖤</button><button type="button" data-sticker="🤝">🤝</button><button type="button" data-sticker="🎉">🎉</button></div>
+        <input id="messageInput" placeholder="اكتب رسالتك...">
+        <button id="sendMessageBtn" type="button">➤</button>
+        <input type="file" id="fileInput" hidden>
+      </div>
+    </section>
+
+    <!-- إنشاء جروب -->
+    <section id="createGroupScreen" class="screen" hidden>
+      <div class="page-header">
+        <button id="cancelGroupBtn">رجوع</button>
+        <h3>إنشاء جروب جديد</h3>
+      </div>
+
+      <div class="form-card">
+        <label>اسم الجروب</label>
+        <input id="groupName" placeholder="اسم الجروب">
+
+        <label>وصف الجروب</label>
+        <textarea id="groupDescription"
+          placeholder="اكتب وصف الجروب"></textarea>
+
+        <label>صورة الجروب</label>
+        <input id="groupImage" type="file" accept="image/*">
+
+        <button id="confirmCreateGroup" class="main-btn">
+          إنشاء الجروب
+        </button>
+      </div>
+    </section>
+
+    <!-- الملف الشخصي -->
+    <section id="profileScreen" class="screen" hidden>
+      <div class="page-header">
+        <button id="closeProfileBtn">رجوع</button>
+        <h3>الملف الشخصي</h3>
+      </div>
+
+      <div class="form-card">
+        <input id="displayName" placeholder="اسمك">
+        <input id="userBio" placeholder="نبذة عنك"><input id="profileStatus" maxlength="80" placeholder="حالتك الحالية — مثال: متاح للدردشة"><small id="profileStatusCount" class="plus-muted">0 / 80</small>
+        <input id="profilePhone" type="tel" inputmode="tel" placeholder="رقم هاتفك المصري (اختياري للبحث)">
+        <div class="profile-code" id="profileUserCode">كودك: —</div>
+        <img id="avatarPreview" alt="الصورة الشخصية" hidden style="width:92px;height:92px;object-fit:cover;border-radius:50%;border:2px solid var(--gold);display:block;margin:12px auto">
+        <input id="avatarInput" type="file" accept="image/*">
+        <button id="saveProfileBtn" class="main-btn">
+          حفظ التعديلات
+        </button>
+        <button id="ghostModeBtn" class="icon-btn" type="button" style="width:100%;margin-top:10px">👻 وضع الشبح: متوقف</button>
+        <small id="ghostModeHint" style="display:block;text-align:center;color:#9da6b4;margin-top:5px">عند تشغيله لن يظهر للآخرين أنك متصل أو آخر ظهورك.</small>
+        <button id="openDeveloperFromProfile" class="icon-btn" type="button" style="width:100%;margin-top:10px">✦ قسم المطور والدعم</button>
+        <button id="logoutBtn" class="danger-btn">
+          تسجيل الخروج
+        </button>
+      </div>
+    </section>
+
+    <section id="developerScreen" class="screen" hidden>
+      <div class="page-header"><button id="closeDeveloperBtn" type="button">رجوع</button><h3>قسم المطور</h3></div>
+      <div class="developer-card">
+        <div class="developer-mark">B</div>
+        <h2>Ahmed Emad</h2>
+        <p>مطور BLACK CHAT<br>للاستفسارات والدعم والتواصل — اختر وسيلة التواصل المناسبة</p>
+        <div class="developer-actions"><button id="blackHubDeveloperBtn" class="dev-action" type="button">🧰 افتح BLACK HUB</button>
+          <a class="dev-action" href="https://wa.me/201225933468" target="_blank" rel="noopener">WhatsApp 1</a>
+          <a class="dev-action" href="https://wa.me/201145951274" target="_blank" rel="noopener">WhatsApp 2</a>
+          <a class="dev-action" href="tel:+201225933468">اتصال بالمطور</a>
+          <a class="dev-action" href="https://t.me/blaakZxx" target="_blank" rel="noopener">Telegram</a>
+          <a class="dev-action" href="https://www.instagram.com/niv_o7?dmpr=MXcybnBxY2owdDYwcg==" target="_blank" rel="noopener">Instagram</a>
+        </div>
+        <details class="blackchat-feature-guide" style="margin-top:18px;text-align:right"><summary style="cursor:pointer;color:#e7c77d">📘 دليل مميزات BLACK CHAT</summary><ul style="line-height:2;color:#d4d8df;font-size:12px"><li>محادثات خاصة وجروبات مع إيصالات قراءة وتسليم.</li><li>حالات وصور وفيديو وملفات ورسائل صوتية مع معاينة قبل الإرسال.</li><li>مكالمات صوت وفيديو مع نغمات قابلة للتغيير.</li><li>وضع الشبح لإخفاء حالة الاتصال وآخر ظهور.</li><li>تخصيص المظهر والخلفية، تثبيت وكتم المحادثات، ومسودات محلية.</li><li>بحث وتصدير الرسائل وأدوات الاقتباس والردود السريعة.</li><li>BLACK AI بمحادثات محفوظة محليًا واختيار مستوى Gemini.</li></ul></details><p style="margin-top:16px;font-size:11px">BLACK CHAT · PRIVATE MESSAGING</p>
+      </div>
+    </section>
+
+
+
+<section id="blackHubScreen" class="screen black-hub-screen" hidden>
+  <header class="hub-header">
+    <button id="blackHubBackBtn" type="button">← رجوع</button>
+    <div><strong>BLACK HUB</strong><small>أدوات عملية مجانية داخل BLACK CHAT</small></div>
+    <span class="hub-local-badge">معالجة محلية</span>
+  </header>
+  <div class="hub-intro"><h2>مركز الأدوات الشامل</h2><p>تطبيقات مصغّرة مستقلة للنصوص والبرمجة والماليات والتنظيم والتصميم والوسائط. ابحث بالاسم وافتح التطبيق المطلوب؛ كل أداة لها وظيفة فعلية. الأدوات المحلية لا ترفع ملفاتك إلى خادم.</p></div>
+  <div class="hub-search-row"><input id="hubSearch" type="search" placeholder="ابحث باسم التطبيق أو وظيفته..."><button id="hubClearSearch" type="button">مسح</button></div><p id="hubToolCount" class="hub-tool-count" aria-live="polite"></p>
+  <nav class="hub-categories" aria-label="تصنيفات الأدوات">
+    <button type="button" class="active" data-hub-category="all">الكل</button>
+    <button type="button" data-hub-category="text">النصوص</button>
+    <button type="button" data-hub-category="dev">المطورين</button>
+    <button type="button" data-hub-category="media">الوسائط</button>
+    <button type="button" data-hub-category="utility">أدوات يومية</button>
+    <button type="button" data-hub-category="work">الإنتاجية</button>
+    <button type="button" data-hub-category="finance">الماليات</button>
+    <button type="button" data-hub-category="personal">الحياة اليومية</button>
+    <button type="button" data-hub-category="design">التصميم</button>
+    <button type="button" data-hub-category="data">البيانات</button>
+  </nav>
+  <div id="hubToolGrid" class="hub-tool-grid"></div>
+  <section id="hubWorkspace" class="hub-workspace" hidden>
+    <header><div><strong id="hubToolTitle">الأداة</strong><small id="hubToolDescription"></small></div><button id="hubCloseTool" type="button">إغلاق</button></header>
+    <div id="hubToolBody" class="hub-tool-body"></div>
+    <div id="hubToolOutput" class="hub-tool-output" aria-live="polite">النتيجة هتظهر هنا.</div>
+    <div class="hub-tool-actions"><button id="hubRunTool" type="button" class="hub-primary">تشغيل الأداة</button><button id="hubCopyOutput" type="button">نسخ النتيجة</button><button id="hubDownloadOutput" type="button">تنزيل النتيجة</button></div>
+  </section>
+  <p class="hub-disclaimer">ملاحظة: بعض الأدوات تعتمد على دعم المتصفح مثل التسجيل والميكروفون ومشاركة الشاشة. أداة QR تستخدم خدمة خارجية عند إنشاء الرمز؛ لا تستخدمها مع بيانات سرية.</p>
+</section>
+
+
+<section id="blackPlusScreen" class="screen black-plus-screen" hidden>
+  <header class="plus-header">
+    <button id="blackPlusBackBtn" type="button">← رجوع</button>
+    <div><strong>BLACK PLUS</strong><small>600 ميزة داخلية · 200 مجانية + 400 Premium</small></div>
+    <span id="plusEnabledBadge">0 / 600 مفعّلة</span>
+  </header>
+  <div class="plus-intro">
+    <h2>تجربة BLACK CHAT المطوّرة · 600 ميزة داخلية</h2>
+    <p>دي 200 ميزة أساسية مجانية و400 ميزة Premium داخل المحادثات والخصوصية والجروبات والحالات والمكالمات والحساب. أدوات BLACK HUB المستقلة وعددها 500 موجودة في مركز منفصل. الإعدادات المحلية بتتحفظ على جهازك وحسابك في المتصفح، والمميزات المتصلة بـFirebase تفضل خاضعة لصلاحيات وقواعد قاعدة البيانات.</p>
+  </div>
+  <div class="premium-access-bar"><span id="premiumAccessStatus">🔒 400 ميزة بريميوم مقفولة للمستخدمين</span><button id="premiumDeveloperOpen" type="button">دخول المطوّر</button></div>
+  <section id="premiumDeveloperPanel" class="premium-dev-panel" hidden><strong>صلاحية المطوّر</strong><p>أدخل كود المطوّر لفتح المميزات المدفوعة على هذا الجهاز.</p><div><input id="premiumDeveloperCode" type="password" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="كود المطوّر"><button id="premiumDeveloperUnlock" type="button">تفعيل</button><button id="premiumDeveloperClose" type="button">إغلاق</button></div><small id="premiumDeveloperMessage" aria-live="polite">الفتح محلي على هذا المتصفح فقط.</small></section>
+  <div class="plus-search-row"><input id="blackPlusSearch" type="search" placeholder="ابحث عن ميزة بالاسم أو الوظيفة..."><button id="blackPlusClearSearch" type="button">مسح</button></div>
+  <div class="plus-quiet-config" id="plusQuietConfig">
+    <label>بداية الهدوء <input id="plusQuietStart" type="time" value="22:00"></label>
+    <label>نهاية الهدوء <input id="plusQuietEnd" type="time" value="07:00"></label>
+    <small>يُطبّق وقت الهدوء على التنبيهات المحلية فقط، ولا يمنع وصول الرسائل.</small>
+  </div>
+  <nav class="plus-categories" id="blackPlusCategories" aria-label="تصنيفات المميزات">
+    <button type="button" class="active" data-plus-category="all">كل المميزات</button>
+    <button type="button" data-plus-category="messages">الرسائل</button>
+    <button type="button" data-plus-category="chats">المحادثات</button>
+    <button type="button" data-plus-category="privacy">الخصوصية</button>
+    <button type="button" data-plus-category="notifications">الإشعارات</button>
+    <button type="button" data-plus-category="groups">الجروبات</button>
+    <button type="button" data-plus-category="stories">الحالات</button>
+    <button type="button" data-plus-category="calls">المكالمات</button>
+    <button type="button" data-plus-category="profile">الملف الشخصي</button>
+    <button type="button" data-plus-category="accessibility">سهولة الاستخدام</button>
+    <button type="button" data-plus-category="data">البيانات والحساب</button>
+  </nav>
+  <p id="blackPlusResultsCount" class="plus-results-count" aria-live="polite"></p>
+  <div id="blackPlusGrid" class="plus-grid"></div>
+  <div id="blackPlusActionResult" class="plus-action-result" aria-live="polite" hidden></div>
+  <div class="plus-footer"><span>BLACK CHAT · 200 FREE CORE · 400 PREMIUM · 500 STAND-ALONE HUB TOOLS</span><button id="blackPlusExportSettings" type="button">تصدير إعدادات BLACK PLUS</button></div>
+</section>
+
+    <!-- BLACK AI: صفحة مستقلة بمحادثات محفوظة محليًا لكل حساب -->
+    <section id="blackAiScreen" class="screen black-ai-screen" hidden>
+      <header class="black-ai-page-head">
+        <button id="blackAiBackBtn" type="button" class="black-ai-nav-btn">← رجوع</button>
+        <div class="black-ai-brand"><span>✦</span><div><strong>BLACK AI</strong><small>SMART CONVERSATION</small></div></div>
+        <div class="black-ai-page-actions">
+          <button id="blackAiHistoryToggleBtn" type="button" class="black-ai-nav-btn" aria-label="السجل">☷ السجل</button>
+          <button id="blackAiNewChatBtn" type="button" class="black-ai-new-btn">＋ محادثة جديدة</button>
+        </div>
+      </header>
+      <div class="black-ai-layout">
+        <aside id="blackAiHistoryPanel" class="black-ai-history">
+          <div class="black-ai-history-head"><div><strong>سجل المحادثات</strong><small>محفوظ على جهازك</small></div><button id="blackAiClearHistoryBtn" type="button" title="مسح السجل كله">مسح الكل</button></div>
+          <div id="blackAiHistoryList" class="black-ai-history-list"></div>
+        </aside>
+        <section class="black-ai-workspace">
+          <div class="black-ai-workspace-head">
+            <div><strong id="blackAiCurrentTitle">محادثة جديدة</strong><small id="blackAiModelStatus">BLACK AI · جاهز للمساعدة</small></div><label class="black-ai-model-picker" for="blackAiModel">مستوى الذكاء <select id="blackAiModel"><option value="gemini-3.1-pro-preview">الأذكى · Gemini 3.1 Pro</option><option value="gemini-3.8-flash">متقدم وسريع · Gemini 3.8 Flash</option><option value="gemini-3.5-flash-lite">سريع وخفيف · Gemini 3.5 Flash-Lite</option></select></label>
+            <div class="black-ai-response-tools">
+              <button id="copyBlackAiResultBtn" type="button" disabled>نسخ الرد</button>
+              <button id="blackAiExportSessionBtn" type="button">تصدير</button>
+              <button id="blackAiClearSessionBtn" type="button">مسح المحادثة</button>
+            </div>
+          </div>
+          <div id="blackAiMessages" class="black-ai-messages" aria-live="polite" aria-label="محادثة BLACK AI">
+            <div class="black-ai-welcome"><div class="black-ai-welcome-icon">✦</div><h2>أهلاً بيك في BLACK AI</h2><p>اسأل براحتك. هتلاقي سؤالك ورد المساعد محفوظين في سجل المحادثات على جهازك.</p><div class="black-ai-suggestions"><button type="button" data-ai-prompt="اشرح لي موضوعًا صعبًا خطوة بخطوة وبمثال عملي.">📚 اشرحلي موضوع</button><button type="button" data-ai-prompt="حلل فكرتي واقترح أفضل طريقة لتنفيذها مع الخطوات.">🧠 حلّل فكرة</button><button type="button" data-ai-prompt="ساعدني في كتابة كود نظيف قابل للتشغيل والاختبار.">💻 ساعدني في البرمجة</button><button type="button" data-ai-prompt="اقترح أفكارًا إبداعية جديدة ورتبها حسب سهولة التنفيذ.">💡 أفكار جديدة</button></div></div>
+          </div>
+          <div id="blackAiLoading" class="black-ai-loading" hidden>BLACK AI بيفكر وبيجهز الرد...</div>
+          <div id="blackAiFollowups" class="black-ai-followups" aria-label="أسئلة متابعة"></div>
+          <footer class="black-ai-bottom">
+            <details id="blackAiSettings" class="black-ai-settings">
+              <summary>⚙ إعدادات BLACK AI والخصوصية</summary>
+              <div class="black-ai-settings-content">
+                <div class="black-ai-settings-grid">
+                  <label>نموذج الذكاء
+                    <span>اختيار النموذج من الشريط العلوي</span>
+                  </label>
+                  <label>أسلوب المساعد
+                    <select id="blackAiMode"><option value="smart">ذكي تلقائي</option><option value="general">مساعد عام</option><option value="coding">خبير برمجة</option><option value="study">مدرس وشرح</option><option value="writing">كاتب وصياغة</option><option value="creative">إبداع وأفكار</option><option value="business">تخطيط وأعمال</option></select>
+                  </label>
+                  <label>مستوى التفصيل
+                    <select id="blackAiDepth"><option value="balanced">متوازن</option><option value="short">مختصر</option><option value="deep">عميق ومفصل</option></select>
+                  </label>
+                </div>
+                <label class="black-ai-context-toggle"><input id="blackAiUseContext" type="checkbox"> ضمّن آخر رسائل المحادثة الحالية من BLACK CHAT في السؤال (اختياري)</label>
+                <div class="black-ai-keybox">
+                  <label for="blackAiApiKey">مفتاح Gemini API</label>
+                  <input id="blackAiApiKey" type="password" autocomplete="off" placeholder="الصق مفتاح Google AI Studio هنا">
+                  <div class="black-ai-key-actions"><button id="saveBlackAiKeyBtn" type="button">حفظ على هذا الجهاز</button><button id="clearBlackAiKeyBtn" type="button">مسح المفتاح</button><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">الحصول على مفتاح</a></div>
+                  <small id="blackAiKeyStatus">المفتاح يبقى في تخزين المتصفح على جهازك ولا يُحفظ في Firebase.</small>
+                </div>
+                <p class="black-ai-privacy">عند أول استخدام سيطلب التطبيق موافقتك مرة واحدة على إرسال الأسئلة إلى Google Gemini. تقدر تلغي الموافقة من إعدادات الخصوصية.</p>
+                <div class="black-ai-quick-actions">
+                  <button type="button" data-ai-task="summary">تلخيص المحادثة الحالية</button><button type="button" data-ai-task="reply">اقتراح رد</button><button type="button" data-ai-task="translate">ترجمة الرسائل</button>
+                  <button id="blackAiVoiceBtn" type="button">🎙️ إملاء صوتي</button><button id="blackAiSpeakBtn" type="button">🔊 قراءة آخر رد</button><button id="blackAiStopSpeakBtn" type="button">⏹ إيقاف الصوت</button><button id="blackAiRegenerateBtn" type="button">↻ إعادة آخر إجابة</button>
+                </div>
+                <p class="black-ai-privacy">السجل محفوظ محليًا على جهازك فقط. إرسال السؤال إلى Google يتم بعد تفعيل الموافقة. لا يرسل BLACK AI رسائل إلى أي شخص داخل محادثاتك.</p>
+              </div>
+            </details>
+            <div class="black-ai-composer">
+              <textarea id="blackAiDraft" rows="2" maxlength="8000" placeholder="اكتب سؤالك هنا..." aria-label="اكتب سؤالك إلى BLACK AI"></textarea>
+              <button id="blackAiDraftBtn" type="button" class="black-ai-send-btn"><span>إرسال</span><b>➤</b></button>
+            </div>
+            <div class="black-ai-composer-foot"><span>Enter للإرسال · Shift + Enter لسطر جديد</span><button type="button" id="blackAiSettingsToggleBtn">⚙ إعدادات</button><span id="blackAiComposerStatus">سجل خاص على هذا الجهاز</span></div>
+          </footer>
+        </section>
+      </div>
+    </section>
+
+  
+    <!-- BLACK GLOBAL NETWORK: international public information center -->
+    <section id="globalNetworkScreen" class="screen gn-screen" hidden aria-label="BLACK GLOBAL NETWORK">
+      <div class="gn-hero">
+        <div class="gn-hero-top"><div class="gn-globe">🌐</div><div><h1>BLACK GLOBAL NETWORK</h1><p>الشبكة المعلوماتية الدولية · مركز بيانات عالمي من مصادر عامة ومفتوحة</p></div></div>
+        <div class="gn-hero-stats">
+          <div class="gn-stat"><strong id="gnNetworkState">—</strong><small>حالة الاتصال</small></div>
+          <div class="gn-stat"><strong id="gnCountryCount">—</strong><small>الدول المتاحة</small></div>
+          <div class="gn-stat"><strong id="gnLastUpdate">—</strong><small>آخر تحديث محلي</small></div>
+        </div>
+      </div>
+      <div class="gn-toolbar"><button id="blackGlobalBackBtn" type="button" class="gn-back">← الرجوع إلى BLACK CHAT</button><span class="gn-status"><i class="gn-pulse"></i><span id="gnStatusText">مركز المعلومات جاهز — حمّل البيانات عند فتح القسم</span></span></div>
+      <nav class="gn-tabs" id="gnTabs" aria-label="أقسام الشبكة الدولية">
+        <button class="gn-tab active" data-gn-tab="map">🗺️ خريطة العالم</button>
+        <button class="gn-tab" data-gn-tab="news">📰 الأخبار الدولية</button>
+        <button class="gn-tab" data-gn-tab="countries">🌍 دليل الدول</button>
+        <button class="gn-tab" data-gn-tab="weather">🌦️ الطقس العالمي</button>
+        <button class="gn-tab" data-gn-tab="currency">💱 العملات</button>
+        <button class="gn-tab" data-gn-tab="time">🕒 التوقيت العالمي</button>
+        <button class="gn-tab" data-gn-tab="quakes">🌋 الزلازل</button>
+        <button class="gn-tab" data-gn-tab="events">🛰️ أحداث الأرض</button>
+        <button class="gn-tab" data-gn-tab="knowledge">📚 موسوعة العالم</button>
+        <button class="gn-tab" data-gn-tab="sources">🔗 المصادر</button>
+      </nav>
+
+      <section class="gn-pane active" data-gn-pane="map">
+        <div class="gn-panel"><h3>🗺️ الخريطة التفاعلية للعالم</h3><p class="gn-lead">استكشف المواقع الجغرافية وابحث عن مدينة أو دولة. الخريطة تعتمد على OpenStreetMap وتحتاج اتصال إنترنت.</p>
+          <div class="gn-map-actions"><input id="gnMapSearch" class="gn-field" type="search" placeholder="ابحث عن مدينة أو دولة حول العالم"><button id="gnMapSearchBtn" class="gn-action" type="button">بحث على الخريطة</button><button id="gnMapResetBtn" class="gn-action secondary" type="button">العالم كاملًا</button></div>
+          <div id="gnMap" class="gn-map" role="application" aria-label="خريطة عالمية تفاعلية"><div class="gn-loading">سيتم تحميل الخريطة عند فتح القسم...</div></div>
+          <p class="gn-map-note">© OpenStreetMap contributors · <a class="gn-link" href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener noreferrer">الإبلاغ عن مشكلة في الخريطة</a>. لا تُحمّل الخريطة مسبقًا أو للاستخدام دون اتصال.</p>
+          <div id="gnMapStatus" class="gn-muted" aria-live="polite">يمكنك البحث باسم مدينة لعرض موقعها.</div>
+        </div>
+      </section>
+
+      <section class="gn-pane" data-gn-pane="news">
+        <div class="gn-panel"><h3>📰 غرفة الأخبار الدولية</h3><p class="gn-lead">بحث في تغطية الأخبار العالمية من GDELT. النتائج تعكس ما ترصده المصادر وليست تأكيدًا مستقلًا لصحة كل خبر.</p>
+          <div class="gn-row"><input id="gnNewsQuery" class="gn-field" type="search" value="world" placeholder="موضوع أو كلمة للبحث"><button id="gnNewsSearchBtn" class="gn-action" type="button">بحث الأخبار</button><button id="gnNewsRefreshBtn" class="gn-action secondary" type="button">تحديث</button></div>
+          <div id="gnNewsMeta" class="gn-muted" style="margin-top:8px">آخر 24 ساعة · GDELT DOC</div><div id="gnNewsList" class="gn-list gn-output"><div class="gn-empty">اضغط «بحث الأخبار» لجلب أحدث النتائج.</div></div>
+        </div>
+      </section>
+
+      <section class="gn-pane" data-gn-pane="countries">
+        <div class="gn-panel"><h3>🌍 دليل الدول والمعلومات الجغرافية</h3><p class="gn-lead">ابحث في بيانات الدول والعواصم والسكان واللغات والعملات والمناطق الزمنية. القيم السكانية مرجعية وقد تختلف حسب تاريخ التحديث والمصدر.</p>
+          <div class="gn-row"><input id="gnCountrySearch" class="gn-field" type="search" placeholder="اكتب اسم الدولة بالعربية أو الإنجليزية"><button id="gnCountryRefreshBtn" class="gn-action secondary" type="button">تحديث قاعدة الدول</button></div>
+          <div id="gnCountryMeta" class="gn-muted" style="margin:9px 0">لم يتم تحميل قائمة الدول بعد.</div><div id="gnCountryDetail"></div><div id="gnCountryList" class="gn-country-list"><div class="gn-empty">افتح دليل الدول لتحميل البيانات.</div></div>
+        </div>
+      </section>
+
+      <section class="gn-pane" data-gn-pane="weather">
+        <div class="gn-panel"><h3>🌦️ الطقس العالمي والتوقعات</h3><p class="gn-lead">أدخل اسم مدينة للحصول على حالة الطقس الحالية وتوقعات الأيام القادمة عبر Open-Meteo.</p>
+          <div class="gn-row"><input id="gnWeatherCity" class="gn-field" type="search" value="Cairo" placeholder="اسم المدينة"><button id="gnWeatherSearchBtn" class="gn-action" type="button">عرض الطقس</button></div>
+          <div id="gnWeatherResult" class="gn-output"><div class="gn-empty">ابحث عن مدينة لعرض بيانات الطقس.</div></div>
+        </div>
+      </section>
+
+      <section class="gn-pane" data-gn-pane="currency">
+        <div class="gn-panel"><h3>💱 مركز العملات والتحويل</h3><p class="gn-lead">أسعار مرجعية من Frankfurter ومصادر البنوك المركزية. ليست أسعار صرافة لحظية أو عرض شراء/بيع.</p>
+          <div class="gn-row"><input id="gnCurrencyAmount" class="gn-field" type="number" min="0" step="any" value="1" aria-label="المبلغ"><select id="gnCurrencyFrom" class="gn-select" aria-label="من عملة"><option>USD</option><option>EGP</option><option>EUR</option><option>GBP</option></select><span class="gn-muted">إلى</span><select id="gnCurrencyTo" class="gn-select" aria-label="إلى عملة"><option>EGP</option><option>USD</option><option>EUR</option><option>GBP</option><option>JPY</option></select><button id="gnCurrencyConvertBtn" class="gn-action" type="button">تحويل</button></div>
+          <div id="gnCurrencyResult" class="gn-output"><div class="gn-empty">أدخل المبلغ ثم اضغط تحويل.</div></div><div id="gnCurrencyPopular" class="gn-grid" style="margin-top:10px"></div>
+        </div>
+      </section>
+
+      <section class="gn-pane" data-gn-pane="time">
+        <div class="gn-panel"><h3>🕒 مركز التوقيت العالمي</h3><p class="gn-lead">ساعات العالم تعتمد على قاعدة المناطق الزمنية في المتصفح وتتجدد تلقائيًا كل ثانية.</p>
+          <div id="gnClockGrid" class="gn-clock-grid"></div><div class="gn-row" style="margin-top:12px"><input id="gnTimeZoneInput" class="gn-field" type="text" placeholder="مثال: Asia/Dubai أو America/New_York"><button id="gnAddTimeZoneBtn" class="gn-action" type="button">إضافة منطقة زمنية</button></div><div id="gnTimeZoneStatus" class="gn-muted" style="margin-top:8px">المناطق الافتراضية: القاهرة، لندن، نيويورك، دبي، الرياض، طوكيو.</div>
+        </div>
+      </section>
+
+      <section class="gn-pane" data-gn-pane="quakes">
+        <div class="gn-panel"><h3>🌋 مرصد الزلازل العالمي</h3><p class="gn-lead">بيانات USGS للزلازل المسجلة خلال آخر 24 ساعة. تُحدّث الخلاصة دوريًا حسب تغذية USGS، وقد تظهر مراجعات لاحقة للحدث.</p>
+          <div class="gn-row"><button id="gnQuakeRefreshBtn" class="gn-action" type="button">تحديث بيانات الزلازل</button><span id="gnQuakeMeta" class="gn-muted">لم يتم تحميل البيانات بعد.</span></div><div id="gnQuakeList" class="gn-list gn-output"><div class="gn-empty">اضغط تحديث لجلب أحدث تغذية.</div></div>
+        </div>
+      </section>
+
+      <section class="gn-pane" data-gn-pane="events">
+        <div class="gn-panel"><h3>🛰️ مرصد أحداث الأرض من NASA</h3><p class="gn-lead">أحداث طبيعية مفتوحة مرصودة في قاعدة NASA EONET مثل الحرائق والعواصف والبراكين والفيضانات. هذه بيانات رصد وبيانات وصفية وليست نظام إنذار طوارئ.</p>
+          <div class="gn-row"><button id="gnEventsRefreshBtn" class="gn-action" type="button">تحديث الأحداث العالمية</button><span id="gnEventsMeta" class="gn-muted">لم يتم تحميل الأحداث بعد.</span></div><div id="gnEventsList" class="gn-list gn-output"><div class="gn-empty">اضغط تحديث لجلب الأحداث النشطة.</div></div>
+        </div>
+      </section>
+
+      <section class="gn-pane" data-gn-pane="knowledge">
+        <div class="gn-panel"><h3>📚 موسوعة المعرفة الدولية</h3><p class="gn-lead">بحث موسوعي في ويكيبيديا، مع فتح المقال الأصلي لقراءة التفاصيل والتحقق من المراجع.</p>
+          <div class="gn-row"><input id="gnKnowledgeQuery" class="gn-field" type="search" placeholder="ابحث عن شخصية أو دولة أو مفهوم أو حدث"><select id="gnKnowledgeLang" class="gn-select" style="max-width:120px"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option></select><button id="gnKnowledgeSearchBtn" class="gn-action" type="button">بحث الموسوعة</button></div>
+          <div id="gnKnowledgeList" class="gn-list gn-output"><div class="gn-empty">اكتب موضوعًا لبدء البحث.</div></div>
+        </div>
+      </section>
+
+      <section class="gn-pane" data-gn-pane="sources">
+        <div class="gn-panel"><h3>🔗 مصادر الشبكة وشفافية البيانات</h3><p class="gn-lead">الشبكة لا تمتلك أقمارًا صناعية أو أجهزة رصد خاصة بها؛ هي واجهة تجمع بيانات متاحة للعامة من جهات ومشروعات خارجية. قد تتغير التوافرية أو حدود الاستخدام.</p>
+          <div class="gn-list">
+            <div class="gn-item"><div class="gn-item-main"><strong>GDELT Project — الأخبار الدولية</strong><p>رصد وتغطية إخبارية متعددة اللغات. المحتوى يعود إلى ناشريه.</p><small><a class="gn-link" href="https://www.gdeltproject.org/" target="_blank" rel="noopener noreferrer">الموقع الرسمي</a> · <a class="gn-link" href="https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/" target="_blank" rel="noopener noreferrer">دليل API</a></small></div></div>
+            <div class="gn-item"><div class="gn-item-main"><strong>REST Countries — بيانات الدول</strong><p>أعلام وعواصم ومناطق وبيانات أساسية للدول.</p><small><a class="gn-link" href="https://restcountries.com/" target="_blank" rel="noopener noreferrer">الموقع الرسمي</a></small></div></div>
+            <div class="gn-item"><div class="gn-item-main"><strong>Open-Meteo — الطقس والبحث الجغرافي</strong><p>توقعات الطقس وبيانات مواقع المدن. الاستخدام التجاري قد يتطلب شروطًا أو اشتراكًا مناسبًا.</p><small><a class="gn-link" href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">الموقع الرسمي</a> · <a class="gn-link" href="https://open-meteo.com/en/docs" target="_blank" rel="noopener noreferrer">دليل الطقس</a></small></div></div>
+            <div class="gn-item"><div class="gn-item-main"><strong>Frankfurter — أسعار الصرف المرجعية</strong><p>بيانات صرف مرجعية مبنية على مصادر بنوك مركزية، وليست سعر تنفيذ تداول.</p><small><a class="gn-link" href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">الموقع والتوثيق</a></small></div></div>
+            <div class="gn-item"><div class="gn-item-main"><strong>USGS — الزلازل</strong><p>تغذية GeoJSON للأحداث الزلزالية المسجلة.</p><small><a class="gn-link" href="https://earthquake.usgs.gov/earthquakes/feed/" target="_blank" rel="noopener noreferrer">تغذيات USGS</a></small></div></div>
+            <div class="gn-item"><div class="gn-item-main"><strong>NASA EONET — الظواهر الطبيعية</strong><p>أحداث طبيعية مفتوحة ببيانات وصفية وروابط للمصادر.</p><small><a class="gn-link" href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener noreferrer">NASA EONET</a> · <a class="gn-link" href="https://eonet.gsfc.nasa.gov/docs/v3" target="_blank" rel="noopener noreferrer">دليل الإصدار 3</a></small></div></div>
+            <div class="gn-item"><div class="gn-item-main"><strong>OpenStreetMap — الخريطة</strong><p>بيانات خريطة مفتوحة مع إظهار نسب الإسناد والالتزام بسياسة الخوادم.</p><small><a class="gn-link" href="https://www.openstreetmap.org/" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> · <a class="gn-link" href="https://operations.osmfoundation.org/policies/tiles/" target="_blank" rel="noopener noreferrer">سياسة الخرائط</a></small></div></div>
+            <div class="gn-item"><div class="gn-item-main"><strong>NASA GIBS — صور الأقمار الصناعية</strong><p>طبقة صور عالمية VIIRS يومية قابلة للعرض فوق الخريطة؛ الصور ليست بثًا حيًا وقد تتأخر حسب إتاحة المنتج.</p><small><a class="gn-link" href="https://nasa-gibs.github.io/gibs-api-docs/access-basics/" target="_blank" rel="noopener noreferrer">دليل NASA GIBS الرسمي</a></small></div></div>
+            <div class="gn-item"><div class="gn-item-main"><strong>Wikipedia — موسوعة المعرفة</strong><p>مقالات موسوعية مفتوحة يساهم في تحريرها المجتمع.</p><small><a class="gn-link" href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a></small></div></div>
+          </div>
+          <div class="gn-footer">تنبيه: الأخبار والمعلومات العامة قد تكون غير مكتملة أو متأخرة أو محل تحديث. لا تستخدم هذه الشاشة لاتخاذ قرارات طبية أو مالية أو أمنية أو للطوارئ. لا تعرض الشبكة بيانات خاصة أو مواقع أشخاص.</div>
+        </div>
+      </section>
+    </section>
+
+</main>
+</div>
+
+<div id="chatToolsModal" class="chat-tools-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="chatToolsTitle">
+  <section class="chat-tools-card">
+    <header class="chat-tools-head"><div><h3 id="chatToolsTitle">مركز أدوات المحادثة</h3><p>أدوات إضافية للمحادثة الحالية — إعداداتها محفوظة على جهازك</p></div><button id="closeChatTools" type="button" aria-label="إغلاق">✕</button></header>
+    <label class="chat-tools-search-label" for="chatToolsSearch">ابحث داخل الرسائل المحمّلة</label>
+    <input id="chatToolsSearch" type="search" placeholder="اكتب كلمة أو جزء من رسالة..." autocomplete="off">
+    <p id="chatToolsSearchStatus" class="chat-tools-status">يعرض البحث الرسائل الموجودة حاليًا في المحادثة.</p>
+    <div class="chat-tools-grid">
+      <button type="button" data-chat-tool="newest">⬇ أحدث رسالة</button>
+      <button type="button" data-chat-tool="oldest">⬆ أقدم رسالة محمّلة</button>
+      <button type="button" data-chat-tool="copy">نسخ الرسائل المحمّلة</button>
+      <button type="button" data-chat-tool="export">تصدير TXT</button>
+      <button type="button" data-chat-tool="pin">تثبيت / إلغاء التثبيت</button>
+      <button type="button" data-chat-tool="mute">كتم / تشغيل التنبيهات</button>
+      <button type="button" data-chat-tool="compact">تبديل عرض الرسائل المضغوط</button>
+      <button type="button" data-chat-tool="fontUp">تكبير خط الرسائل</button>
+      <button type="button" data-chat-tool="fontDown">تصغير خط الرسائل</button>
+      <button type="button" data-chat-tool="media">إخفاء / إظهار الوسائط</button>
+      <button type="button" data-chat-tool="saveDraft">حفظ المسودة الآن</button>
+      <button type="button" data-chat-tool="clearDraft">مسح المسودة</button>
+      <button type="button" data-chat-tool="hello">رد سريع: أهلاً</button>
+      <button type="button" data-chat-tool="thanks">رد سريع: شكراً</button>
+      <button type="button" data-chat-tool="sorry">رد سريع: آسف</button>
+      <button type="button" data-chat-tool="quoteLast">اقتباس آخر رسالة</button>
+      <button type="button" data-chat-tool="enter">تبديل وظيفة زر Enter</button>
+      <button type="button" data-chat-tool="meta">إخفاء / إظهار تفاصيل الرسائل</button>
+      <button type="button" data-chat-tool="focus">تشغيل / إيقاف وضع التركيز</button>
+      <button type="button" data-chat-tool="autoscroll">تشغيل / إيقاف التمرير التلقائي</button>
+      <button type="button" data-chat-tool="remind">تذكير محلي بعد دقائق</button>
+      <button type="button" data-chat-tool="clearSearch">إلغاء البحث وإظهار الكل</button>
+    </div>
+    <footer class="chat-tools-foot"><span id="chatToolsLocalState">الإعدادات محلية ولا تغيّر بيانات الحساب.</span><button id="closeChatToolsBottom" type="button">تم</button></footer>
+  </section>
+</div>
+<div id="toast" class="toast"></div>
+
+<div id="blackPlusLockOverlay" class="plus-lock-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="plusLockTitle">
+  <section class="plus-lock-card"><div class="plus-lock-mark">B</div><h2 id="plusLockTitle">BLACK CHAT مقفول</h2><p>اكتب رمز القفل المحلي للمتابعة.</p><input id="plusLockPinInput" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="رمز القفل"><button id="plusUnlockBtn" type="button">فتح التطبيق</button><small id="plusLockStatus" role="status"></small></section>
+</div>
+
+<div id="storyViewer" class="story-viewer" hidden>
+  <div class="story-viewer-top"><span id="storyViewerName">الحالة</span><button id="closeStoryViewer" type="button">✕</button></div>
+  <div id="storyViewerMedia" class="story-viewer-media"></div>
+  <p id="storyViewerCaption" class="story-viewer-caption"></p>
+  <div class="story-action-bar"><button id="storyDownloadBtn" type="button" hidden>⬇ حفظ الحالة</button><button type="button" data-story-reaction="❤️">❤️</button><button type="button" data-story-reaction="😂">😂</button><button type="button" data-story-reaction="🔥">🔥</button><button type="button" data-story-reaction="👏">👏</button></div>
+  <div class="story-reply-row" id="storyReplyRow"><input id="storyReplyInput" type="text" maxlength="1000" placeholder="اكتب رد على الحالة..." autocomplete="off"><button id="sendStoryReplyBtn" type="button">إرسال</button></div>
+</div>
+
+<div id="groupManageModal" class="group-manage-backdrop" hidden>
+  <section class="group-manage-card" role="dialog" aria-modal="true" aria-labelledby="groupManageTitle">
+    <header class="group-manage-head"><div><h3 id="groupManageTitle">إدارة الجروب</h3><p id="groupManageSubtitle">إدارة الأعضاء والصلاحيات</p></div><button id="closeGroupManage" type="button" aria-label="إغلاق">✕</button></header>
+    <div class="group-add-row"><input id="groupAddCodeInput" placeholder="كود العضو مثل BC12345" autocomplete="off"><button id="groupAddMemberBtn" type="button">＋ إضافة عضو</button></div>
+    <div id="groupTransferBox" class="group-transfer-box" hidden><label>اختار الأدمن اللي هتنقل له ملكية الجروب</label><div id="groupTransferChoices" class="group-transfer-choices"></div></div>
+    <div id="groupMembersList" class="group-members-list"><p>جاري تحميل الأعضاء...</p></div>
+    <footer class="group-manage-foot"><button id="groupLeaveBtn" class="danger-btn" type="button">مغادرة الجروب</button><button id="groupManageDone" class="main-btn" type="button">تم</button></footer>
+  </section>
+</div>
+
+<div id="imageViewer" class="image-viewer" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة">
+  <div class="image-viewer-top"><span id="imageViewerName">عرض الصورة</span><button id="closeImageViewer" type="button" aria-label="إغلاق">✕</button></div>
+  <div class="image-viewer-stage"><img id="imageViewerImg" alt="صورة مكبرة"></div>
+  <div class="image-viewer-actions"><button id="imageZoomOut" type="button" aria-label="تصغير">−</button><button id="imageZoomReset" type="button">الحجم الطبيعي</button><button id="imageZoomIn" type="button" aria-label="تكبير">＋</button><a id="imageOpenOriginal" target="_blank" rel="noopener noreferrer">فتح الأصل</a></div>
+</div>
+<div id="themePickerModal" class="theme-picker-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="themePickerTitle">
+  <section class="theme-picker-card"><header><div><h3 id="themePickerTitle">اختار مظهر BLACK CHAT</h3><p>غيّر ألوان التطبيق بضغطة واحدة</p></div><button id="closeThemePicker" type="button" aria-label="إغلاق">✕</button></header>
+    <div class="theme-grid">
+      <button type="button" data-app-theme="gold"><i style="--swatch:#e0b65c"></i><span>BLACK GOLD</span><small>ذهبي ملكي</small></button>
+      <button type="button" data-app-theme="emerald"><i style="--swatch:#45d6a0"></i><span>EMERALD</span><small>أخضر زمردي</small></button>
+      <button type="button" data-app-theme="crimson"><i style="--swatch:#ff7188"></i><span>CRIMSON</span><small>أحمر ناري</small></button>
+      <button type="button" data-app-theme="ocean"><i style="--swatch:#62baff"></i><span>OCEAN</span><small>أزرق المحيط</small></button>
+      <button type="button" data-app-theme="violet"><i style="--swatch:#b69aff"></i><span>VIOLET</span><small>بنفسجي ملكي</small></button>
+      <button type="button" data-app-theme="silver"><i style="--swatch:#d4dce8"></i><span>ICE SILVER</span><small>فضي جليدي</small></button>
+      <button type="button" data-app-theme="ruby"><i style="--swatch:#ff4f64"></i><span>RUBY</span><small>ياقوتي داكن</small></button>
+      <button type="button" data-app-theme="sapphire"><i style="--swatch:#528bff"></i><span>SAPPHIRE</span><small>أزرق ملكي</small></button>
+      <button type="button" data-app-theme="neon"><i style="--swatch:#b6ff39"></i><span>NEON MATRIX</span><small>أخضر نيون</small></button>
+      <button type="button" data-app-theme="rose"><i style="--swatch:#ff9acb"></i><span>ROSE</span><small>وردي فاخر</small></button>
+      <button type="button" data-app-theme="copper"><i style="--swatch:#d88b52"></i><span>COPPER</span><small>نحاسي دافئ</small></button>
+      <button type="button" data-app-theme="arctic"><i style="--swatch:#8de8f2"></i><span>ARCTIC</span><small>جليدي سماوي</small></button>
+      <button type="button" data-app-theme="amethyst"><i style="--swatch:#c28cff"></i><span>AMETHYST</span><small>جمشت بنفسجي</small></button>
+      <button type="button" data-app-theme="sunset"><i style="--swatch:#ff9a55"></i><span>SUNSET</span><small>غروب ناري</small></button>
+      <button type="button" data-app-theme="mint"><i style="--swatch:#8be6bd"></i><span>MINT</span><small>نعناع هادئ</small></button>
+      <button type="button" data-app-theme="royal"><i style="--swatch:#f0d16b"></i><span>ROYAL</span><small>ملكي ليلي</small></button>
+    </div>
+  </section>
+</div>
+
+<div id="soundSettingsModal" class="theme-picker-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="soundSettingsTitle">
+  <section class="theme-picker-card">
+    <header><div><h3 id="soundSettingsTitle">الإشعارات والنغمات</h3><p>إعدادات محفوظة على هذا الجهاز</p></div><button id="closeSoundSettings" type="button" aria-label="إغلاق">✕</button></header>
+    <div class="black-tools-pane">
+      <label><input id="desktopNotificationsToggle" type="checkbox" style="width:auto;margin:0 7px"> إشعارات الرسائل أثناء فتح الموقع أو عمله بالخلفية</label>
+      <button id="requestNotificationPermission" class="main-btn" type="button">تفعيل إذن الإشعارات</button>
+      <label for="notificationToneSelect">نغمة الرسائل</label><select id="notificationToneSelect" style="width:100%;padding:12px;border-radius:10px;background:#090c11;color:#fff;border:1px solid #3b4350"><option value="soft">هادئة</option><option value="digital">رقمية</option><option value="bell">جرس</option><option value="none">بدون صوت</option></select>
+      <label for="callToneSelect">نغمة المكالمات الواردة</label><select id="callToneSelect" style="width:100%;padding:12px;border-radius:10px;background:#090c11;color:#fff;border:1px solid #3b4350"><option value="classic">كلاسيكية</option><option value="pulse">نبض</option><option value="bell">جرس</option><option value="none">بدون صوت</option></select>
+      <label for="soundVolume">مستوى الصوت</label><input id="soundVolume" type="range" min="0" max="100" value="55" style="width:100%">
+      <p id="notificationSupportText" class="black-tools-hint">إشعارات المتصفح لا تصل بعد إغلاق الموقع بالكامل. ذلك يحتاج إعداد Push منفصلًا.</p>
+      <button id="testNotificationSound" class="main-btn" type="button">تجربة النغمة</button>
+    </div>
+  </section>
+</div>
+
+<div id="chatBgPickerModal" class="theme-picker-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="chatBgPickerTitle">
+  <section class="theme-picker-card"><header><div><h3 id="chatBgPickerTitle">خلفية المحادثة</h3><p>اختار اللون اللي يريح عينك</p></div><button id="closeChatBgPicker" type="button" aria-label="إغلاق">✕</button></header>
+    <div class="theme-grid chat-bg-grid">
+      <button type="button" data-chat-bg="#101820"><i style="--swatch:#101820"></i><span>أزرق ليلي</span></button>
+      <button type="button" data-chat-bg="#171522"><i style="--swatch:#171522"></i><span>بنفسجي داكن</span></button>
+      <button type="button" data-chat-bg="#201713"><i style="--swatch:#201713"></i><span>بني دافئ</span></button>
+      <button type="button" data-chat-bg="#14201d"><i style="--swatch:#14201d"></i><span>أخضر غامق</span></button>
+      <button type="button" data-chat-bg="#171a22"><i style="--swatch:#171a22"></i><span>فحمي</span></button>
+      <button type="button" data-chat-bg="#211722"><i style="--swatch:#211722"></i><span>برقوقي</span></button>
+    </div>
+  </section>
+</div>
+
+<div id="blackToolsModal" class="theme-picker-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="blackToolsTitle">
+  <section class="theme-picker-card black-tools-card">
+    <header><div><h3 id="blackToolsTitle">✦ مركز أدوات BLACK CHAT</h3><p>مساحة شخصية ذكية لتنظيم محادثاتك — بياناتها محفوظة على جهازك فقط</p></div><button id="closeBlackTools" type="button" aria-label="إغلاق">✕</button></header>
+    <div class="black-tools-tabs"><button type="button" class="active" data-tools-tab="notes">📝 ملاحظاتي</button><button type="button" data-tools-tab="saved">⭐ الرسائل المحفوظة</button><button type="button" data-tools-tab="quick">⚡ ردود سريعة</button><button type="button" data-tools-tab="search">🔎 بحث بالمحادثة</button></div>
+    <section class="black-tools-pane" data-tools-pane="notes"><label for="blackPrivateNotes">ملاحظاتك الخاصة</label><textarea id="blackPrivateNotes" rows="6" placeholder="اكتب أفكارك أو أكوادك أو أي ملاحظات خاصة..." maxlength="12000"></textarea><small id="blackNotesStatus">الحفظ تلقائي على هذا الجهاز.</small></section>
+    <section class="black-tools-pane" data-tools-pane="saved" hidden><p class="black-tools-hint">اضغط ⭐ بجوار أي رسالة لحفظها هنا.</p><div id="blackSavedMessages" class="black-saved-list"><p>لا توجد رسائل محفوظة حتى الآن.</p></div></section>
+    <section class="black-tools-pane" data-tools-pane="quick" hidden><p class="black-tools-hint">اختار ردًا جاهزًا لإضافته لخانة الكتابة، وبعدها عدّله قبل الإرسال.</p><div class="black-quick-grid"><button type="button" data-quick-text="تمام، وصلتني رسالتك ❤️">❤️ تمام، وصلتني</button><button type="button" data-quick-text="ثواني وهرد عليك إن شاء الله.">⏳ هرد عليك</button><button type="button" data-quick-text="ممكن توضحلي أكتر؟">❓ وضّح أكتر</button><button type="button" data-quick-text="شكراً ليك جداً 🙏">🙏 شكراً</button><button type="button" data-quick-text="أنا مشغول دلوقتي، هكلمك أول ما أفضى.">📌 مشغول حاليًا</button><button type="button" data-quick-text="😂😂😂">😂 ضحك</button></div></section>
+    <section class="black-tools-pane" data-tools-pane="search" hidden><label for="blackChatSearch">ابحث في الرسائل المحمّلة بالمحادثة الحالية</label><input id="blackChatSearch" type="search" placeholder="اكتب كلمة أو جملة..." autocomplete="off"><p id="blackChatSearchCount" class="black-tools-hint">افتح محادثة واكتب كلمة للبحث.</p><button id="blackChatSearchClear" type="button" class="black-tool-secondary">إظهار كل الرسائل</button></section>
+    <footer class="black-tools-footer"><span>BLACK CHAT · SMART SPACE</span><button id="blackToolsDone" type="button" class="main-btn">تم</button></footer>
+  </section>
+</div>
+
+
+
+<div id="blackAdminBackdrop" class="black-admin-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="blackAdminTitle">
+  <section class="black-admin-card">
+    <header class="black-admin-head">
+      <div><small>BLACK CHAT · CONTROL ROOM</small><h2 id="blackAdminTitle">لوحة إدارة المطور</h2><p>إدارة إعدادات واجهة هذا الإصدار</p></div>
+      <button id="blackAdminClose" type="button" aria-label="إغلاق لوحة الإدارة">✕</button>
+    </header>
+    <section id="blackAdminLogin" class="black-admin-login">
+      <div class="black-admin-lock">⌑</div>
+      <h3>دخول المطور</h3>
+      <p>أدخل رمز لوحة الإدارة للمتابعة.</p>
+      <label for="blackAdminCode">رمز الدخول</label>
+      <input id="blackAdminCode" type="password" inputmode="text" autocomplete="off" placeholder="أدخل رمز الإدارة">
+      <button id="blackAdminUnlock" type="button" class="black-admin-primary">فتح لوحة الإدارة</button>
+      <p id="blackAdminLoginError" class="black-admin-error" role="status" aria-live="polite"></p>
+    </section>
+    <section id="blackAdminDashboard" hidden>
+      <nav class="black-admin-tabs" aria-label="أقسام لوحة الإدارة">
+        <button type="button" data-admin-tab="overview" class="active">نظرة عامة</button>
+        <button type="button" data-admin-tab="features">الميزات</button>
+        <button type="button" data-admin-tab="appearance">المظهر</button>
+        <button type="button" data-admin-tab="system">النظام</button>
+      </nav>
+      <div class="black-admin-panel" data-admin-panel="overview">
+        <div class="black-admin-stats">
+          <article><small>حالة الاتصال</small><strong id="blackAdminNetworkState">—</strong></article>
+          <article><small>حالة الحساب</small><strong id="blackAdminUserState">—</strong></article>
+        </div>
+        <div class="black-admin-info"><small>الحساب الحالي</small><strong id="blackAdminCurrentUser">—</strong><small>معرّف Firebase</small><code id="blackAdminUid">—</code></div>
+        <div class="black-admin-warning"><strong>مهم قبل النشر</strong><p>الرمز هنا قفل واجهة فقط، والإعدادات التالية تُحفظ على هذا الجهاز. التحكم الحقيقي في جميع المستخدمين والبيانات يحتاج صلاحيات Admin موثّقة من الخادم وقواعد Firebase؛ لا تعتمد على رمز موجود داخل JavaScript لحماية الإدارة.</p></div>
+      </div>
+      <div class="black-admin-panel" data-admin-panel="features" hidden>
+        <p class="black-admin-description">تقدر توقف أو تشغل عناصر الواجهة على هذا الجهاز. إخفاء الزر لا يُعد حماية أمنية للخدمة نفسها.</p>
+        <div class="black-admin-switch-grid">
+          <label><span><strong>BLACK AI</strong><small>المساعد الذكي</small></span><input type="checkbox" data-admin-feature="ai"></label>
+          <label><span><strong>المكالمات الصوتية</strong><small>زر الاتصال</small></span><input type="checkbox" data-admin-feature="calls"></label>
+          <label><span><strong>مكالمات الفيديو</strong><small>زر الفيديو</small></span><input type="checkbox" data-admin-feature="videoCalls"></label>
+          <label><span><strong>الجروبات</strong><small>إنشاء مجموعة</small></span><input type="checkbox" data-admin-feature="groups"></label>
+          <label><span><strong>الحالات</strong><small>إضافة حالة</small></span><input type="checkbox" data-admin-feature="stories"></label>
+          <label><span><strong>المرفقات والتسجيل</strong><small>الصور والصوت والملفات</small></span><input type="checkbox" data-admin-feature="media"></label>
+          <label><span><strong>BLACK PLUS</strong><small>مركز الميزات الإضافية</small></span><input type="checkbox" data-admin-feature="plus"></label>
+          <label><span><strong>BLACK HUB</strong><small>مركز الأدوات</small></span><input type="checkbox" data-admin-feature="hub"></label>
+          <label><span><strong>الإشعارات</strong><small>تنبيهات الرسائل الواردة</small></span><input type="checkbox" data-admin-feature="notifications"></label>
+          <label><span><strong>إنشاء الحسابات</strong><small>زر إنشاء حساب جديد</small></span><input type="checkbox" data-admin-feature="signup"></label>
+        </div>
+        <button id="blackAdminSaveFeatures" type="button" class="black-admin-primary">حفظ وتطبيق الإعدادات</button>
+      </div>
+      <div class="black-admin-panel" data-admin-panel="appearance" hidden>
+        <label class="black-admin-label" for="blackAdminTheme">لون التطبيق</label>
+        <select id="blackAdminTheme">
+          <option value="gold">أسود وذهبي</option><option value="emerald">زمردي</option><option value="crimson">قرمزي</option><option value="ocean">محيطي</option><option value="violet">بنفسجي</option><option value="silver">فضي</option><option value="ruby">ياقوتي</option><option value="sapphire">أزرق</option><option value="neon">نيون</option><option value="rose">وردي</option><option value="copper">نحاسي</option><option value="arctic">جليدي</option><option value="amethyst">أميثيست</option><option value="sunset">غروب</option><option value="mint">نعناعي</option><option value="royal">ملكي</option>
+        </select>
+        <button id="blackAdminApplyTheme" type="button" class="black-admin-primary">تطبيق المظهر</button>
+      </div>
+      <div class="black-admin-panel" data-admin-panel="system" hidden>
+        <div class="black-admin-system-actions">
+          <button id="blackAdminExport" type="button">تصدير نسخة إعدادات</button>
+          <button id="blackAdminReset" type="button" class="danger">استعادة الإعدادات الافتراضية</button>
+          <button id="blackAdminLock" type="button">قفل لوحة الإدارة</button>
+        </div>
+        <p class="black-admin-description">لن يتم حذف المحادثات أو الحسابات عند استعادة الإعدادات. هذه العملية تعيد إعدادات الواجهة المحلية فقط.</p>
+      </div>
+    </section>
+  </section>
+</div>
+
+<div id="mediaPreviewModal" class="media-preview-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="mediaPreviewTitle">
+ <section class="media-preview-card"><header><strong id="mediaPreviewTitle">معاينة قبل الإرسال</strong><button type="button" id="mediaPreviewClose">✕</button></header>
+ <div id="mediaPreviewBody" class="media-preview-body"></div><div class="media-preview-actions"><button type="button" id="mediaPreviewCancel">إلغاء</button><button type="button" id="mediaPreviewSend" class="main-btn">إرسال الآن</button></div></section>
+</div>
+
+<div id="callOverlay" class="call-overlay" hidden><h2 id="callTitle">مكالمة BLACK CHAT</h2><p id="incomingCallText">جاري الاتصال...</p><small id="callTimerDisplay" class="plus-call-timer" hidden>00:00</small><video id="remoteCallVideo" autoplay playsinline hidden></video><video id="localCallVideo" autoplay muted playsinline hidden></video><audio id="remoteCallAudio" autoplay></audio><div class="call-actions"><button id="acceptCallBtn" hidden>قبول</button><button id="rejectCallBtn" class="danger" hidden>رفض</button><button id="muteCallBtn" class="secondary" hidden>كتم الصوت</button><button id="cameraCallBtn" class="secondary" hidden>إيقاف الكاميرا</button><button id="endCallBtn" class="danger" hidden>إنهاء المكالمة</button></div></div>
+
+
+
+
+
+
+
+
+  <script defer src="js/global-network.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
