@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="WESAM CHAT - دردشة وسام قحطان">
+  <title>WESAM CHAT | شات وسام قحطان</title>
+  <link rel="stylesheet" href="style.css?v=4.2">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="bootScreen" class="boot-screen"><div class="boot-mark">W</div><strong>WESAM CHAT</strong><span>جاري استعادة جلسة الدخول...</span></div>
+  <main id="authView" class="auth-shell hidden">
+    <section class="brand-panel">
+      <div class="brand-mark">W</div>
+      <p class="eyebrow">WESAM QAHTAN</p>
+      <h1>شات وسام قحطان</h1>
+      <p class="muted">مساحتك للتواصل والتعارف في غرف عامة ومحادثات خاصة.</p>
+      <div class="brand-pills"><span>غرف عامة</span><span>رسائل خاصة</span><span>مجتمع عربي</span></div>
+    </section>
+    <section class="auth-card">
+      <div class="auth-tabs"><button class="tab active" data-auth-tab="login">تسجيل الدخول</button><button class="tab" data-auth-tab="register">إنشاء حساب</button></div>
+      <form id="loginForm" class="auth-form">
+        <label>البريد الإلكتروني<input id="loginEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label>كلمة المرور<input id="loginPassword" type="password" autocomplete="current-password" required minlength="6" placeholder="••••••••"></label>
+        <button class="primary wide" type="submit">دخول إلى الشات</button>
+        <button class="text-button" id="forgotPassword" type="button">نسيت كلمة المرور؟</button>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <label>اسم العرض<input id="registerName" type="text" maxlength="24" required placeholder="الاسم اللي هيظهر للناس"></label>
+        <label>البريد الإلكتروني<input id="registerEmail" type="email" autocomplete="email" required placeholder="name@example.com"></label>
+        <label>كلمة المرور<input id="registerPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="6 أحرف على الأقل"></label>
+        <button class="primary wide" type="submit">إنشاء الحساب</button>
+      </form>
+      <p class="tiny muted">بإنشاء حسابك أنت توافق على الالتزام بقواعد المجتمع واحترام الآخرين.</p>
+    </section>
+  </main>
+
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="brand-inline"><div class="mini-mark">W</div><div><strong>WESAM CHAT</strong><small>شات وسام قحطان</small></div></div>
+      <div class="top-user"><span id="headerName">عضو</span><button id="desktopModeBtn" class="ghost small" type="button" aria-pressed="false">وضع الكمبيوتر</button><button id="logoutBtn" class="ghost small">خروج</button></div>
+    </header>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="welcome-box"><span class="online-dot"></span><div><b id="sideName">أهلاً بيك</b><small>متصل الآن</small></div></div>
+        <div class="progress-card"><div class="progress-top"><strong id="levelLabel">المستوى 1</strong><small id="xpLabel">0/20 XP</small></div><div class="xp-track"><span id="xpFill"></span></div><small id="messagesSentLabel">0 رسالة</small></div>
+        <nav class="main-nav" aria-label="التنقل">
+          <button class="nav-btn active" data-view="rooms"><span>◉</span> الغرف</button>
+          <button class="nav-btn" data-view="private"><span>✉</span> المحادثات الخاصة</button>
+          <button class="nav-btn" data-view="people"><span>♙</span> الأعضاء</button>
+          <button class="nav-btn" data-view="profile"><span>⚙</span> حسابي</button>
+        </nav>
+        <div class="side-note"><b>مجتمع WESAM</b><p>خليك لطيف، واحترم خصوصية كل عضو.</p></div>
+      </aside>
+      <section class="content-area">
+        <section id="roomsView" class="page-view">
+          <div class="page-heading"><div><p class="eyebrow">COMMUNITY</p><h2>الغرف</h2><p class="muted">اختار الغرفة اللي حابب تدخلها.</p></div><button id="createRoomBtn" class="primary">＋ إنشاء غرفة</button></div>
+          <div id="roomList" class="room-grid"><div class="empty-state">جاري تحميل الغرف...</div></div>
+          <section id="roomChat" class="chat-panel hidden">
+            <div class="chat-heading"><button id="closeRoom" class="ghost back-rooms" type="button">← الغرف</button><div class="room-title"><h3 id="activeRoomName">الغرفة</h3><small id="activeRoomMeta">محادثة عامة</small></div><div class="room-chat-actions"><button id="voiceMuteBtn" class="ghost hidden" type="button">إيقاف المايك</button><button id="voiceRoomBtn" class="primary" type="button">🎙️ تشغيل المايك</button></div></div>
+            <section id="voicePanel" class="voice-panel hidden"><div class="voice-panel-head"><strong>المتحدثون الآن</strong><span>الصوت المباشر</span></div><div id="voiceParticipants" class="voice-participants"><div class="voice-empty">لا يوجد أعضاء على المايك حاليًا.</div></div></section>
+            <div id="roomMessages" class="messages"></div>
+            <form id="roomMessageForm" class="composer"><button id="roomStickerBtn" class="sticker-toggle" type="button" aria-label="الملصقات">☺</button><input id="roomMessageInput" maxlength="1500" placeholder="اكتب رسالتك في الغرفة..." autocomplete="off" required><button class="primary" type="submit">إرسال</button><div id="roomStickerPicker" class="sticker-picker hidden"></div></form>
+          </section>
+        </section>
+        <section id="privateView" class="page-view hidden">
+          <div class="page-heading"><div><p class="eyebrow">PRIVATE</p><h2>المحادثات الخاصة</h2><p class="muted">محادثاتك الخاصة لا تظهر ضمن الغرف العامة.</p></div></div>
+          <div class="split-panel"><div id="privateList" class="people-list"><div class="empty-state">لسه مفيش محادثات خاصة.</div></div><section id="privateChat" class="chat-panel private-chat"><div class="empty-state">اختار محادثة من القائمة.</div></section></div>
+        </section>
+        <section id="peopleView" class="page-view hidden">
+          <div class="page-heading"><div><p class="eyebrow">MEMBERS</p><h2>الأعضاء</h2><p class="muted">ابحث عن عضو وابدأ محادثة خاصة.</p></div></div>
+          <input id="peopleSearch" class="search-input" placeholder="ابحث بالاسم أو البريد الإلكتروني...">
+          <div id="peopleList" class="people-list"><div class="empty-state">جاري تحميل الأعضاء...</div></div>
+        </section>
+        <section id="profileView" class="page-view hidden">
+          <div class="page-heading"><div><p class="eyebrow">MY ACCOUNT</p><h2>حسابي</h2><p class="muted">إدارة بيانات ملفك الشخصي.</p></div></div>
+          <form id="profileForm" class="profile-card"><label>اسم العرض<input id="profileName" maxlength="24" required></label><label>نبذة عنك<textarea id="profileBio" maxlength="160" rows="3" placeholder="اكتب نبذة قصيرة..."></textarea></label><label>لون الاسم<input id="profileColor" type="color" value="#d6ad55"></label><button class="primary" type="submit">حفظ التعديلات</button></form>
+        </section>
+      </section>
+    </div>
+    <footer class="footer">WESAM CHAT <span>•</span> نسخة التجربة V4.2 الغرف والصوت</footer>
+  </div>
+
+  <dialog id="roomDialog" class="modal"><form id="createRoomForm" method="dialog"><div class="modal-head"><h3>إنشاء غرفة عامة</h3><button type="button" class="icon-btn" id="cancelRoom">×</button></div><label>اسم الغرفة<input id="newRoomName" maxlength="32" required placeholder="مثال: مجلس الأصدقاء"></label><label>وصف الغرفة<input id="newRoomDescription" maxlength="90" placeholder="وصف بسيط للغرفة"></label><button class="primary wide" type="submit">إنشاء الغرفة</button></form></dialog>
+  <script type="module" src="app.js?v=4.2"></script>
+</body>
+</html>
