@@ -1,0 +1,33 @@
+WESAM CHAT V4.8 — تعليمات النشر
+================================
+
+1) Realtime Database Rules
+- افتح Firebase Console > Realtime Database > Rules.
+- استبدل محتوى المحرر بالكامل بمحتوى database.rules.json.
+- اضغط Publish.
+
+2) Storage Rules (ملفات الأغاني)
+- افتح Firebase Console > Storage > Rules.
+- استبدل المحتوى بمحتوى storage.rules.
+- اضغط Publish.
+- يجب أن تكون خدمة Firebase Storage مفعّلة في المشروع.
+
+3) رمز الإدارة
+- افتح Realtime Database > Data.
+- أضف adminSecrets/panelCode حسب ADMIN-SETUP-AR.txt.
+- لا تضع الرمز داخل ملفات الموقع.
+
+4) رفع الموقع
+- ارفع محتويات ZIP إلى جذر مستودع الموقع بنفس المسارات.
+- ارفع المجلدات assets كاملة.
+- لا ترفع ملف ZIP نفسه بدل ملفات الموقع إذا كان بوت الرفع لا يفك الضغط تلقائيًا.
+
+5) تسجيل الدخول والجلسة
+- لم يتم تغيير Firebase Auth أو setPersistence أو استعادة الجلسة السريعة في هذه النسخة.
+
+تنبيه
+- قواعد Realtime Database لا تغني عن Storage Rules؛ الأغاني تحتاج قواعد Storage منفصلة.
+- لم يتم نشر القواعد إلى مشروعك من هنا.
+- لم يتم إجراء اختبار حي بحسابين أو مكالمة WebRTC فعلية بين هاتفين.
+- WebRTC الحالي يعتمد على STUN فقط؛ بعض الشبكات تحتاج TURN حتى تعمل المكالمات بثبات.
+- النقاط وكود الهدية وحد الرسائل الثلاث ما زالت منطقًا في المتصفح، ويمكن لمستخدم خبير التلاعب بها؛ الحماية الإنتاجية تتطلب Backend/Cloud Functions.
