@@ -1,0 +1,16 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /room-audio/{roomId}/{uploaderUid}/{fileName} {
+      // Signed-in accounts can stream a song after the app publishes its room URL.
+      allow read: if request.auth != null;
+      // Uploads and deletion are limited to the account that owns this audio path.
+      allow write: if request.auth != null
+        && request.auth.uid == uploaderUid
+        && (request.resource == null || (
+          request.resource.size <= 20 * 1024 * 1024
+          && request.resource.contentType.matches('audio/.*')
+        ));
+    }
+  }
+}
