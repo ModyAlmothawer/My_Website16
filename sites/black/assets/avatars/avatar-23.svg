@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#452248"/><stop offset="1" stop-color="#080b15"/></linearGradient><linearGradient id="h" x2=".8" y2="1"><stop stop-color="#ffb9cf"/><stop offset="1" stop-color="#171322"/></linearGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#ffe6b7"/><stop offset="1" stop-color="#986f69"/></linearGradient><filter id="g"><feGaussianBlur stdDeviation="8" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="512" height="512" rx="82" fill="url(#b)"/><circle cx="256" cy="252" r="220" fill="none" stroke="#ffb9cf" stroke-width="9" opacity=".75"/><circle cx="256" cy="252" r="197" fill="none" stroke="#ffffff" stroke-width="2" opacity=".18" stroke-dasharray="5 13"/>
+<path d="M58 512Q65 385 152 355Q256 323 360 355Q447 385 454 512Z" fill="#2f182d" stroke="#ffb9cf" stroke-width="8"/><path d="M201 340h110v78q-55 45-110 0Z" fill="url(#s)"/>
+<path d="M133 245Q126 112 256 111Q386 112 379 245L360 321Q326 385 256 389Q186 385 152 321Z" fill="url(#s)" stroke="#f8d7c2" stroke-width="5"/>
+<path d="M104 255 " fill="none"/>
+<path d="M105 235Q113 78 256 90Q402 78 407 235L350 190 326 130 285 194 248 132 199 194 160 148Z" fill="url(#h)" stroke="#ffb9cf" stroke-width="8" stroke-linejoin="round"/>
+<path d="M161 254q31-28 66 0" fill="none" stroke="#302331" stroke-width="13" stroke-linecap="round"/><path d="M285 254q31-28 66 0" fill="none" stroke="#302331" stroke-width="13" stroke-linecap="round"/>
+<ellipse cx="198" cy="272" rx="17" ry="21" fill="#7ee3b4" filter="url(#g)"/><ellipse cx="314" cy="272" rx="17" ry="21" fill="#7ee3b4" filter="url(#g)"/><circle cx="203" cy="265" r="5" fill="#fff"/><circle cx="319" cy="265" r="5" fill="#fff"/>
+<path d="M250 290l-8 32q14 10 28 0" fill="none" stroke="#9b6b68" stroke-width="6" stroke-linecap="round"/><path d="M220 345q36 28 72 0" fill="none" stroke="#8d4c57" stroke-width="7" stroke-linecap="round"/>
+<path d="M150 140q-30-28-3-54 36 4 33 49" fill="#8de5d1" stroke="#e9fff7" stroke-width="5"/><path d="M105 427Q256 382 407 427" fill="none" stroke="#ffb9cf" stroke-width="5" opacity=".7"/>
+</svg>
