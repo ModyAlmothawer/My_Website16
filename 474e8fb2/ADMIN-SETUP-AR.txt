@@ -1,0 +1,16 @@
+إعداد لوحة إدارة WESAM CHAT V4.9.1
+=================================
+
+لوحة الإدارة في هذه النسخة تتحقق من صلاحية Firebase الفعلية، ولا تعتمد على رمز أو متغير محلي في JavaScript.
+
+خطوة المالك لمرة واحدة:
+1) افتح Firebase Authentication وسجّل الدخول بحساب المالك من الموقع مرة واحدة.
+2) افتح Realtime Database > Data: https://console.firebase.google.com/project/wesam-qahtan-chat/database/wesam-qahtan-chat-default-rtdb/data
+3) من بيانات المستخدم، خذ UID لحساب المالك.
+4) أنشئ المسار admins ثم داخله مفتاح UID الخاص بالمالك بقيمة Boolean true (مش نص).
+5) احفظ، ثم سجّل خروج/دخول للموقع أو أعد تحميله.
+6) افتح زر لوحة الإدارة.
+
+إدارة الغرف والرسائل الخاصة وحظر الحسابات وإيقاف المايك/الموسيقى لا تعمل إلا إذا تحققت الصلاحية من Firebase. لا تضع UID أو أي أسرار في ملفات JavaScript.
+
+لإلغاء صلاحية المالك: احذف admins/<UID> من Firebase Console.
