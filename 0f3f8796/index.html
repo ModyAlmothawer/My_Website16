@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كيبوردنا</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#0f0f14;color:#fff;text-align:center;padding:20px}
+h1{font-size:38px;margin:10px}
+p{color:#bbb}
+.main{max-width:650px;margin:auto}
+textarea{width:100%;height:120px;font-size:24px;padding:15px;border:0;border-radius:18px;background:#1c1c26;color:#fff;resize:none;outline:none}
+.keys{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:15px auto}
+.keys button{padding:16px 2px;font-size:19px;border:0;border-radius:12px;background:#242433;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.keys button:active{background:#6c5ce7;transform:scale(.95)}
+.wide{grid-column:span 3}
+.space{grid-column:span 4}
+.apk{display:block;background:#6c5ce7;color:#fff;text-decoration:none;padding:18px;border-radius:16px;font-size:22px;font-weight:bold;margin:20px 0}
+.actions button{background:#242433;color:#fff;border:0;padding:13px 20px;border-radius:12px;font-size:17px;margin:4px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="main">
+<h1>⌨️ كيبوردنا</h1>
+<p>كيبورد عربي وإنجليزي وإيموجي، جرّبه هنا وثبّته على موبايلك</p>
+
+<a class="apk" href="app.apk" download>📲 تثبيت الكيبورد APK</a>
+
+<textarea id="txt" placeholder="اكتب هنا..."></textarea>
+
+<div class="actions">
+<button onclick="copyText()">📋 نسخ</button>
+<button onclick="clearText()">🗑️ مسح الكل</button>
+</div>
+
+<div class="keys" id="keys"></div>
+<p>بعد تثبيت الـ APK افتح التطبيق وفعّل الكيبورد من الإعدادات</p>
+</div>
+
+<script>
+const txt=document.getElementById('txt');
+const keys=document.getElementById('keys');
+let arabic=true;
+
+function insert(text){
+  const start=txt.selectionStart ?? txt.value.length;
+  const end=txt.selectionEnd ?? txt.value.length;
+  txt.setRangeText(text,start,end,'end');
+  txt.focus();
+}
+
+function backspace(){
+  const start=txt.selectionStart ?? txt.value.length;
+  const end=txt.selectionEnd ?? txt.value.length;
+
+  if(start!==end){
+    txt.setRangeText('',start,end,'end');
+  }else if(start>0){
+    const before=[...txt.value.slice(0,start)];
+    before.pop();
+    const newBefore=before.join('');
+    txt.value=newBefore+txt.value.slice(start);
+    txt.setSelectionRange(newBefore.length,newBefore.length);
+  }
+  txt.focus();
+}
+
+function draw(){
+  keys.innerHTML='';
+
+  const emojis=['😂','🖤','🔥','😍','🥺','❤️','👍','🎂','✨','🤲🏻'];
+  const rows=arabic
+    ? ['ضصثقفغعهخح','جشسيبلاتنم','كطئءؤرلاىة','وزظدذ']
+    : ['qwertyuiop','asdfghjkl','zxcvbnm'];
+
+  emojis.forEach(ch=>addKey(ch));
+  rows.forEach(row=>[...row].forEach(ch=>addKey(ch)));
+
+  addKey(arabic?'EN':'عربي',()=>{arabic=!arabic;draw();},'wide');
+  addKey('مسافة',()=>insert(' '),'space');
+  addKey('⌫',backspace,'wide');
+  addKey('⏎',()=>insert('\n'));
+}
+
+function addKey(text,action,cls=''){
+  const b=document.createElement('button');
+  b.type='button';
+  b.textContent=text;
+  b.className=cls;
+  b.onclick=action||(()=>insert(text));
+  keys.appendChild(b);
+}
+
+async function copyText(){
+  if(!txt.value) return;
+  try{
+    await navigator.clipboard.writeText(txt.value);
+    alert('اتنسخ ✅');
+  }catch{
+    txt.select();
+    document.execCommand('copy');
+    alert('اتنسخ ✅');
+  }
+}
+
+function clearText(){
+  txt.value='';
+  txt.focus();
+}
+
+draw();
+</script>
+</body>
+</html>
